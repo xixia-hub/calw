@@ -1,0 +1,9 @@
+# 本地临时构建产物
+outputs/*.html
+outputs/*.tmp
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+dist/
+build/
