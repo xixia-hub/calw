@@ -1,0 +1,262 @@
+{
+  "practice_id": "002",
+  "topic": "CA / OS / GO / clutter-map CFAR comparison at equal design Pfa",
+  "dependencies": "Python standard library only (no numpy/scipy/matplotlib)",
+  "data_note": "ALL DATA SYNTHETIC. Exponential power = square-law detection of Rayleigh amplitude. No measured CIR/radar data.",
+  "parameters": {
+    "N_profile_bins": 220,
+    "train_per_side": 8,
+    "N_reference_cells": 16,
+    "guard_per_side": 2,
+    "design_Pfa": 0.001,
+    "clutter_map_frames_M": 32,
+    "target_model": "Swerling I (fluctuating) for Pd curves; deterministic +SNR for masking scenes"
+  },
+  "calibration": {
+    "CA_alpha": 8.638824,
+    "OS_T_factors": {
+      "8": 16.723323,
+      "10": 10.885013,
+      "12": 7.421411,
+      "14": 5.029957,
+      "16": 3.018391
+    },
+    "GO_alpha_numerically_calibrated": 7.383925,
+    "GO_empirical_Pfa": 0.001019,
+    "ClutterMap_beta": 7.710008,
+    "ClutterMap_empirical_Pfa_with_real_M_frame_map": 0.001012,
+    "formulas": {
+      "CA": "alpha = N*(Pfa^(-1/N)-1)",
+      "OS": "Pfa = prod_{i=0}^{k-1} (N-i)/(N-i+T), T by bisection",
+      "ClutterMap": "Pfa = (1+beta/M)^(-M); homogeneous map -> constant threshold",
+      "GO": "no closed form used; alpha calibrated by Monte-Carlo to design Pfa"
+    }
+  },
+  "metrics": {
+    "empirical_Pfa_homogeneous": {
+      "CA": 0.0012,
+      "OS(k=12)": 0.00096,
+      "GO": 0.00118,
+      "ClutterMap": 0.00032
+    },
+    "Pd_vs_SNR_dB": {
+      "CA": {
+        "0": 0.02,
+        "3": 0.08,
+        "6": 0.19,
+        "9": 0.3625,
+        "12": 0.6225,
+        "15": 0.78,
+        "18": 0.8975,
+        "21": 0.9225,
+        "24": 0.9625
+      },
+      "OS(k=12)": {
+        "0": 0.025,
+        "3": 0.075,
+        "6": 0.17,
+        "9": 0.3275,
+        "12": 0.575,
+        "15": 0.73,
+        "18": 0.89,
+        "21": 0.92,
+        "24": 0.965
+      },
+      "GO": {
+        "0": 0.02,
+        "3": 0.0825,
+        "6": 0.1825,
+        "9": 0.3725,
+        "12": 0.6225,
+        "15": 0.765,
+        "18": 0.8925,
+        "21": 0.92,
+        "24": 0.9675
+      },
+      "ClutterMap": {
+        "0": 0.015,
+        "3": 0.0825,
+        "6": 0.215,
+        "9": 0.41,
+        "12": 0.6475,
+        "15": 0.795,
+        "18": 0.91,
+        "21": 0.9275,
+        "24": 0.965
+      }
+    },
+    "SNR_for_Pd_0p5_dB": {
+      "CA": 10.587,
+      "OS(k=12)": 11.091,
+      "GO": 10.53,
+      "ClutterMap": 10.137
+    },
+    "OS_CFAR_loss_vs_CA_dB_at_Pd_0p5": 0.504,
+    "multi_target_scene": {
+      "setup": "strong interferers at bin 60 and 66 (20 dB), weak target at bin 62 (12 dB)",
+      "weak_target_detection_rate": {
+        "CA": 0.0,
+        "OS(k=12)": 0.9567,
+        "GO": 0.0,
+        "ClutterMap": 1.0
+      },
+      "detected_bins_50_to_79_single_realisation": {
+        "CA": [
+          60,
+          66
+        ],
+        "OS(k=12)": [
+          60,
+          66
+        ],
+        "GO": [
+          60
+        ],
+        "ClutterMap": [
+          60,
+          62,
+          66
+        ]
+      }
+    },
+    "clutter_edge_scene": {
+      "setup": "bins 0-109 power mean 1, bins 110-219 power mean 100 (20 dB step)",
+      "false_alarm_rates": {
+        "CA": {
+          "fa_low_side_per_frame": 0.0,
+          "fa_high_side_per_frame": 0.01
+        },
+        "OS(k=12)": {
+          "fa_low_side_per_frame": 0.0,
+          "fa_high_side_per_frame": 0.012
+        },
+        "GO": {
+          "fa_low_side_per_frame": 0.0,
+          "fa_high_side_per_frame": 0.0035555555555555557
+        },
+        "ClutterMap": {
+          "fa_low_side_per_frame": 0.0,
+          "fa_high_side_per_frame": 0.9257777777777778
+        }
+      }
+    },
+    "spread_target_guard_sensitivity": {
+      "2": {
+        "CA_detected_near_target": [
+          106
+        ],
+        "OS_detected_near_target": [
+          106,
+          108,
+          109
+        ]
+      },
+      "4": {
+        "CA_detected_near_target": [
+          106,
+          109
+        ],
+        "OS_detected_near_target": [
+          106,
+          107,
+          108,
+          109,
+          113
+        ]
+      },
+      "6": {
+        "CA_detected_near_target": [
+          106,
+          107,
+          108,
+          109,
+          110
+        ],
+        "OS_detected_near_target": [
+          106,
+          107,
+          108,
+          109,
+          113
+        ]
+      },
+      "8": {
+        "CA_detected_near_target": [
+          106,
+          107,
+          108,
+          109,
+          113
+        ],
+        "OS_detected_near_target": [
+          106,
+          107,
+          108,
+          109,
+          113
+        ]
+      }
+    },
+    "OS_rank_sensitivity": {
+      "8": {
+        "T_factor": 16.7233,
+        "design_Pfa_check": 0.001,
+        "masking_weak_target_Pd": 0.8467,
+        "edge_low_side_FA_per_frame": 0.0003,
+        "edge_high_side_FA_per_frame": 0.1636
+      },
+      "10": {
+        "T_factor": 10.885,
+        "design_Pfa_check": 0.001,
+        "masking_weak_target_Pd": 0.9267,
+        "edge_low_side_FA_per_frame": 0.0003,
+        "edge_high_side_FA_per_frame": 0.0393
+      },
+      "12": {
+        "T_factor": 7.4214,
+        "design_Pfa_check": 0.001,
+        "masking_weak_target_Pd": 0.9567,
+        "edge_low_side_FA_per_frame": 0.0,
+        "edge_high_side_FA_per_frame": 0.012
+      },
+      "14": {
+        "T_factor": 5.03,
+        "design_Pfa_check": 0.001,
+        "masking_weak_target_Pd": 0.9133,
+        "edge_low_side_FA_per_frame": 0.0,
+        "edge_high_side_FA_per_frame": 0.0064
+      },
+      "16": {
+        "T_factor": 3.0184,
+        "design_Pfa_check": 0.001,
+        "masking_weak_target_Pd": 0.0,
+        "edge_low_side_FA_per_frame": 0.0,
+        "edge_high_side_FA_per_frame": 0.004
+      }
+    },
+    "design_Pfa_sensitivity": {
+      "0.01": {
+        "CA_measured": 0.010233,
+        "OS_measured": 0.009867
+      },
+      "0.001": {
+        "CA_measured": 0.001067,
+        "OS_measured": 0.000833
+      },
+      "0.0001": {
+        "CA_measured": 6.7e-05,
+        "OS_measured": 6.7e-05
+      }
+    }
+  },
+  "notes": [
+    "Synthetic exponential power (Rayleigh amplitude / square-law). This is NOT the K-distributed heavy-tailed sea clutter used in the AVITEC 2026 paper (DOI 10.28989/avitec.v8i1.3737), so the 2-3 dB SCR advantage of OS-CFAR reported there at Pd=0.8 CANNOT be compared directly with the dB numbers here. Different clutter statistic, different operating point, 1-D profile vs range-Doppler map.",
+    "CA-CFAR alpha and OS-CFAR T are derived for homogeneous exponential noise; the empirical Pfa check verifies the implementation, not the robustness claim.",
+    "GO-CFAR factor was calibrated numerically (22 bisection steps x Monte-Carlo with common random numbers) because its closed-form Pfa involves the joint distribution of two half-window means; residual calibration error is visible in GO_empirical_Pfa.",
+    "IMPORTANT fairness caveat: beta is solved from (1+beta/M)^(-M)=Pfa, which is the Pfa averaged over a map ESTIMATED from M noise frames. With a REAL M=32-frame estimated map the empirical Pfa is 0.001012 (on target). In the 4-detector comparison the clutter-map instead uses the IDEAL known-mean map (constant beta*map, M->infinity): Pfa then equals exp(-beta)=4.5e-4, i.e. more conservative than designed AND it enjoys a known-noise-power prior that CA/OS/GO do not have. Its slightly better Pd@0.5 (10.137 dB) is therefore an upper bound, not an engineering result. Do not rank it above CA on this basis.",
+    "The clutter-map's 0.926 high-side FA/frame in the clutter-edge scene is the flip side of the same issue: a static map that is not updated when clutter power steps by 20 dB declares almost every high-clutter bin a target. Clutter-map needs drift detection / recursive re-estimation, and a persistent target across the historical frames contaminates the map (self-masking) - not exercised here.",
+    "OS-CFAR tolerates up to N-k interfering reference cells by design (N=16, k=12 -> 4 interferers). k < N/2 is known to inflate false alarms at clutter edges; the k-sensitivity table is included to expose this trade-off.",
+    "Guard-cell sensitivity echoes Practice #001: with guard=2 the CA/OS training window overlaps the 9-bin spread target, so the threshold is raised; widening guard recovers detection. This is the quantitative version of the #001 note 'guard=2/train=4 detected nothing'.",
+    "Next step: replace the synthetic profile with a real CIR-derived range profile from hyojun01/UWB-RTI-Experimental-Dataset (FPSS/CIR) or JCSantamariaP/uwb-cir-evaluation, and re-run the same four detectors."
+  ]
+}

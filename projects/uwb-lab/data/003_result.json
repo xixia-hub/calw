@@ -1,0 +1,648 @@
+{
+  "practice_id": "003",
+  "topic": "Re-run CA / OS / GO / clutter-map CFAR on public MEASURED UWB CIR; premise check + hybrid injection",
+  "dependencies": "Python standard library only (no numpy/scipy/matplotlib)",
+  "data_note": "MEASURED CIR from hyojun01/UWB-RTI-Experimental-Dataset v2.1.0 (Zenodo 10.5281/zenodo.22887255), Figure 3 direct_path_blockage LOS/NLOS magnitude packets, 100 packets x 32 taps each, ~1 ns native CIR sampling, instrument units (NOT dBm), CC BY 4.0 data / MIT code. Local byte-for-byte copies: 003_dp_los_cir.csv, 003_dp_nlos_cir.csv. NOT measured in our lab; NOT a range profile after square-law detection.",
+  "honesty_contract": [
+    "Measured packets have NO per-tap target labels, so a true Pd/Pfa is NOT computable on pure measured data; we report 'declarations per packet' instead.",
+    "All Pd numbers come from HYBRID = measured background CIR + SYNTHETIC injected target of known power. They are NOT measured detection results.",
+    "alpha/T/beta are analytic factors for i.i.d. exponential POWER (square-law Rayleigh). Measured CIR magnitude violates this; the factors are FIXED coefficients carried over from #002, not a Pfa guarantee.",
+    "'SNR' here = injected power relative to the local median magnitude of the valid bins of that packet. #002's SNR was relative to mean-1 exponential noise. Pd50 values are NOT comparable across #002 and #003; only the OS-minus-CA difference within one experiment is meaningful.",
+    "CIR tap index is a stored-window index, NOT an absolute time-of-flight / range bin."
+  ],
+  "parameters": {
+    "n_taps": 32,
+    "train_per_side": 4,
+    "N_reference_cells": 8,
+    "guard_per_side": 1,
+    "valid_bins": [
+      5,
+      26
+    ],
+    "design_Pfa_for_coefficients": 0.001,
+    "OS_rank_k": 6,
+    "clutter_map_M_from_measured_packets": 32,
+    "SNR_grid_dB": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24
+    ],
+    "hybrid_trials_per_snr": 160,
+    "inject_bin": 20
+  },
+  "calibration": {
+    "CA_alpha": 10.97099,
+    "OS_T_k6": 11.085892,
+    "GO_alpha_numerically_calibrated_on_synthetic_exp": 9.739026,
+    "GO_empirical_Pfa_synthetic": 0.000972,
+    "ClutterMap_beta_M32": 7.710008,
+    "clutter_map_source": "mean of first 32 MEASURED LOS packets (real finite-M estimate, not the ideal known-mean map of #002)"
+  },
+  "metrics": {
+    "measured_data_characterization": {
+      "LOS": {
+        "label": "LOS",
+        "n_packets": 100,
+        "mean_profile": [
+          76.9,
+          67.78,
+          77.71,
+          92.14,
+          497.64,
+          2361.35,
+          5638.15,
+          6549.34,
+          2342.68,
+          6053.87,
+          9073.69,
+          4786.71,
+          3395.68,
+          5411.76,
+          2719.46,
+          2246.52,
+          2257.03,
+          1702.77,
+          1518.84,
+          1275.09,
+          724.01,
+          440.1,
+          466.49,
+          318.43,
+          466.45,
+          304.16,
+          228.29,
+          260.21,
+          153.4,
+          356.4,
+          384.87,
+          364.04
+        ],
+        "peak_tap": 10,
+        "peak_value": 9073.69,
+        "total_energy_mean": 62611.98,
+        "pooled_tail_stats": {
+          "tail_taps_20_31_mean": 372.238,
+          "tail_var_over_mean2": 0.2835,
+          "tail_median_over_mean": 0.9452,
+          "exponential_model_expects": {
+            "var_over_mean2": 1.0,
+            "median_over_mean": 0.6931
+          }
+        },
+        "per_tap_var_over_mean2_median": 0.1391
+      },
+      "NLOS": {
+        "label": "NLOS",
+        "n_packets": 100,
+        "mean_profile": [
+          77.48,
+          88.62,
+          110.68,
+          76.59,
+          134.82,
+          604.13,
+          1527.95,
+          1520.6,
+          2490.91,
+          7896.29,
+          9072.95,
+          4199.7,
+          6795.21,
+          9263.49,
+          5825.85,
+          3769.71,
+          3255.0,
+          2796.55,
+          2397.8,
+          1857.26,
+          1083.43,
+          517.49,
+          460.72,
+          370.38,
+          557.89,
+          365.55,
+          272.64,
+          278.09,
+          359.48,
+          495.4,
+          573.01,
+          626.14
+        ],
+        "peak_tap": 13,
+        "peak_value": 9263.49,
+        "total_energy_mean": 69721.83,
+        "pooled_tail_stats": {
+          "tail_taps_20_31_mean": 496.686,
+          "tail_var_over_mean2": 0.3921,
+          "tail_median_over_mean": 0.9236,
+          "exponential_model_expects": {
+            "var_over_mean2": 1.0,
+            "median_over_mean": 0.6931
+          }
+        },
+        "per_tap_var_over_mean2_median": 0.1669
+      }
+    },
+    "CFAR_premise_verdict": "See pooled_tail_stats and per_tap_var_over_mean2_median: the measured CIR is a deterministic multipath structure with dispersion far from the exponential model (var/mean^2=1, median/mean=0.693). CFAR analytic factors lose their meaning.",
+    "detectors_on_pure_measured_packets": {
+      "LOS": {
+        "label": "LOS",
+        "bins": [
+          5,
+          26
+        ],
+        "detectors": {
+          "CA": {
+            "declarations_per_packet_mean": 0,
+            "declarations_per_packet_median": 0.0,
+            "packets_with_zero_declarations": 100,
+            "first_declared_tap_mode": null
+          },
+          "OS": {
+            "declarations_per_packet_mean": 0,
+            "declarations_per_packet_median": 0.0,
+            "packets_with_zero_declarations": 100,
+            "first_declared_tap_mode": null
+          },
+          "GO": {
+            "declarations_per_packet_mean": 0,
+            "declarations_per_packet_median": 0.0,
+            "packets_with_zero_declarations": 100,
+            "first_declared_tap_mode": null
+          },
+          "ClutterMap": {
+            "declarations_per_packet_mean": 0,
+            "declarations_per_packet_median": 0.0,
+            "packets_with_zero_declarations": 100,
+            "first_declared_tap_mode": null
+          }
+        }
+      },
+      "NLOS": {
+        "label": "NLOS",
+        "bins": [
+          5,
+          26
+        ],
+        "detectors": {
+          "CA": {
+            "declarations_per_packet_mean": 0,
+            "declarations_per_packet_median": 0.0,
+            "packets_with_zero_declarations": 100,
+            "first_declared_tap_mode": null
+          },
+          "OS": {
+            "declarations_per_packet_mean": 0,
+            "declarations_per_packet_median": 0.0,
+            "packets_with_zero_declarations": 100,
+            "first_declared_tap_mode": null
+          },
+          "GO": {
+            "declarations_per_packet_mean": 0,
+            "declarations_per_packet_median": 0.0,
+            "packets_with_zero_declarations": 100,
+            "first_declared_tap_mode": null
+          },
+          "ClutterMap": {
+            "declarations_per_packet_mean": 0,
+            "declarations_per_packet_median": 0.0,
+            "packets_with_zero_declarations": 100,
+            "first_declared_tap_mode": null
+          }
+        }
+      }
+    },
+    "hybrid_injection": {
+      "LOS": {
+        "Pd_vs_SNR_dB": {
+          "CA": {
+            "0": 0.0,
+            "4": 0.0,
+            "8": 0.8375,
+            "12": 1.0,
+            "16": 1.0,
+            "20": 1.0,
+            "24": 1.0
+          },
+          "OS": {
+            "0": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "12": 1.0,
+            "16": 1.0,
+            "20": 1.0,
+            "24": 1.0
+          },
+          "GO": {
+            "0": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "12": 1.0,
+            "16": 1.0,
+            "20": 1.0,
+            "24": 1.0
+          },
+          "ClutterMap": {
+            "0": 0.0,
+            "4": 0.66875,
+            "8": 1.0,
+            "12": 1.0,
+            "16": 1.0,
+            "20": 1.0,
+            "24": 1.0
+          }
+        },
+        "extra_declarations_per_frame": {
+          "CA": {
+            "0": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "12": 0.0,
+            "16": 0.0,
+            "20": 0.0,
+            "24": 0.0
+          },
+          "OS": {
+            "0": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "12": 0.0,
+            "16": 0.0,
+            "20": 0.0,
+            "24": 0.0
+          },
+          "GO": {
+            "0": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "12": 0.0,
+            "16": 0.0,
+            "20": 0.0,
+            "24": 0.0
+          },
+          "ClutterMap": {
+            "0": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "12": 0.0,
+            "16": 0.0,
+            "20": 0.0,
+            "24": 0.0
+          }
+        },
+        "n_trials_per_snr": 160,
+        "inject_bin": 20,
+        "squared_magnitude_as_statistic": false
+      },
+      "NLOS": {
+        "Pd_vs_SNR_dB": {
+          "CA": {
+            "0": 0.0,
+            "4": 0.0,
+            "8": 0.0875,
+            "12": 1.0,
+            "16": 1.0,
+            "20": 1.0,
+            "24": 1.0
+          },
+          "OS": {
+            "0": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "12": 0.94375,
+            "16": 1.0,
+            "20": 1.0,
+            "24": 1.0
+          },
+          "GO": {
+            "0": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "12": 0.95,
+            "16": 1.0,
+            "20": 1.0,
+            "24": 1.0
+          },
+          "ClutterMap": {
+            "0": 0.03125,
+            "4": 0.8375,
+            "8": 1.0,
+            "12": 1.0,
+            "16": 1.0,
+            "20": 1.0,
+            "24": 1.0
+          }
+        },
+        "extra_declarations_per_frame": {
+          "CA": {
+            "0": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "12": 0.0,
+            "16": 0.0,
+            "20": 0.0,
+            "24": 0.0
+          },
+          "OS": {
+            "0": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "12": 0.0,
+            "16": 0.0,
+            "20": 0.0,
+            "24": 0.0
+          },
+          "GO": {
+            "0": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "12": 0.0,
+            "16": 0.0,
+            "20": 0.0,
+            "24": 0.0
+          },
+          "ClutterMap": {
+            "0": 0.0,
+            "4": 0.0,
+            "8": 0.0,
+            "12": 0.0,
+            "16": 0.0,
+            "20": 0.0,
+            "24": 0.0
+          }
+        },
+        "n_trials_per_snr": 160,
+        "inject_bin": 20,
+        "squared_magnitude_as_statistic": false
+      }
+    },
+    "SNR_for_Pd_0p5_dB_hybrid": {
+      "LOS": {
+        "CA": 6.388,
+        "OS": 10.0,
+        "GO": 10.0,
+        "ClutterMap": 2.991
+      },
+      "NLOS": {
+        "CA": 9.808,
+        "OS": 10.119,
+        "GO": 10.105,
+        "ClutterMap": 2.326
+      }
+    },
+    "OS_minus_CA_at_Pd0p5_dB_hybrid": {
+      "LOS": 3.612,
+      "NLOS": 0.311
+    },
+    "comparison_with_practice_002": {
+      "002_OS_CFAR_loss_vs_CA_dB_synthetic_homogeneous": 0.504,
+      "note": "#002 dB numbers were Swerling-I targets in mean-1 exponential noise over 220 bins with N=16; #003 uses measured 32-tap CIR, N=8, deterministic injection. Do NOT compare absolute Pd50; only compare the sign/order of the OS-CA difference."
+    },
+    "sensitivity": {
+      "OS_rank_k": {
+        "4": {
+          "T_factor": 29.5194,
+          "Pd": {
+            "8": 0.25,
+            "12": 1.0,
+            "16": 1.0,
+            "20": 1.0
+          },
+          "extra_declarations_at_12dB": 0.1875
+        },
+        "5": {
+          "T_factor": 17.2424,
+          "Pd": {
+            "8": 0.025,
+            "12": 1.0,
+            "16": 1.0,
+            "20": 1.0
+          },
+          "extra_declarations_at_12dB": 0.0125
+        },
+        "6": {
+          "T_factor": 11.0859,
+          "Pd": {
+            "8": 0.0,
+            "12": 1.0,
+            "16": 1.0,
+            "20": 1.0
+          },
+          "extra_declarations_at_12dB": 0.0
+        },
+        "7": {
+          "T_factor": 7.3685,
+          "Pd": {
+            "8": 0.138,
+            "12": 1.0,
+            "16": 1.0,
+            "20": 1.0
+          },
+          "extra_declarations_at_12dB": 0.0
+        },
+        "8": {
+          "T_factor": 4.7233,
+          "Pd": {
+            "8": 0.875,
+            "12": 1.0,
+            "16": 1.0,
+            "20": 1.0
+          },
+          "extra_declarations_at_12dB": 0.0
+        }
+      },
+      "guard": {
+        "1": {
+          "bins": [
+            5,
+            26
+          ],
+          "CA_Pd": {
+            "12": 1.0,
+            "16": 1.0
+          },
+          "OS_Pd": {
+            "12": 1.0,
+            "16": 1.0
+          }
+        },
+        "2": {
+          "bins": [
+            6,
+            25
+          ],
+          "CA_Pd": {
+            "12": 1.0,
+            "16": 1.0
+          },
+          "OS_Pd": {
+            "12": 1.0,
+            "16": 1.0
+          }
+        }
+      },
+      "train": {
+        "3": {
+          "N_ref": 6,
+          "k": 4,
+          "CA_alpha": 12.9737,
+          "OS_T": 20.0204,
+          "bins": [
+            4,
+            27
+          ],
+          "CA_Pd": {
+            "12": 1.0,
+            "16": 1.0
+          },
+          "OS_Pd": {
+            "12": 0.675,
+            "16": 1.0
+          }
+        },
+        "4": {
+          "N_ref": 8,
+          "k": 6,
+          "CA_alpha": 10.971,
+          "OS_T": 11.0859,
+          "bins": [
+            5,
+            26
+          ],
+          "CA_Pd": {
+            "12": 1.0,
+            "16": 1.0
+          },
+          "OS_Pd": {
+            "12": 1.0,
+            "16": 1.0
+          }
+        },
+        "5": {
+          "N_ref": 10,
+          "k": 7,
+          "CA_alpha": 9.9526,
+          "OS_T": 11.0801,
+          "bins": [
+            6,
+            25
+          ],
+          "CA_Pd": {
+            "12": 1.0,
+            "16": 1.0
+          },
+          "OS_Pd": {
+            "12": 1.0,
+            "16": 1.0
+          }
+        }
+      },
+      "inject_bin": {
+        "9": {
+          "mean_measured_magnitude_at_bin": 6053.87,
+          "CA_Pd": {
+            "12": 0.0,
+            "16": 1.0
+          },
+          "OS_Pd": {
+            "12": 0.0,
+            "16": 0.8375
+          },
+          "ClutterMap_Pd": {
+            "12": 0.0,
+            "16": 0.85
+          }
+        },
+        "15": {
+          "mean_measured_magnitude_at_bin": 2246.52,
+          "CA_Pd": {
+            "12": 0.0,
+            "16": 1.0
+          },
+          "OS_Pd": {
+            "12": 0.0,
+            "16": 0.8
+          },
+          "ClutterMap_Pd": {
+            "12": 0.9125,
+            "16": 1.0
+          }
+        },
+        "20": {
+          "mean_measured_magnitude_at_bin": 724.01,
+          "CA_Pd": {
+            "12": 1.0,
+            "16": 1.0
+          },
+          "OS_Pd": {
+            "12": 1.0,
+            "16": 1.0
+          },
+          "ClutterMap_Pd": {
+            "12": 1.0,
+            "16": 1.0
+          }
+        },
+        "24": {
+          "mean_measured_magnitude_at_bin": 466.45,
+          "CA_Pd": {
+            "12": 1.0,
+            "16": 1.0
+          },
+          "OS_Pd": {
+            "12": 1.0,
+            "16": 1.0
+          },
+          "ClutterMap_Pd": {
+            "12": 1.0,
+            "16": 1.0
+          }
+        }
+      },
+      "statistic": {
+        "mag": {
+          "CA_Pd": {
+            "12": 1.0,
+            "16": 1.0
+          },
+          "OS_Pd": {
+            "12": 1.0,
+            "16": 1.0
+          }
+        },
+        "mag_squared": {
+          "CA_Pd": {
+            "12": 1.0,
+            "16": 1.0
+          },
+          "OS_Pd": {
+            "12": 1.0,
+            "16": 1.0
+          }
+        }
+      }
+    }
+  },
+  "notes": [
+    "Premise check (LOS tail taps 20-31): var/mean^2 = 0.2835, median/mean = 0.9452; exponential-power model expects 1.0 / 0.6931. NLOS: 0.3921 / 0.9236. These are deterministic multipath + noise, not i.i.d. exponential power.",
+    "Because the premise fails, 'empirical Pfa' cannot be defined on the measured packets without labels. The 'declarations_per_packet' table is a behaviour statistic, NOT a false-alarm rate.",
+    "#002 used an IDEAL known-mean clutter map (M->infinity) and paid for it with a 0.926 high-side FA/frame at a clutter edge. #003 uses a REAL finite-M=32 map estimated from measured LOS packets, so the clutter-map detector is now on the same footing as CA/OS/GO (no free noise-power prior).",
+    "32 taps force N=8 reference cells (train=4/side, guard=1) and only 22 valid bins. #002 used N=16 over 220 bins. Smaller N means larger threshold variance and a noisier OS rank statistic; this alone can change the OS-CA ordering.",
+    "GO's alpha was calibrated on SYNTHETIC exponential noise (common random numbers), because GO-CFAR has no closed-form Pfa; that calibration does not transfer to measured CIR statistics.",
+    "Injection position sensitivity is included because a measured CIR has a dominant LOS/multipath peak: injecting near the peak is a fundamentally different detection problem from injecting in the tail, even at identical nominal SNR.",
+    "Next step: move to a dataset with per-bin ground truth (e.g. UWB-TWHP through-wall pose dataset, DOI 10.57760/sciencedb.41175, CC BY 4.0, pulse-compressed range profiles + synchronized 3D skeleton labels) so Pd/Pfa can be computed on measured data without synthetic injection.",
+    "FINDING 1 (detector silence): on pure measured packets, all four detectors gave 0 declarations in 100/100 packets (verified). Coefficients calibrated to Pfa=1e-3 on i.i.d. exponential noise are far too high for this deterministic multipath structure, so the empirical false-alarm rate collapses to ~0 and the detectors are effectively mute. The failure is a STATISTICAL-MODEL / calibration mismatch, not a detector-ordering problem.",
+    "FINDING 2 (the 0.5 dB claim does not transfer): OS-minus-CA at Pd=0.5 is 3.612 dB (LOS) and 0.311 dB (NLOS) on measured-CIR backgrounds, vs 0.504 dB in #002's homogeneous exponential noise. On LOS the price of ordering grows ~7x, on NLOS it shrinks below the synthetic value. 'OS costs only ~0.5 dB' is a property of the clutter model, not of the detector; a single dB number must never be quoted without the background statistics.",
+    "FINDING 3 (no free false alarms): max extra declarations/frame across the whole hybrid LOS sweep = 0.0000. The design Pfa=1e-3 is not maintained in either direction; with these coefficients the measured background produces essentially no declarations at all, so Pd is bought only by injecting much larger SNR. This is why absolute Pd50 values here must not be read as 'required SNR' for a real system.",
+    "FINDING 4 (nominal SNR is position dependent): at 12 dB injection, tap 9 (near the dominant peak, mean magnitude ~6054) gives CA/OS/ClutterMap Pd = 0/0/0 while tail taps 20/24 (mean ~724/466) give 1.0/1.0/1.0. The same 'SNR' means completely different problems at different CIR taps because the local background scale differs by ~13x. Any paper quoting a single SNR for CIR peak detection should state where in the CIR it applies.",
+    "FINDING 5 (#002 conclusion reproduced on measured background): OS rank k=4 (=N/2) yields 0.1875 extra declarations/frame at 12 dB while k>=6 yields 0, consistent with #002's 'k < N/2 inflates edge false alarms'. k=8 (max) has the largest T-factor gap reversed (T=4.72) and best low-SNR Pd but zero interference tolerance by construction.",
+    "FINDING 6 (small N hurts OS first): with train=3 (N=6) OS Pd@12 dB drops to 0.675 while CA stays at 1.0; at N=8/10 both saturate. 32-tap CIR windows force a small N, which is precisely where ordered-statistic detectors are most fragile.",
+    "Fairness caveat on ClutterMap: it has the best Pd50 (2.991 / 2.326 dB) but it alone uses a per-tap background map estimated from 32 measured packets - extra information that CA/OS/GO do not get - and its beta is still an analytic factor for exponential power. Do not rank it above the others on this basis; #002's IDEAL-map problem is fixed here, the information-asymmetry problem is not.",
+    "Statistic sensitivity caveat: in the 'mag_squared' variant the clutter-map thresholds are NOT rescaled, so only the CA/OS rows of that sub-table are interpretable; both saturate at 12/16 dB, which shows insensitivity at THIS operating point, not in general."
+  ],
+  "runtime_seconds": 1.2
+}
