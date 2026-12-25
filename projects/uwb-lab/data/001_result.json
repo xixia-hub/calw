@@ -1,0 +1,50 @@
+{
+  "practice_id": "001",
+  "topic": "IR-UWB: pulse compression + MTI + micro-Doppler STFT + CA-CFAR",
+  "dependencies": "Python standard library only",
+  "parameters": {
+    "N_fast": 256,
+    "N_slow": 128,
+    "FS_fast_Hz": 39000000000.0,
+    "FS_slow_Hz": 50.0,
+    "centre_Hz": 6800000000.0,
+    "target_bin": 110,
+    "gesture_Hz": 1.2,
+    "breath_Hz": 0.3,
+    "STFT_win": 64,
+    "STFT_hop": 8
+  },
+  "metrics": {
+    "static_clutter_suppression_dB_at_bin_70": 43.63,
+    "target_bin_power_after_MTI": 0.712904,
+    "cfar_detected_bins": [
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114
+    ],
+    "peak_microdoppler_Hz": 2.344,
+    "STFT_freq_resolution_Hz": 0.781,
+    "expected_gesture_Hz": 1.2,
+    "peak_vs_2x_gesture": "2.344 Hz ~ 2 x 1.2 Hz: symmetric back-and-forth displacement folds into the 2nd harmonic",
+    "top5_doppler_bins_Hz": [
+      2.344,
+      3.125,
+      3.906,
+      1.562,
+      4.688
+    ]
+  },
+  "notes": [
+    "Synthetic data, not measured CIR. Purpose: verify the processing chain end to end.",
+    "Mean-cancellation MTI is the simplest static-clutter filter; it also removes zero-Doppler components, so a truly stationary target would disappear.",
+    "CA-CFAR assumes homogeneous clutter; in real multipath use OS-CFAR or clutter-map CFAR instead. With guard=2/train=4 the spread target self-polluted the training cells and NOTHING was detected; widening guard to 6 and train to 8 recovers bins 106-114 around the true target.",
+    "Peak Doppler lands at 2.344 Hz, not the 1.2 Hz oscillation: a symmetric sinusoidal displacement produces two identical motion cycles per period, so energy folds into the 2nd harmonic. Do not read the spectral peak directly as gesture frequency without checking harmonics.",
+    "Next step: replace synthetic frames with a public IR-UWB dataset (e.g. DIAT-uRadHAR or the MDPI RSTDA gesture setup) and compare with MDMamba / RSTDA reported accuracy."
+  ]
+}

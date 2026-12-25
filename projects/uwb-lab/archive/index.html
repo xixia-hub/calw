@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UWB Lab · 技术周报与实践总览</title>
+<style>
+:root{
+  --bg:#f4f7f9; --panel:#ffffff; --ink:#16232b; --muted:#5c6f7a;
+  --line:#dde6eb; --brand:#0c6a75; --brand-soft:#e4f2f3;
+  --accent:#c2620d; --warn:#fff3e0; --warn-ink:#8a4b08;
+  --ok:#0d7a55; --code-bg:#eef3f5; --shadow:0 1px 3px rgba(16,40,50,.07),0 8px 28px rgba(16,40,50,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#111a20; --panel:#18242c; --ink:#e6eef2; --muted:#95a9b4;
+    --line:#2a3a44; --brand:#5ec6cf; --brand-soft:#173038;
+    --accent:#e8a35c; --warn:#3a2a14; --warn-ink:#f0c48a;
+    --ok:#66cfa6; --code-bg:#22313a; --shadow:0 1px 3px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.25); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(12,106,117,.28)}
+a:hover{border-bottom-color:var(--brand)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 72px}
+.topbar{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(8px)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brandmark{display:inline-flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.brandmark i{width:11px;height:11px;border-radius:50%;background:var(--brand);
+  box-shadow:0 0 0 5px var(--brand-soft);display:inline-block}
+.topbar .spacer{flex:1}
+.pill{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.hero{padding:46px 0 26px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);font-weight:700;margin:0 0 12px}
+h1{font-size:34px;line-height:1.3;margin:0 0 14px;letter-spacing:-.01em}
+h1 .sub{display:block;font-size:17px;font-weight:500;color:var(--muted);margin-top:9px;letter-spacing:0}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.meta span{font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:6px 11px;color:var(--muted);box-shadow:var(--shadow)}
+.meta b{color:var(--ink);font-weight:600}
+.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:0}.toc{position:static!important;margin-bottom:28px}}
+.toc{position:sticky;top:70px;font-size:13.5px}
+.toc h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.toc a{display:block;padding:7px 0 7px 12px;border-left:2px solid var(--line);color:var(--muted);border-bottom:0}
+.toc a:hover,.toc a.on{color:var(--brand);border-left-color:var(--brand);background:linear-gradient(90deg,var(--brand-soft),transparent)}
+.content{min-width:0}
+section{scroll-margin-top:76px}
+h2{font-size:22px;line-height:1.4;margin:44px 0 18px;padding-bottom:11px;border-bottom:1px solid var(--line);
+  display:flex;align-items:baseline;gap:12px}
+h2 .num{font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);
+  border-radius:6px;padding:3px 9px;letter-spacing:.06em;white-space:nowrap}
+h3{font-size:17.5px;margin:28px 0 10px;color:var(--ink)}
+h3::before{content:"";display:inline-block;width:5px;height:15px;background:var(--accent);
+  border-radius:2px;margin-right:9px;vertical-align:-2px}
+h4{font-size:15px;margin:20px 0 8px}
+p{margin:11px 0}
+ul,ol{margin:11px 0;padding-left:24px}
+li{margin:6px 0}
+li::marker{color:var(--brand)}
+hr{border:0;border-top:1px dashed var(--line);margin:36px 0}
+code{font:13px/1.6 "SFMono-Regular",Consolas,"Liberation Mono",monospace;background:var(--code-bg);
+  padding:2px 6px;border-radius:5px;color:var(--accent);word-break:break-word}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:15px 17px;overflow:auto}
+pre code{background:none;padding:0;color:var(--ink)}
+blockquote{margin:18px 0;padding:12px 18px;border-left:3px solid var(--brand);background:var(--brand-soft);
+  border-radius:0 9px 9px 0;color:var(--ink)}
+blockquote p{margin:4px 0}
+.tablewrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--brand-soft);color:var(--ink);font-weight:700;font-size:13px;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:rgba(127,160,175,.055)}
+tbody tr:hover{background:var(--brand-soft)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:5px;
+  vertical-align:1px;white-space:nowrap}
+.tag-warn{background:var(--warn);color:var(--warn-ink);border:1px solid rgba(194,98,13,.28)}
+.tag-ok{background:var(--brand-soft);color:var(--brand);border:1px solid rgba(12,106,117,.25)}
+.questions{counter-reset:q;list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.questions li{counter-increment:q;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:9px;padding:14px 18px 14px 52px;position:relative;box-shadow:var(--shadow);margin:0}
+.questions li::before{content:counter(q);position:absolute;left:15px;top:13px;width:24px;height:24px;
+  border-radius:50%;background:var(--warn);color:var(--warn-ink);font-size:12px;font-weight:700;
+  display:grid;place-items:center}
+.note{background:var(--panel);border:1px dashed var(--line);border-radius:9px;padding:13px 17px;
+  font-size:13.5px;color:var(--muted);margin:18px 0}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+figure{margin:20px 0}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:7px;text-align:center}
+.footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+/* 首页组件 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px 18px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:28px;line-height:1.2;color:var(--brand);font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px 20px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--brand)}
+.card .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:700}
+.card h3{margin:0;font-size:16.5px;line-height:1.45}
+.card h3::before{display:none}
+.card p{margin:0;font-size:13.5px;color:var(--muted);flex:1}
+.card .foot{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card a{font-weight:600}
+.bars{margin:16px 0 6px;display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 62px;gap:12px;align-items:center;font-size:13px}
+.bar .track{background:var(--code-bg);border-radius:6px;height:15px;overflow:hidden}
+.bar .fill{height:100%;background:linear-gradient(90deg,var(--brand),#3fa9ad);border-radius:6px}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+@media(max-width:560px){.bar{grid-template-columns:110px minmax(0,1fr) 56px}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:18px 0}
+.gallery figure{margin:0}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--panel)}
+.gallery figcaption{font-size:11.5px;line-height:1.5}
+.timeline{border-left:2px solid var(--line);margin:18px 0 18px 8px;padding-left:22px}
+.timeline .item{position:relative;margin-bottom:18px}
+.timeline .item::before{content:"";position:absolute;left:-28px;top:8px;width:10px;height:10px;
+  border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+.timeline .d{font-size:12px;color:var(--brand);font-weight:700;letter-spacing:.04em}
+.timeline .t{font-size:14px;margin-top:3px}
+/* 方向制周报组件（2026-12-25 改版） */
+.tldr{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--brand);
+  border-radius:0 12px 12px 0;padding:18px 22px;margin:0 0 24px;box-shadow:var(--shadow)}
+.tldr .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-weight:700}
+.tldr .big{font-size:18px;line-height:1.62;margin:8px 0 6px;font-weight:600}
+.tldr p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0 0 18px}
+.board a{display:block;border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:var(--panel);
+  box-shadow:var(--shadow);color:var(--ink);border-bottom:2px solid var(--line)}
+.board a:hover{border-color:var(--brand);transform:translateY(-2px)}
+.board .rk{font-size:11px;color:var(--muted);letter-spacing:.08em}
+.board .nm{font-size:14px;font-weight:650;line-height:1.45;margin:5px 0 9px;display:block}
+.board .sc{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted)}
+.rate{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.r-a{background:#fde8e6;color:#a1271d;border:1px solid #f0b9b4}
+.r-b{background:#fff0dc;color:#8a4b08;border:1px solid #f0cd9a}
+.r-c{background:var(--brand-soft);color:var(--brand);border:1px solid rgba(12,106,117,.25)}
+.r-d{background:var(--code-bg);color:var(--muted);border:1px solid var(--line)}
+@media (prefers-color-scheme:dark){
+  .r-a{background:#4a1f1c;color:#ffb3aa;border-color:#7a3530}
+  .r-b{background:#3a2a14;color:#f0c48a;border-color:#6b4a20}
+}
+.direction{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:22px 26px;margin:0 0 28px;box-shadow:var(--shadow);scroll-margin-top:76px}
+.direction>.dh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+.direction>.dh .id{font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:6px;padding:3px 9px;letter-spacing:.06em}
+.direction>.dh h2{font-size:21px;line-height:1.4;margin:0;border:0;padding:0;display:block}
+.verdict{background:var(--brand-soft);border-radius:10px;padding:13px 17px;font-size:15px;line-height:1.65;margin:0 0 6px}
+.verdict b{color:var(--brand)}
+.blk{margin:20px 0}
+.blk>.bt{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  margin:0 0 9px;display:flex;align-items:center;gap:8px}
+.blk>.bt::before{content:"";width:14px;height:2px;background:var(--accent);display:inline-block}
+.score{display:grid;gap:7px;margin:12px 0}
+.score .row{display:grid;grid-template-columns:110px minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:13px}
+.score .track{background:var(--code-bg);border-radius:5px;height:9px;overflow:hidden}
+.score .fill{height:100%;background:linear-gradient(90deg,var(--brand),#3fa9ad);border-radius:5px}
+.score .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+@media(max-width:560px){.score .row{grid-template-columns:88px minmax(0,1fr) 26px}}
+.decision{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:760px){.decision{grid-template-columns:1fr}}
+.decision .cell{border:1px solid var(--line);border-radius:10px;padding:13px 16px;background:var(--bg)}
+.decision .cell h4{margin:0 0 7px;font-size:13px;color:var(--brand);letter-spacing:.04em}
+.decision .cell p,.decision .cell li{font-size:13.5px;margin:4px 0}
+details.evidence{border:1px dashed var(--line);border-radius:10px;padding:0 16px;margin:14px 0;background:var(--bg)}
+details.evidence>summary{cursor:pointer;padding:11px 0;font-size:13.5px;font-weight:600;color:var(--brand);list-style:none}
+details.evidence>summary::-webkit-details-marker{display:none}
+details.evidence>summary::before{content:"▸ ";display:inline-block}
+details.evidence[open]>summary::before{content:"▾ "}
+details.evidence .inner{padding:4px 0 16px;border-top:1px solid var(--line)}
+.qbox{border-left:3px solid var(--accent);background:var(--warn);border-radius:0 9px 9px 0;
+  padding:11px 16px;margin:18px 0 0;font-size:14px}
+.qbox .ql{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--warn-ink);text-transform:uppercase}
+.qbox p{margin:5px 0 0}
+.pick{background:var(--panel);border:2px solid var(--brand);border-radius:14px;padding:20px 24px;margin:0 0 28px}
+.pick ol{margin:10px 0 0;padding-left:22px}
+.pick li{margin:9px 0}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span class="brandmark"><i></i> UWB Lab</span>
+  <span class="spacer"></span>
+  <span class="pill">每周一 09:00 自动更新</span>
+  <span class="pill">下次运行 2026-12-28</span>
+</div></div>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">UWB / 雷达信号处理 · 长期跟踪工作区</p>
+    <h1>UWB Lab 技术周报与实践总览<span class="sub">按技术方向深度解读与投入评估 · 证据可折叠 · 每周一次可运行实践</span></h1>
+    <div class="meta">
+      <span><b>协作方式</b> 每个方向一个问题，末尾留拍板项</span>
+      <span><b>交付格式</b> HTML（单文件内联样式，可直接打开/分享）</span>
+      <span><b>环境</b> 零依赖优先，Python 标准库</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>5</b><span>期周报（含专题加餐）</span></div>
+      <div class="stat"><b>6</b><span>次可运行实践</span></div>
+      <div class="stat"><b>15</b><span>张结果图</span></div>
+      <div class="stat"><b>方向制</b><span>按投入评级组织</span></div>
+    </div>
+  </header>
+
+  <section id="reports">
+    <h2><span class="num">01</span>周报与专题</h2>
+    <p style="color:var(--muted);font-size:14px">按日期倒序。第 000 期为基线，2026-12-23-c 为按你选定的「1、3 两类问题」做的专题加餐，不占每周固定编号。</p>
+    <div class="grid"><div class="card"><span class="k">第 003 期 · 方向评估版</span><h3>第 003 期 · 五个方向，只有一个现在就该投</h3><p>改版第 1 期：按技术方向 + 五维投入评级重组全部材料。五个方向评分 21→10，仅「标准/频谱合规与认证节奏」为重点投入（FCC reply 2027-01-04）；频率拼接与 4ab 链路预算为有条件投入；感知口径与 Mamba 线分别观察、暂缓。实践 #006 作为频率拼接方向的证据嵌入。</p><div class="foot"><span>2026-12-25</span><a href="weekly/2026-12-25.html">阅读 HTML →</a></div></div><div class="card"><span class="k">专题加餐 · 1、3 两类问题</span><h3>UWB 专题期：MMS 片段合并 × Mamba/SSM 雷达 HAR</h3><p>4ab MMS 相干/非相干/混合累积的定量边界（#004），以及 Mamba/SSM 在雷达 HAR 的复现审计与机制探针（#005）。</p><div class="foot"><span>2026-12-23-c</span><a href="weekly/2026-12-23-c.html">阅读 HTML →</a></div></div><div class="card"><span class="k">第 002 期 · 同日续期</span><h3>UWB / 雷达技术周报 · 第 002 期</h3><p>实测 CIR 上的 CFAR 验证（#003）：合成标定系数在实测背景失效，问题是统计模型而非检测器排序。</p><div class="foot"><span>2026-12-23-b</span><a href="weekly/2026-12-23-b.html">阅读 HTML →</a></div></div><div class="card"><span class="k">第 001 期</span><h3>UWB / 雷达技术周报 · 第 001 期</h3><p>4ab Sensing 白皮书细节、FCC 26-245 合规边界、CFAR 检测器对比与实践 #002。</p><div class="foot"><span>2026-12-23</span><a href="weekly/2026-12-23.html">阅读 HTML →</a></div></div><div class="card"><span class="k">第 000 期 · 基线</span><h3>UWB / 雷达技术周报 · 第 000 期（基线）</h3><p>机制第一期：FiRa Core 4.1 与 4ab 时间差、论文谱系（CNN→Transformer→Mamba/SSM 与 SNN/LSM）、开源清单，以及实践 #001。</p><div class="foot"><span>2026-12-22</span><a href="weekly/2026-12-22.html">阅读 HTML →</a></div></div></div>
+  </section>
+
+  <section id="practice">
+    <h2><span class="num">02</span>可运行实践</h2>
+    <p style="color:var(--muted);font-size:14px">全部为 Python 标准库实现；合成数据已明确标注，不冒充实测。结果含 json 指标与必要的 png 可视化。</p>
+    <div class="grid"><div class="card"><span class="k">实践 #001</span><h3>IR-UWB 微多普勒 + CFAR 链路</h3><p>合成 CIR → 脉冲压缩 → MTI → 慢时间 STFT → CA-CFAR，手写 radix-2 FFT 与 PNG 编码。</p><div class="note" style="margin:0;font-size:12.5px">杂波抑制 43.63 dB；CFAR 检出 9 个距离门；谱峰 2.344 Hz ≈ 2× 手势频率</div><div class="foot"><span><a href="practice/001_ir_uwb_microdoppler_cfar.py">代码</a> · <a href="practice/001_result.json">指标</a> · <a href="practice/001_microdoppler.png">图 2 张</a></span></div></div><div class="card"><span class="k">实践 #002</span><h3>四类 CFAR 等 Pfa 对比</h3><p>CA / OS / GO / clutter-map 在均匀、边缘与多目标遮蔽场景下的检测性能对比。</p><div class="note" style="margin:0;font-size:12.5px">OS(k=0.75N) 治遮蔽；OS−CA 在 Pd=0.5 处仅差 0.504 dB（合成杂波口径）</div><div class="foot"><span><a href="practice/002_cfar_compare.py">代码</a> · <a href="practice/002_result.json">指标</a> · <a href="practice/002_scenarios.png">图 1 张</a></span></div></div><div class="card"><span class="k">实践 #003</span><h3>公开实测 CIR 上复跑四检测器</h3><p>用 hyojun01 v2.1.0 实测 LOS/NLOS CIR 检验 CFAR 的统计前提，含「实测背景 + 合成注入」hybrid 方案。</p><div class="note" style="margin:0;font-size:12.5px">实测尾段 var/mean² 0.2835/0.3921；合成标定系数在纯实测包上 100/100 零声明</div><div class="foot"><span><a href="practice/003_measured_cir_cfar.py">代码</a> · <a href="practice/003_result.json">指标</a> · <a href="practice/003_measured_cir_cfar.png">图 2 张</a></span></div></div><div class="card"><span class="k">实践 #004</span><h3>4ab MMS 片段合并累积策略</h3><p>K=16、Pfa=1e-3 的 Monte Carlo，比较单片段 / 全相干 / 非相干 / 混合 g=4,g=8 在四种信道损伤下的 Pd50 增益。</p><div class="note" style="margin:0;font-size:12.5px">理想全相干 12.01 dB ≈ 10log₁₀16；非相干 8.43 dB；混合 g=8 11.43 dB</div><div class="foot"><span><a href="practice/004_mms_combining.py">代码</a> · <a href="practice/004_result.json">指标</a> · <a href="practice/004_gain_vs_fragments.png">图 5 张</a></span></div></div><div class="card"><span class="k">实践 #005</span><h3>Mamba 选择性扫描机制探针</h3><p>MDMamba / DIAT-μRadHAR 可复现性审计 + 零依赖标量 S6 selective scan 算子验证。</p><div class="note" style="margin:0;font-size:12.5px">selective 70.6±4.1% vs 统计特征 73.7±5.1%；事件/背景峰值比 63.95 vs 51.11</div><div class="foot"><span><a href="practice/005_mamba_scan_radar_har.py">代码</a> · <a href="practice/005_result.json">指标</a> · <a href="practice/005_classification.png">图 2 张</a></span></div></div><div class="card"><span class="k">实践 #006</span><h3>频率拼接链路预算 + 线性 CFO 容忍边界</h3><p>步进频率拼接的等效带宽增益 vs 瞬时 PSD / 占空度成对曲线，加片段间线性频偏对相干 CIR 累积的侵蚀（零依赖，合成数据）。</p><div class="note" style="margin:0;font-size:12.5px">50MHz×16 → 800 MHz 等效带宽 / 18.74 cm（1.6× 优于 500MHz 波形），占空度 1/16；22.5°/片段线性频偏使全相干累积完全失效</div><div class="foot"><span><a href="practice/006_frequency_stitching_cfo.py">代码</a> · <a href="practice/006_result.json">指标</a> · <a href="practice/006_cfo_gain.png">图 3 张</a></span></div></div></div>
+  </section>
+
+  <section id="numbers">
+    <h2><span class="num">03</span>关键量化结果</h2>
+    <h3>#004 · MMS 16 片段累积增益（Pd=0.5 处相对单片段，理想 AWGN，Pfa=1e-3）</h3>
+    <div class="bars"><div class="bar"><span>全相干（K=16）</span><div class="track"><div class="fill" style="width:99.8%"></div></div><span class="v">12.01 dB</span></div><div class="bar"><span>混合 g=8</span><div class="track"><div class="fill" style="width:94.9%"></div></div><span class="v">11.43 dB</span></div><div class="bar"><span>混合 g=4</span><div class="track"><div class="fill" style="width:86.3%"></div></div><span class="v">10.39 dB</span></div><div class="bar"><span>非相干</span><div class="track"><div class="fill" style="width:70.0%"></div></div><span class="v">8.43 dB</span></div><div class="bar"><span>20° 相位噪声</span><div class="track"><div class="fill" style="width:95.5%"></div></div><span class="v">11.50 dB</span></div><div class="bar"><span>25% 深衰落</span><div class="track"><div class="fill" style="width:89.7%"></div></div><span class="v">10.80 dB</span></div></div>
+    <div class="note">理论上限 10log₁₀(16)=12.04 dB，全相干实测 12.01 dB；非相干 8.43 dB；混合 g=4 / g=8 为 10.39 / 11.43 dB。Pfa 门限由 1 万次 H0 Monte Carlo 标定，Pd50 约有 ±0.2–0.5 dB 不确定性，小于 0.5 dB 的差异不要过度解读。</div>
+    <h3>其它值得记住的数</h3>
+    <ul>
+      <li>#001：MTI 静态杂波抑制 <b>43.63 dB</b>；CFAR 检出 106–114 共 9 个距离门（真值 110）；微多普勒谱峰 2.344 Hz ≈ 2× 手势频率。</li>
+      <li>#003：实测 CIR 尾段 var/mean² = 0.2835 / 0.3921（指数模型应为 1.0）→ 合成标定系数在实测背景上 <b>100/100 包零声明</b>。</li>
+      <li>#005：selective 事件/背景峰值比 63.95 vs fixed-dt 51.11；随机权重下统计特征 73.7% 反超 selective 70.6%。</li>
+      <li>#006：50 MHz×16 → 800 MHz 等效带宽、理论分辨力 <b>18.74 cm</b>（1.6× 优于单 500 MHz 波形），占空度 1/16；22.5°/片段线性频偏使全相干累积完全失效，hybrid g=8 仍有 7.20 dB。</li>
+    </ul>
+  </section>
+
+  <section id="gallery">
+    <h2><span class="num">04</span>结果图精选</h2>
+    <div class="gallery"><figure><a href="practice/006_cfo_gain.png" target="_blank"><img src="practice/006_cfo_gain.png" alt="#006 · Pd50 增益随片段间线性相位步进变化（四种累积策略）"></a><figcaption>#006 · Pd50 增益随片段间线性相位步进变化（四种累积策略）</figcaption></figure><figure><a href="practice/006_gain_vs_bandwidth.png" target="_blank"><img src="practice/006_gain_vs_bandwidth.png" alt="#006 · 归一化分辨力增益与占空度的互补曲线"></a><figcaption>#006 · 归一化分辨力增益与占空度的互补曲线</figcaption></figure><figure><a href="practice/006_stitch_profile.png" target="_blank"><img src="practice/006_stitch_profile.png" alt="#006 · 拼接 CIR 主瓣随片段数 K 收窄（旁瓣不变）"></a><figcaption>#006 · 拼接 CIR 主瓣随片段数 K 收窄（旁瓣不变）</figcaption></figure><figure><a href="practice/004_gain_vs_fragments.png" target="_blank"><img src="practice/004_gain_vs_fragments.png" alt="#004 · 累积增益随片段数变化（相干 vs 非相干）"></a><figcaption>#004 · 累积增益随片段数变化（相干 vs 非相干）</figcaption></figure><figure><a href="practice/004_pd_ideal.png" target="_blank"><img src="practice/004_pd_ideal.png" alt="#004 · 理想 AWGN 下四种累积策略的 Pd–SNR 曲线"></a><figcaption>#004 · 理想 AWGN 下四种累积策略的 Pd–SNR 曲线</figcaption></figure><figure><a href="practice/001_range_slowtime.png" target="_blank"><img src="practice/001_range_slowtime.png" alt="#001 · 距离-慢时间图：目标轨迹的正弦摆动"></a><figcaption>#001 · 距离-慢时间图：目标轨迹的正弦摆动</figcaption></figure><figure><a href="practice/001_microdoppler.png" target="_blank"><img src="practice/001_microdoppler.png" alt="#001 · 微多普勒谱：谱峰落在 2 倍频上"></a><figcaption>#001 · 微多普勒谱：谱峰落在 2 倍频上</figcaption></figure><figure><a href="practice/003_pd_curves.png" target="_blank"><img src="practice/003_pd_curves.png" alt="#003 · 实测 CIR 背景下的检测曲线"></a><figcaption>#003 · 实测 CIR 背景下的检测曲线</figcaption></figure><figure><a href="practice/005_scan_response.png" target="_blank"><img src="practice/005_scan_response.png" alt="#005 · selective scan 对事件脉冲的响应"></a><figcaption>#005 · selective scan 对事件脉冲的响应</figcaption></figure></div>
+  </section>
+
+  <section id="mechanism">
+    <h2><span class="num">05</span>机制与目录约定</h2>
+    <div class="timeline">
+      <div class="item"><div class="d">每周一 09:00</div><div class="t">自动任务「UWB 雷达技术周报与算法实践」运行：读 tracking.md 去重 → 三条线检索 → 一次实践 → 写 HTML 周报 → 更新 tracking.md → 刷新本页。</div></div>
+      <div class="item"><div class="d">方向制周报（2026-12-25 改版）</div><div class="t">按技术方向组织：结论 → 本期证据（行业/论文/开源/实践归入方向，默认折叠）→ 深度解读 → 投入评估（五维评分 + 建议动作 + 止损条件）→ 该方向一个问题。顶部 TL;DR 与投入看板，末尾留拍板项。</div></div>
+      <div class="item"><div class="d">交流</div><div class="t">直接回复周报末尾的讨论问题，反馈并入下一期检索侧重与实践选题。</div></div>
+    </div>
+    <div class="note">目录：<code>weekly/YYYY-MM-DD.html</code> 周报 · <code>weekly/_template.html</code> 版式骨架 · <code>practice/NNN_*</code> 实践代码与结果 · <code>tracking.md</code> 长期跟踪清单（去重依据，内部维护仍用 Markdown） · <code>tools/build_reports.py</code> 本页与历史归档构建器。</div>
+  </section>
+
+  <div class="footer">
+    <span>UWB Lab · 每周一 09:00 自动更新</span>
+    <span>本页由 tools/build_reports.py 生成于 2026-12-25 09:42</span>
+  </div>
+</div>
+</body>
+</html>
