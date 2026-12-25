@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UWB / 雷达技术周报 · 第 002 期 · UWB Lab</title>
+<style>
+:root{
+  --bg:#f4f7f9; --panel:#ffffff; --ink:#16232b; --muted:#5c6f7a;
+  --line:#dde6eb; --brand:#0c6a75; --brand-soft:#e4f2f3;
+  --accent:#c2620d; --warn:#fff3e0; --warn-ink:#8a4b08;
+  --ok:#0d7a55; --code-bg:#eef3f5; --shadow:0 1px 3px rgba(16,40,50,.07),0 8px 28px rgba(16,40,50,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#111a20; --panel:#18242c; --ink:#e6eef2; --muted:#95a9b4;
+    --line:#2a3a44; --brand:#5ec6cf; --brand-soft:#173038;
+    --accent:#e8a35c; --warn:#3a2a14; --warn-ink:#f0c48a;
+    --ok:#66cfa6; --code-bg:#22313a; --shadow:0 1px 3px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.25); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(12,106,117,.28)}
+a:hover{border-bottom-color:var(--brand)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 72px}
+.topbar{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(8px)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brandmark{display:inline-flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.brandmark i{width:11px;height:11px;border-radius:50%;background:var(--brand);
+  box-shadow:0 0 0 5px var(--brand-soft);display:inline-block}
+.topbar .spacer{flex:1}
+.pill{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.hero{padding:46px 0 26px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);font-weight:700;margin:0 0 12px}
+h1{font-size:34px;line-height:1.3;margin:0 0 14px;letter-spacing:-.01em}
+h1 .sub{display:block;font-size:17px;font-weight:500;color:var(--muted);margin-top:9px;letter-spacing:0}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.meta span{font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:6px 11px;color:var(--muted);box-shadow:var(--shadow)}
+.meta b{color:var(--ink);font-weight:600}
+.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:0}.toc{position:static!important;margin-bottom:28px}}
+.toc{position:sticky;top:70px;font-size:13.5px}
+.toc h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.toc a{display:block;padding:7px 0 7px 12px;border-left:2px solid var(--line);color:var(--muted);border-bottom:0}
+.toc a:hover,.toc a.on{color:var(--brand);border-left-color:var(--brand);background:linear-gradient(90deg,var(--brand-soft),transparent)}
+.content{min-width:0}
+section{scroll-margin-top:76px}
+h2{font-size:22px;line-height:1.4;margin:44px 0 18px;padding-bottom:11px;border-bottom:1px solid var(--line);
+  display:flex;align-items:baseline;gap:12px}
+h2 .num{font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);
+  border-radius:6px;padding:3px 9px;letter-spacing:.06em;white-space:nowrap}
+h3{font-size:17.5px;margin:28px 0 10px;color:var(--ink)}
+h3::before{content:"";display:inline-block;width:5px;height:15px;background:var(--accent);
+  border-radius:2px;margin-right:9px;vertical-align:-2px}
+h4{font-size:15px;margin:20px 0 8px}
+p{margin:11px 0}
+ul,ol{margin:11px 0;padding-left:24px}
+li{margin:6px 0}
+li::marker{color:var(--brand)}
+hr{border:0;border-top:1px dashed var(--line);margin:36px 0}
+code{font:13px/1.6 "SFMono-Regular",Consolas,"Liberation Mono",monospace;background:var(--code-bg);
+  padding:2px 6px;border-radius:5px;color:var(--accent);word-break:break-word}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:15px 17px;overflow:auto}
+pre code{background:none;padding:0;color:var(--ink)}
+blockquote{margin:18px 0;padding:12px 18px;border-left:3px solid var(--brand);background:var(--brand-soft);
+  border-radius:0 9px 9px 0;color:var(--ink)}
+blockquote p{margin:4px 0}
+.tablewrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--brand-soft);color:var(--ink);font-weight:700;font-size:13px;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:rgba(127,160,175,.055)}
+tbody tr:hover{background:var(--brand-soft)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:5px;
+  vertical-align:1px;white-space:nowrap}
+.tag-warn{background:var(--warn);color:var(--warn-ink);border:1px solid rgba(194,98,13,.28)}
+.tag-ok{background:var(--brand-soft);color:var(--brand);border:1px solid rgba(12,106,117,.25)}
+.questions{counter-reset:q;list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.questions li{counter-increment:q;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:9px;padding:14px 18px 14px 52px;position:relative;box-shadow:var(--shadow);margin:0}
+.questions li::before{content:counter(q);position:absolute;left:15px;top:13px;width:24px;height:24px;
+  border-radius:50%;background:var(--warn);color:var(--warn-ink);font-size:12px;font-weight:700;
+  display:grid;place-items:center}
+.note{background:var(--panel);border:1px dashed var(--line);border-radius:9px;padding:13px 17px;
+  font-size:13.5px;color:var(--muted);margin:18px 0}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+figure{margin:20px 0}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:7px;text-align:center}
+.footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+/* 首页组件 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px 18px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:28px;line-height:1.2;color:var(--brand);font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px 20px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--brand)}
+.card .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:700}
+.card h3{margin:0;font-size:16.5px;line-height:1.45}
+.card h3::before{display:none}
+.card p{margin:0;font-size:13.5px;color:var(--muted);flex:1}
+.card .foot{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card a{font-weight:600}
+.bars{margin:16px 0 6px;display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 62px;gap:12px;align-items:center;font-size:13px}
+.bar .track{background:var(--code-bg);border-radius:6px;height:15px;overflow:hidden}
+.bar .fill{height:100%;background:linear-gradient(90deg,var(--brand),#3fa9ad);border-radius:6px}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+@media(max-width:560px){.bar{grid-template-columns:110px minmax(0,1fr) 56px}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:18px 0}
+.gallery figure{margin:0}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--panel)}
+.gallery figcaption{font-size:11.5px;line-height:1.5}
+.timeline{border-left:2px solid var(--line);margin:18px 0 18px 8px;padding-left:22px}
+.timeline .item{position:relative;margin-bottom:18px}
+.timeline .item::before{content:"";position:absolute;left:-28px;top:8px;width:10px;height:10px;
+  border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+.timeline .d{font-size:12px;color:var(--brand);font-weight:700;letter-spacing:.04em}
+.timeline .t{font-size:14px;margin-top:3px}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span class="brandmark"><i></i> UWB Lab</span>
+  <span class="spacer"></span>
+  <span class="pill">每周一 09:00 自动更新</span>
+  <span class="pill"><a href="../index.html">← 总览</a></span>
+</div></div>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">UWB / 雷达信号处理 · 技术周报</p>
+    <h1>UWB / 雷达技术周报 · 第 002 期</h1>
+    <div class="meta"><span><b>日期</b> 2026-12-23（周三 13:41 自动任务触发）。<strong>同日 09:58 已生成第 001 期 <code>2026-12-23.md</code></strong>，为避免覆盖导致周报断档，本期文件加 <code>-b</code> 后缀，内容独立、与上期连续。</span><span><b>上期</b> 第 001 期（2026-12-23）</span><span><b>本期主线</b> <strong>规则层先从"带宽定义"松绑（FCC 26-245），国内空口国标 GB/T 47520-2026 已实施且仍锚 4z；同时把实践第一次从合成数据搬到公开实测 CIR，发现 CFAR 的统计前提在真实多径上根本不成立</strong></span><span><b>本期实践</b> <code>practice/003_measured_cir_cfar.py</code>（零依赖），结果 <code>003_result.json</code> / <code>003_measured_cir_cfar.png</code> / <code>003_pd_curves.png</code>，输入为落盘的公开实测 CSV</span></div>
+  </header>
+  <div class="layout">
+    <nav class="toc"><h4>本期目录</h4><a href="#s1">一、行业动态</a><a href="#s2">二、期刊 / 会议论文精选（7 篇；前 4 篇为近两周新成果，后 3 篇为本期方法参照）</a><a href="#s3">三、开源项目与新算法</a><a href="#s4">四、本周实践 #003（已完成）</a><a href="#s5">五、下期计划</a><a href="#s6">六、想和你讨论的问题</a></nav>
+    <article class="content">
+      <ul><li>日期：2026-12-23（周三 13:41 自动任务触发）。<strong>同日 09:58 已生成第 001 期 <code>2026-12-23.md</code></strong>，为避免覆盖导致周报断档，本期文件加 <code>-b</code> 后缀，内容独立、与上期连续。</li><li>上期：第 001 期（2026-12-23）</li><li>本期主线：<strong>规则层先从"带宽定义"松绑（FCC 26-245），国内空口国标 GB/T 47520-2026 已实施且仍锚 4z；同时把实践第一次从合成数据搬到公开实测 CIR，发现 CFAR 的统计前提在真实多径上根本不成立</strong></li><li>本期实践：<code>practice/003_measured_cir_cfar.py</code>（零依赖），结果 <code>003_result.json</code> / <code>003_measured_cir_cfar.png</code> / <code>003_pd_curves.png</code>，输入为落盘的公开实测 CSV</li></ul>
+      <hr>
+      <section id="s1"><h2><span class="num">01</span>一、行业动态</h2>
+      <blockquote><p>口径说明：本期刻意提高一手来源占比——FCC / Federal Register、UWB Alliance 官网、FiRa 认证数据库、国家标准全文公开系统、Ceva 官方新闻稿均为一手；媒体聚合、第三方白皮书与厂商自测数字一律标注「<span class="tag tag-warn">待核</span>」。</p></blockquote>
+      <div class="tablewrap"><table><thead><tr><th>时间</th><th>事件</th><th>判断</th></tr></thead><tbody><tr><td>2026-09-30 通过 / 10-01 发布，<strong>11-02 联邦公报</strong>（评论 12-02 截止、reply <strong>2027-01-04</strong>）</td><td><strong>FCC ET Docket No. 26-245 / FCC 26-66《Unleashing the Power of Unlicensed Ultra-Wideband Devices》NPRM</strong>（91 FR 68912）：拟删除 UWB 发射机定义中的 <strong>"at any point in time"</strong>，把历年已批 waiver 法典化，以容纳 <strong>FMCW、步进频率、跳频及其他时变波形</strong>；征询瞬时带宽低于 500 MHz 是否抬高瞬时功率谱密度、是否影响 ARNS / RNSS-GNSS / MSS / 雷达高度表 / 气象雷达保护，并要求评论者提出相应<strong>测量程序</strong>；拟新设"位置感知设备"类别，并探讨为 <strong>AI 赋能 UWB 感知</strong>另设类别。<a href="https://www.federalregister.gov/documents/2026/11/02/2026-22337/unleashing-the-power-of-unlicensed-ultra-wideband-devices-petition-of-robert-bosch-llc-for-amendment" target="_blank" rel="noopener">Federal Register</a> · <a href="https://docs.fcc.gov/public/attachments/FCC-26-66A1.pdf" target="_blank" rel="noopener">NPRM 全文</a> · <a href="https://www.fcc.gov/document/fcc-proposes-modernization-ultra-wideband-technology-rules-0" target="_blank" rel="noopener">FCC 文档页</a></td><td>本期最实质、也最容易被漏掉的一手进展。对算法侧的含义直指上期留下的分歧：加特兰白皮书力推的<strong>频率拼接</strong>、以及步进频率/跳频拼接的等效带宽，<strong>合规空间是先在规则层被打开的，而不是等 4ab 认证</strong>。NPRM 明确征询"与 IEEE 等标准组织正在进行的工作如何对齐"，等于官方确认标准文本仍在演进。注意这是<strong>拟议规则</strong>而非最终规则，不能当作已生效；但波形设计自由度先于认证体系到来，这个时间差本身就是判断依据。</td></tr><tr><td>2026-12-02</td><td><strong>UWB Alliance 与 UWB Coordination Council 提交联合意见</strong>（后者联合 FiRa、CCC、PI/omlox、Alliance for Automotive Innovation）：支持把<strong>最小带宽要求从 500 MHz 降到 50 MHz</strong>、增强室内发射限值、取消 10 秒确认要求、允许固定户外安装、取消玩具限制。另有 10-13 WRC-27 AI 1.7（7.4–8.4 GHz）联合意见、10-09 Ofcom 回应。<a href="https://uwballiance.org/?p=1307" target="_blank" rel="noopener">UWB Alliance 备案页</a></td><td>若 50 MHz 落地，等于把"<strong>窄带辅助 + 宽带拼接</strong>"的合法组合写进规则。对 CIR 处理的直接后果：<strong>有效带宽不再等于瞬时带宽</strong>，距离分辨力要按拼接后的等效带宽算，不能只看某一时刻的 500 MHz。这正是上期讨论问题 2 里最该先厘清的物理量，如今变成了规则条文问题。与 CSA 12-17《更新的超宽带法规支持 Aliro 生态系统》白皮书构成同一波法规现代化。</td></tr><tr><td>2026-12-04（媒体聚合，<span class="tag tag-warn">待核</span>）</td><td><strong>Wi-Fi Alliance 要求逐波形干扰研究</strong>：反对在"适当保护"缺位下放宽定义，担心按<strong>聚合频率覆盖</strong>认定 UWB 而单次发射窄得多，瞬时能量集中会干扰 Wi-Fi / 蓝牙；要求列出哪些波形算 UWB、对每种实质不同的波形单做干扰研究、发射限值与测试方法匹配实际行为。<strong>NTIA</strong> 代表联邦用户支持 FCC 提案，称 UWB 的次级地位与极低功率不会妨碍 7 GHz 联邦使用；<strong>Skyworks</strong> 要求取消 10 秒规则、把"主要手持"改为"移动或便携"、提高固定室内基础设施限值。<a href="https://communicationsdaily.com/article/2026/12/04/wifi-alliance-urges-caution-while-most-commenters-want-updated-uwb-rules-2612030035" target="_blank" rel="noopener">Communications Daily</a></td><td>分歧点不是"要不要现代化"，而是<strong>瞬时 PSD 与测量口径</strong>。对算法侧的冷含义：未来波形设计要附带可论证的测量程序，纯仿真、只报等效带宽增益的论文价值会下降。媒体聚合口径，<span class="tag tag-warn">待核</span> ECFS 原文。</td></tr><tr><td>2026-04-30 发布，<strong>2026-11-01 实施</strong></td><td><strong>GB/T 47520-2026《信息技术 实时定位系统 超宽带定位空中接口协议》</strong>，归口全国信息技术标准化技术委员会，引用 <strong>IEEE 802.15.4:2020 / 802.15.4z:2020</strong>；起草单位含清研讯科、品铂、沃旭、全迹、海康威视、中国电子技术标准化研究院等（国产系统层为主）。<a href="https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=5AB5814B3A833F5108FFD081F2761B9B" target="_blank" rel="noopener">国家标准全文公开系统</a> · <a href="https://ndls.cnis.ac.cn/standard/detail/40f8d36799729aa467fcd630610e4118" target="_blank" rel="noopener">标准详情</a></td><td>上期 iotworld 盘点只提"GB/T 47520-2026 发布"，本期核到<strong>已实施且引用 4z 而非 4ab</strong>，属于已收录条目的进展收敛。含义：国内空口口径当前锚在 4z，4ab 的国内标准化尚未跟上，"参与标准编写在招标与客户信任上加分"是实质门槛而非软文话术。与 FCC 松绑并读，国内外<strong>可用波形空间正在分叉</strong>。</td></tr><tr><td>2026-12-11（认证日期）</td><td><strong>FiRa 认证数据库新增 NewRadioTech NRT83696</strong>（Core 4.0，CRN26012），特性列表含 <strong>Aliro UWB / Aliro Device / Aliro Reader / Aliro Two Ranging Rounds Reader Support</strong>、CCC Digital Key UWB、HPRF、OWR UL-TDoA、Hybrid UWB Scheduling、OWR AoA、多种 TWR 模式等。<a href="https://www.firaconsortium.org/certifications/certified-devices/nrt83696-core-4" target="_blank" rel="noopener">FiRa 认证页</a></td><td><strong>Aliro 特性在 CSA Aliro 1.0 发布（12-17）前 6 天就已通过 FiRa Core 4.0 认证</strong>——这是"认证计划先行、生态发布在后"的直接证据，可收窄上期存疑 #3 的 Aliro 时间口径差异。也说明"Core 4.0 未含 4ab"与"4.0 认证里已有 Aliro"并不矛盾：Aliro 是访问/应用层 profile，不是新 PHY。</td></tr><tr><td>2026-12-18</td><td><strong>Ceva 官方稿</strong>：Ceva-Waves UWB IP 获 OFweek 2026 AIoT 核心技术突破奖；2026-03 推出，称<strong>业界首个符合 802.15.4ab 的 UWB IP</strong>，厂商口径 <strong>30× 测距距离、4× 数据率</strong>、窄带辅助测距、向后兼容 4z；已签首批 licensee、拿下美国某大厂 flagship design win，并与 <strong>LG Electronics</strong> 合作（Ceva 基带 IP + LG UWB RF 做 silicon-ready 平台）。<a href="https://www.ceva-ip.com/press/ceva-waves-uwb-wins-ofweek-2026-aiot-core-technology-breakthrough-award" target="_blank" rel="noopener">Ceva 新闻稿</a></td><td>上期把这条当"信息量低的奖项新闻"，<strong>本期升级判断</strong>：IP 授权侧说明 4ab 已进入商用授权与设计导入，是"规范 draft → IP 授权 → 芯片送样 → 认证 → 量产"链条的中间环。但"30× 测距距离"与存疑 #2「4ab 特定模式相对 4z 提升 8×」是<strong>不同参照、不同模式</strong>，不能混用或互相印证，继续<span class="tag tag-warn">待核</span>。厂商口径。</td></tr><tr><td>2026-12 初（第三方博客，<span class="tag tag-warn">待核</span>）</td><td>称 <strong>802.15.4ab 仍是 IEEE ballot 的 draft v5.0</strong>，但对齐 draft 的芯片已送样；FiRa Core 4.0 于 2025-12 发布、含 UL-TDoA 资产跟踪与 Aliro 支持；Aliro 1.0 记为 CSA "2026-02"。<a href="https://www.nebula-techlab.com/blog/uwb-technology-accuracy-range-limits" target="_blank" rel="noopener">技术博客</a></td><td>与 FCC NPRM 的"与标准组织工作对齐"征询互相印证：<strong>标准文本仍在演进，芯片/IP 已按 draft 先行</strong>。该来源同时给出"Aliro 2026-02"，与三个皮匠报告一致，进一步支持上期存疑 #3 的"阶段差异"解释（2026-02 标准首发 vs 12-17 为 1.0 生态/认证计划 + 首批认证）。第三方博客，<span class="tag tag-warn">待核</span> CSA 原文。</td></tr><tr><td>2026-12-21（媒体口径<span class="tag tag-warn">待核</span>）</td><td><strong>数字钥匙竞合矩阵</strong>：ICCE 2026-06 发布《数字车钥匙系统 第2部分:蓝牙系统要求(2026版)》把 Channel Sounding 的能力协商/测距流程/结果使用纳入规范；星闪进入鸿蒙智行车型（问界 M9 2025-03 首发）；NXP Trimension NCJ29D6 把安全测距与短距雷达合一，BMW 已公开采用。第三方白皮书口径另称蓝牙 CS 精度 0.5 m（理想 20–30 cm）、峰值电流 80 mA（接近国产 UWB 30–40 mA）、信道带宽 2M→1M，并预测"UWB+蓝牙CS+NFC"三模格局。<a href="https://news.qq.com/rain/a/20261221A07EVT00" target="_blank" rel="noopener">腾讯新闻</a> · <a href="https://www.sgpjbg.com/labels/layachannelsounding.html" target="_blank" rel="noopener">AIoT 星图研究院口径</a></td><td><strong>UWB 的护城河不在测距精度，而在雷达功能复用（CPD / 脚踢 / 泊车）与通感一体</strong>。这与上期卓胜微"4ab 感知收益不大"的分歧其实不冲突：一旦感知带宽增益被规则/成本卡住，UWB 相对蓝牙 CS 的差异就只剩雷达复用这一项。全部为媒体/第三方口径，<span class="tag tag-warn">待核</span>。</td></tr><tr><td>时间节点</td><td><strong>FCC 26-245 reply comments 2027-01-04</strong>（本期新增可执行窗口）；RadarConf 2027 产业与展示专题短稿 <strong>12-31 截止</strong>；ICASSP 2027 产业提案 1-31 / Show and Tell 2-02；CES 2027 1/6–9（TRUESENSE Aliro + UWB 演示）。会议日期沿用社区站，<span class="tag tag-warn">待核</span>官网</td><td>1 月初前有三个可投/可提交的窗口，其中 FCC reply comments 最契合本期主题：把"拼接波形的等效带宽增益 vs 瞬时 PSD"写成一份技术性意见，比投会议短稿更直接。</td></tr></tbody></table></div>
+      <p><strong>本期判断</strong>：上期把"频率拼接的有效带宽/距离分辨力增益"列为可验证物理量，本期发现这个物理量的<strong>合规边界</strong>先在 FCC 26-245 被打开（删 "at any point in time"、讨论 50 MHz 最小带宽、拟为 AI 赋能 UWB 感知另设类别），而国内 GB/T 47520-2026 已实施却仍锚 4z。也就是说，决定 4ab Sensing 节奏的可能不是 PHY 细节，而是<strong>规则允许多宽的瞬时带宽、以及用怎样的测量程序证明不干扰既有业务</strong>。对算法节奏的直接含义：从现在起做频率拼接仿真，必须同时给"等效带宽 → 距离分辨力增益"和"瞬时 PSD / 占空度"两条曲线，否则结论无法映射到合规产品。产业侧的分歧（卓胜微 vs 加特兰）本期没有新的公开交锋，但被法规维度重新框定了。</p>
+      <hr>
+      </section>
+      <section id="s2"><h2><span class="num">02</span>二、期刊 / 会议论文精选（7 篇；前 4 篇为近两周新成果，后 3 篇为本期方法参照）</h2>
+      <ol><li><strong>Neuromorphic Integrated Sensing, Communication, and Computation: Sensing-Aware Polarity Coding of Spike-Based Waveforms for Split Inference</strong> — Y. Etiabi, W. Ajib, E. M. Amhoud, H. Elbiaze；arXiv:2612.03346 [eess.SP, cs.AI]，2026-12-02。<a href="https://arxiv.org/abs/2612.03346" target="_blank" rel="noopener">链接</a></li></ol>
+      <p>把 SNN 激活映射到 IR-UWB 波形并做<strong>感知感知的极性编码</strong>，保持 spike 值、支撑与发射能量；相对"坐标打乱"编码，平均归一化积分旁瓣降 <strong>42.6%</strong>，<strong>20 dB 强弱功率比</strong>下弱目标正确测距概率提高 <strong>9.8 个百分点</strong>（原文摘要口径）。<strong>一句话价值</strong>：与 #002 的"20 dB 强干扰夹击 12 dB 弱目标"是同一工作点，但解法从接收端检测器换到<strong>发射端波形极性编码</strong>——遮蔽问题不必只在 CFAR 里解决；也把 SNN 从"分类器轻量化"推进到 ISAC 波形设计。本期最贴实践的一篇。</p>
+      <ol><li><strong>One UWB Radar, Many Views: Comparing and Fusing Signal Representations for Human Activity Recognition</strong> — J. De Moerloose, A. Lambrecht, A. Shahid, E. De Poorter；arXiv:2611.30033 [eess.SP]，2026-11-23（12-16 有引用记录）。<a href="https://arxiv.org/abs/2611.30033" target="_blank" rel="noopener">链接</a></li></ol>
+      <p>天花板安装 IR-UWB、<strong>44 名参与者 / 12 种布局 / 两间卧室</strong>的原始测量开放数据集；1000+ 交叉验证模型下，<strong>处理选择让 macro-F1 最多变化 26 点，是不同表示之间差距的 4 倍</strong>；并统计计算开销与布局/房间偏移。<strong>一句话价值</strong>：本期最强的方法学判断——"选哪种表示"被系统性高估，"每个表示独立调参"才是大头。它从论文侧独立支持了 #003 的结论：<strong>口径与前提比检测器/分类器排序更重要</strong>。</p>
+      <ol><li><strong>WiMLoGeR: Spatially Resolved Multi-Person Gesture Recognition with Distributed Radar</strong> — A. Ghosh, M. Maity, N. Roy, V. K. Singh；arXiv:2612.14047，2026-12-08。<a href="https://arxiv.org/abs/2612.14047" target="_blank" rel="noopener">链接</a></li></ol>
+      <p>COTS UWB 分布式雷达做多人手势：几何感知布设推导可区分分区、zone-conditioned 多普勒感知神经波束形成、<strong>物理电磁仿真训练 + sim-to-real 变换迁移</strong>；仿真未见场景 F1 <strong>96%</strong>，真实 4 人同时手势 zero-shot <strong>71%</strong>、仅 8 个标注样本后 <strong>91%</strong>。<strong>一句话价值</strong>：把合成数据从权宜之计升级为可迁移训练源，但前提是显式 sim-to-real 变换层——这恰好是 #003「实测背景 + 合成注入」必须标注而不能冒充实测的反面提醒。</p>
+      <ol><li><strong>GOPHERS: UWB-Enabled Soil Compaction Estimation via Classical Machine Learning</strong> — M. Krovvidi, J. Lee, D. Glover, E. Vetha, C. Josephson；arXiv:2612.06608 [cs.LG]。<a href="https://arxiv.org/abs/2612.06608" target="_blank" rel="noopener">链接</a></li></ol>
+      <p>商品 UWB 雷达 + 回归式经典 ML 估土壤容重（SBD），同土类田块 RMSE 比两条原理性基线低 <strong>17–28%</strong>、异土类低 <strong>27%</strong>；显式报告体积含水率（VWC）在休耕地出现异常行为，并声明零样本迁移结果需更大更多样数据集才能下结论。<strong>一句话价值</strong>：UWB 雷达观测量外溢到农业 subsurface sensing，且<strong>诚实报告域偏移失效</strong>，比又一篇分类 SOTA 更值得读，也与 #003 的"背景统计决定结论"同构。</p>
+      <ol><li><strong>Optimizing UWB CIR Truncation for NLOS Identification on MCU Deployment</strong> — Y. Jiang, H. Liu, Z. Yang 等；<em>IEEE Communications Letters</em> 2026, 30(1): 1091–1095，DOI <a href="https://doi.org/10.1109/LCOMM.2026.3662481" target="_blank" rel="noopener">10.1109/LCOMM.2026.3662481</a>。<a href="https://search.napstic.cn/literature/periodical/0220260400150518" target="_blank" rel="noopener">条目</a></li></ol>
+      <p>把 CIR 截断形式化为受限、可量化的优化问题，用轻量注意力辅助网络做评估，搜索出 <strong>63 个采样点</strong>的 CIR 子集，NLOS 召回 <strong>93.68%</strong>，并量化部署到 STM32。<strong>一句话价值</strong>：<strong>"取多少 CIR"是比"换什么网络"更划算的自由度</strong>；与 #003 因 32 taps 被迫取 N=8 直接呼应，说明把短 CIR 窗口当全窗口是有硬件依据的取舍，而非偷懒。非近两周新成果，列作方法参照。</p>
+      <ol><li><strong>Low-cost Embedded Breathing Rate Determination Using 802.15.4z IR-UWB Hardware for Remote Healthcare</strong> — A. Lambrecht, S. Luchie, J. Fontaine, B. Van Herbruggen, A. Shahid, E. De Poorter；arXiv:2504.03772（v3，2026 接收稿口径），开放数据集 <a href="https://gitlab.ilabt.imec.be/datasets/uwb-vital-sign-monitoring" target="_blank" rel="noopener">gitlab.ilabt.imec.be/datasets/uwb-vital-sign-monitoring</a>。<a href="https://arxiv.org/html/2504.03772v3" target="_blank" rel="noopener">全文</a></li></ol>
+      <p>CNN 从 CIR 估呼吸率：未见场景 MAE <strong>1.73 BPM</strong> vs 规则法 <strong>3.40 BPM</strong>，加跨人标定后 <strong>0.84 BPM</strong>；8-bit 量化使内存 -67%、推理时间 -62%、MAE 仅 +3%；nRF52840 上 <strong>46 KB 内存 / 199 ms 推理</strong>，20000 mAh 电池下连续监测 <strong>268.2 天</strong>、卧床降采样 <strong>313.8 天</strong>。<strong>一句话价值</strong>：回应上期讨论问题 2 与下期计划 4（CPD 观测时间 / 微动 SNR 约束）——约束清单里一直漏了<strong>内存、推理时延、量化损失</strong>这一维；46 KB 能做呼吸不等于能做泊车，但足以说明上期卓胜微"&lt;300 KB SRAM 基本无法实现泊车"不能按 SRAM 一刀切。非近两周，列作约束参照。</p>
+      <ol><li><strong>Towards mm-Level Accurate UWB Radar: High-Accuracy Phase-Based Obstacle Detection through Multi-Channel Fusion</strong> — J. De Moerloose, A. Shahid, E. De Poorter；arXiv:2606.16657。<a href="https://arxiv.org/pdf/2606.16657" target="_blank" rel="noopener">PDF</a></li></ol>
+      <p>三管线：幅度管线（CFAR + 双站几何粗测距）、相位管线（对始终存在的 LOS 峰抵消振荡器漂移、差分连续相位恢复亚 bin 相对运动）、可靠性管线（局部 SNR → 每通道置信度）。文中给出 <strong>500 MHz 带宽 ≈ 30 cm/bin 原生 CIR 分辨率</strong>、ACIR 累积需雷达与目标静止、Van Herbruggen 双站 ACIR <strong>&lt;9 cm MAE</strong> 为幅度法天花板。<strong>一句话价值</strong>：<strong>本期回应上期讨论问题 2 的关键桥接</strong>——"频率拼接"与"多通道相位融合"是两条不同路径（前者扩有效带宽改善距离分辨力，后者改善亚 bin 相对运动），不可混为一谈；30 cm/bin 也正好量化了 FCC 讨论瞬时带宽 &lt;500 MHz 时算法侧要付的代价。非近两周，列作方法参照。</p>
+      <p><strong>方法学趋势判断</strong>：7 篇里有 3 篇（1/5/6）把<strong>波形编码、输入截断、量化部署</strong>这类"前端与资源约束"当作主贡献，而不是换更深的网络；2 篇（2/3）把"处理选择 / 仿真到实物的变换"显式列为变量并量化其影响；1 篇（7）把带宽物理天花板摆到台面上。结合 #003 的实测结果，一句话概括：<strong>领域瓶颈正从"检测器/分类器排序"上移到"观测量、波形与标定口径"</strong>。这与我们 #001 → #002 → #003 的路线（脉冲压缩 → 检测器定量对比 → 实测前提检验）同向，也说明上期讨论问题 3 "继续往可上板检测器走，还是转向更好的观测量"在本期数据上已经有了倾向性答案：<strong>先解决观测量与标定口径</strong>。</p>
+      <hr>
+      </section>
+      <section id="s3"><h2><span class="num">03</span>三、开源项目与新算法</h2>
+      <div class="tablewrap"><table><thead><tr><th>项目 / 条目</th><th>内容</th><th>状态与可实践点</th></tr></thead><tbody><tr><td><strong>UWB-TWHP: Through-wall 3D Human Pose Estimation Dataset Using UWB Radar</strong>（本期最亮眼，新收录）· <a href="https://www.scidb.cn/en/detail?dataSetId=35686b454c22421e9762e1a15471d81a" target="_blank" rel="noopener">Science Data Bank</a> · DOI <a href="https://doi.org/10.57760/sciencedb.41175" target="_blank" rel="noopener">10.57760/sciencedb.41175</a> / CSTR 31253.11.sciencedb.41175</td><td>国防科大戴永鹏等，2026-07-02 发布 / <strong>2026-10-30 v2 更新</strong>，<strong>CC BY 4.0</strong>，<strong>551.53 GB / 27 个分卷</strong>。15 名志愿者、8 类常见动作、1–3 人多人场景；自研穿墙 UWB 雷达 + 光学动捕同步采集，<strong>脉冲压缩距离剖面与 3D 骨架标签时间对齐</strong>（硬件事件记录 + 软件时间戳匹配）；另含空背景数据（两种起始距离各一套 + 查表 CSV）。配套 3 个 GitHub 仓库：<code>Toby154/UWB-TWHP_Page</code>（详情）、<code>_Post-processing</code>（生成与后处理代码）、<code>_baseline</code>（完整训练/测试脚本、训练模型、训练结果、可视化工具）</td><td><strong>#004 首选</strong>：它提供 #003 最缺的<strong>逐帧真值标签 + 实测距离剖面</strong>，可以在实测数据上直接算 Pd/Pfa，彻底去掉合成注入。状态为公开数据集 + baseline 代码，许可证明确。现实约束是 551.53 GB 体量，需先评估能否分卷取用小样本。</td></tr><tr><td><a href="https://github.com/hyojun01/UWB-RTI-Experimental-Dataset/" target="_blank" rel="noopener">hyojun01/UWB-RTI-Experimental-Dataset</a> v2.1.0 · <a href="https://doi.org/10.5281/zenodo.22887255" target="_blank" rel="noopener">Zenodo 10.5281/zenodo.22887255</a></td><td>上期已收录，本期<strong>状态从"下期首选"变为"已实际使用"</strong>。README 补充口径：原生 CIR 采样间隔约 <strong>1 ns</strong>、CIR 幅度为<strong>仪器单位非 dBm</strong>、tap 索引指存储窗口<strong>非绝对 ToF</strong>、插值显示不产生新样本；Figure 3 两组实验各 100 参考 + 100 目标包共 <strong>400 单链路包</strong>、每包 <strong>32 复数 CIR taps</strong>；明确"不指定未经验证的代表性包"而给出全部记录包；60 个 CSV 共 3,446,630 bytes（约 3.29 MiB）；v2.1.0 才补上 <code>evaluation/</code>。数据/元数据/权重 CC BY 4.0、代码 MIT</td><td>本期已下载 <code>direct_path_blockage</code> 的 LOS/NLOS 两个实测 CSV 落盘为 <code>practice/003_dp_los_cir.csv</code> / <code>003_dp_nlos_cir.csv</code>（byte-for-byte 副本）用于 #003。<strong>判断</strong>：这个仓库的数据质量声明密度（许可证分级、字节数、不指定代表包、版本变更说明、CIR 口径澄清）值得作为我们后续实践产物的模板；上期收录的 JCSantamariaP 时间戳 bug 披露与之同类。训练/验证/测试的<strong>合成数据集仍需向通讯作者索取</strong>，这是它的短板。</td></tr><tr><td><a href="https://github.com/valentinbarral/uwb_los_classification_pdp_dl" target="_blank" rel="noopener">valentinbarral/uwb_los_classification_pdp_dl</a> v0.1 · <a href="https://doi.org/10.5281/zenodo.18195858" target="_blank" rel="noopener">Zenodo 10.5281/zenodo.18195858</a></td><td>本期新收录（2026-01-09，<strong>MIT</strong>，较老但方法相关）：论文 <em>Using the Power Delay Profile to accelerate the training of neural network-based classifiers for LOS/NLOS UWB propagation conditions</em> 的完整复现框架——MATLAB 预处理（解析原始测量、提取 CIR 特征、生成 PDP 表示、随机划分训练/测试集）+ Python/TensorFlow 训练评估 LOS/NLOS 分类器 + 结果可视化</td><td>可实践点：与"完整 CIR"对照 <strong>PDP 截断表示的信息损失</strong>，与论文 5 的 63-tap 截断结论构成一组可验证的"输入截断"对照。许可证明确、代码完整，但依赖 MATLAB + TensorFlow，与本工作区零依赖原则冲突，适合做<strong>方法对照阅读</strong>而非直接跑。</td></tr><tr><td><strong>imec / UGent 实测数据集簇</strong>（上期已收录论文的配套链接补齐，进展更新）</td><td>arXiv:2512.01018v3 机器人障碍建图数据集 <a href="https://gitlab.ilabt.imec.be/datasets/uwb-radar-obstacle-mapping-dataset" target="_blank" rel="noopener">gitlab.ilabt.imec.be/datasets/uwb-radar-obstacle-mapping-dataset</a>（Qorvo QM33120WDK1 + TurtleBot 4，金属/混凝土/胶合板 × channel 5/9，混凝土 ch9 precision 73.42% / recall 83.38%）；arXiv:2504.03772 呼吸数据集（见论文 6）</td><td>状态：论文承诺开源、部分已可访问，<strong>许可证<span class="tag tag-warn">待核</span></strong>。作为 #004 的备选：体量远小于 TWHP，且有 precision/recall 口径，但标签粒度与 CFAR 逐 bin 检测不完全对应。</td></tr><tr><td><strong>ETRI Linear Shift-Sort OS-CFAR 架构</strong>（ITC-CSCC 2026，上期已收录）</td><td>把 OS-CFAR 排序压到 O(N)/时钟</td><td><strong>不重复当作新发现，只更新结论</strong>：#003 的实测结果给它一个新注脚——OS 的排序开销不是唯一短板，<strong>在真实多径上 k 与 N 的选择、以及阈值系数的经验标定，比排序复杂度更决定可用性</strong>（见第四段）。</td></tr></tbody></table></div>
+      <hr>
+      </section>
+      <section id="s4"><h2><span class="num">04</span>四、本周实践 #003（已完成）</h2>
+      <p><code>practice/003_measured_cir_cfar.py</code> — <strong>零依赖</strong>（仅标准库），兑现上期计划第 1 条 / #002 的 next step：把合成距离剖面换成<strong>公开实测 CIR</strong>，复跑 CA / OS / GO / clutter-map 四检测器。</p>
+      <p><strong>数据来源与诚实契约</strong>（比结果本身更重要）：</p>
+      <ul><li>实测数据取自 hyojun01/UWB-RTI-Experimental-Dataset v2.1.0，Figure 3 <code>direct_path_blockage</code> 的 LOS / NLOS 幅度包，<strong>100 包 × 32 taps/条件</strong>，Zenodo 10.5281/zenodo.22887255，数据 CC BY 4.0 / 代码 MIT；本地副本为上游 CSV 的逐字节拷贝。<strong>不是本实验室实测，也不是平方律检波后的距离剖面</strong>；幅度为仪器单位，tap 索引非绝对 ToF。</li><li>实测包<strong>没有逐 tap 目标标签</strong>，因此纯实测数据上<strong>无法计算真正的 Pd / Pfa</strong>，只报"声明数/包"。</li><li>为拿到定量 Pd，采用 <strong>HYBRID = 实测背景 CIR + 合成注入目标</strong>（已知功率），所有 Pd 数字均为 hybrid，<strong>不是实测检测结论</strong>。</li><li>α / T / β 是 #002 中按 <strong>i.i.d. 指数功率（平方律检波 Rayleigh 幅度）</strong> 推得的解析因子；实测 CIR 幅度不满足该假设，本期把它们当作<strong>沿用的固定系数</strong>，而非 Pfa 保证。</li><li>"SNR" 此处定义为注入功率相对该包有效 bins 的<strong>局部中位幅度</strong>；#002 的 SNR 是相对均值-1 指数噪声。<strong>两者绝对 Pd50 不可比，只有同一实验内的 OS−CA 差值可比。</strong></li></ul>
+      <p>参数与标定：32 taps 迫使 <code>train=4/侧 → N=8</code>、<code>guard=1</code>、有效 bins <strong>5–26（22 个）</strong>；<code>k=6 (0.75N)</code>；设计 Pfa=1e-3 用于固定系数得 <strong>CA α=10.9710、OS T=11.0859、GO α=9.7390（合成指数噪声上数值标定，经验 Pfa≈1e-3）、clutter-map β=7.7100（M=32）</strong>。<strong>clutter-map 改用真实有限 M=32 估计图</strong>（前 32 个实测 LOS 包的逐 tap 均值），修掉 #002 "理想已知均值图"的白送先验。</p>
+      <p><strong>核心指标</strong>：</p>
+      <div class="tablewrap"><table><thead><tr><th>指标</th><th>CA</th><th>OS(k=6)</th><th>GO</th><th>ClutterMap</th></tr></thead><tbody><tr><td>纯实测包声明数/包（LOS 与 NLOS 均 100/100 包为零声明）</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Pd=0.5 所需 SNR，LOS hybrid（dB）</td><td>6.388</td><td>10.000</td><td>10.000</td><td>2.991</td></tr><tr><td>Pd=0.5 所需 SNR，NLOS hybrid（dB）</td><td>9.808</td><td>10.119</td><td>10.105</td><td>2.326</td></tr></tbody></table></div>
+      <ul><li><strong>前提检验</strong>：LOS/NLOS 尾段 taps 20–31 的 <code>var/mean²</code> = <strong>0.2835 / 0.3921</strong>（指数功率模型应为 1.0），<code>median/mean</code> = <strong>0.9452 / 0.9236</strong>（模型 0.6931）；逐 tap <code>var/mean²</code> 中位数仅 <strong>0.1391 / 0.1669</strong>。结论：这是<strong>确定性多径结构 + 噪声</strong>，远非 i.i.d. 指数功率。</li><li><strong>OS−CA 差值（Pd=0.5 处）</strong>：LOS <strong>3.612 dB</strong>、NLOS <strong>0.311 dB</strong>，而 #002 合成齐次噪声下为 <strong>0.504 dB</strong>。即"OS 只付约 0.5 dB"是<strong>杂波模型的性质，不是检测器的性质</strong>：LOS 实测背景下代价涨约 7 倍，NLOS 下反而更小。这是对上期"看真实多径下 0.5 dB 是否仍成立"的直接回答——<strong>不成立于 LOS，且方向依赖背景</strong>。</li><li><strong>虚警侧</strong>：整个 LOS hybrid 扫描中，非注入 bin 的额外声明最大值 <strong>0.0000/帧</strong>。设计 Pfa=1e-3 在实测背景上被压到近乎 0，Pd 只能靠注入更大 SNR 买到；所以这里 Pd50 的绝对值<strong>不能读作真实系统"所需 SNR"</strong>。</li><li><strong>参数敏感性</strong>：<code>k=4 (=N/2)</code> 出现 0.1875 额外声明/帧、<code>k≥6</code> 为 0，在实测背景上<strong>复现了 #002 的"k&lt;N/2 边缘虚警激增"</strong>；<code>train=3 (N=6)</code> 时 OS Pd@12 dB 掉到 0.675 而 CA 仍 1.0，说明<strong>小 N 首先伤害有序统计检测器</strong>；注入位置极敏感——12 dB 注入在 tap 9（主峰附近，均值幅度约 6054）时 CA/OS/ClutterMap 的 Pd 全为 0，而尾段 tap 20/24（约 724/466）全为 1.0，即<strong>同一个名义 SNR 在 CIR 不同 tap 是完全不同的检测问题</strong>；<code>mag</code> 与 <code>mag²</code> 在 12/16 dB 工作点均饱和无差异，只能说明该工作点不敏感。</li></ul>
+      <p><strong>踩坑与口径差异</strong>：</p>
+      <ol><li><strong>检测器哑火</strong>：用合成噪声标定的 Pfa=1e-3 系数，在纯实测包上四检测器 100/100 包零声明。失效的是<strong>统计模型/标定</strong>，不是检测器排序——这比 #002 里"CA 被强邻居污染"更基础。</li><li><strong>无标签 → 不能算 Pfa</strong>：因此引入 hybrid 注入并全程显式标注；任何把本节 Pd 当作"实测检测结果"的引用都是错的。</li><li><strong>名义 SNR 位置依赖</strong>：CIR 主峰附近与尾段的局部背景尺度差约 13 倍；论文只报单一 SNR 而不说明注入/测量位于 CIR 何处时，指标不可复现。</li><li><strong>32 taps 的结构性代价</strong>：N=8、22 个有效 bins，与 #002 的 N=16 / 220 bins 不同量级；这本身就足以改变 OS−CA 排序，不能把差异全部归因于"实测 vs 合成"。</li><li><strong>ClutterMap 公平性残留</strong>：它 Pd50 最好（2.991 / 2.326 dB），但独享"前 32 包估计的逐 tap 背景均值"这一额外先验，且 β 仍是指数功率解析因子。#002 的"理想图"问题已修，<strong>信息不对称问题未修</strong>，不可据此排名。</li><li><strong>与论文口径不可并列</strong>：#002 的 0.504 dB 是"均匀环境下 CFAR 损失"，#003 的 3.612/0.311 dB 是"实测多径背景下的 OS−CA 工作点差"，SNR 定义与 N 都不同；上期引用的 AVITEC 2026（K 分布海杂波、Pd=0.8、距离-多普勒图，OS 有 2–3 dB SCR 优势）是第三种口径，三者<strong>不是同一个量</strong>。</li></ol>
+      <p>产物：<code>003_result.json</code>（含全部曲线、敏感性表、15 条 notes、数据源与许可证、hybrid 声明）、<code>003_measured_cir_cfar.png</code>（900×330，LOS/NLOS 平均剖面 dB + 四检测器阈值曲线）、<code>003_pd_curves.png</code>（900×300，Pd–SNR 曲线）、<code>003_dp_los_cir.csv</code> / <code>003_dp_nlos_cir.csv</code>（公开实测输入）。纯标准库 PNG 编码，运行 <strong>1.2 s</strong>。</p>
+      <hr>
+      </section>
+      <section id="s5"><h2><span class="num">05</span>五、下期计划</h2>
+      <ol><li><strong>回应上期问题 3 与 #003 结论，#004 首选改为「实测数据 + 经验标定」</strong>：优先评估 <strong>UWB-TWHP</strong>（带 3D 骨架标签的实测距离剖面，CC BY 4.0）的分卷可得性；若可取少量分卷，则在<strong>有真值标签的实测数据</strong>上把 α / T / β 经验标定到目标虚警，再比较四检测器，彻底去掉合成注入。若体量不可行，退用 imec 机器人建图数据集。上期计划第 1 条"用实测 CIR 复跑四检测器"<strong>本期已兑现</strong>，不重复列为待办。</li><li><strong>回应上期问题 2 / 下期计划 3</strong>：#004 备选定为 <strong>步进频率/频率拼接的链路预算小实验</strong>——给定 50 MHz / 500 MHz 瞬时带宽与拼接方式，输出"CIR 主瓣宽度 → 距离分辨力增益 / PSLR"与"瞬时 PSD / 占空度"成对曲线，对齐 FCC 26-245 的征询点与论文 7 的 30 cm/bin 天花板。是否列为 #004 取决于讨论问题 1、2 的回复。</li><li><strong>回应上期问题 1</strong>：MDMamba / RadMamba / TransCIR 统一口径对照<strong>本期仍未做，如实顺延</strong>。结合论文 2 的"处理选择比表示更重要"，建议先做"统一数据 + 各表示独立调参"的轻量对照，而非逐篇复现 SOTA。上期计划第 2 条"精读 MDMamba 全文"连续两期未完成，不假装完成。</li><li><strong>回应上期问题 4（数据诚实度）</strong>：#003 已选"实测数据 + 明确标注合成注入"，结果证明这条路能暴露合成结论的失效；下期延续"实测优先、合成必标注、不冒充实测"，并把 hyojun01 / JCSantamariaP 的数据质量声明格式作为产物模板。</li><li><strong>回应下期计划 4（CPD 约束清单）</strong>：本期已用 arXiv:2504.03772 补上"46 KB 内存 / 199 ms 推理 / 8-bit 量化 MAE +3% / 268–314 天续航"这一维，与上期 Sensors J. 短窗呼吸（40–90 s → 短窗 XGBoost）、EuRAD CPD 天线/极化论文合并为一段判断性结论：<strong>CPD 的约束是观测时间 × 微动 SNR × 极化天线 × 边缘算力/内存四维，不存在单一主导项</strong>。不写代码。</li><li><strong>跟踪节点</strong>：FCC 26-245 reply comments <strong>2027-01-04</strong>（新增）、RadarConf 2027 产业短稿 12-31、ICASSP 产业提案 1-31 / Show and Tell 2-02、CES 2027 1/6–9、802.15.4ab IEEE ballot 状态与 FiRa 纳入 Core 时间表、GB/T 47520-2026 实施后的认证/招标落地、卓胜微 2027 H1 UWB 量产泊车进展。</li><li><strong>检索配比</strong>：本期产业 8 条（其中一手 5）/ 论文 7 篇 / 开源 5 条 + 1 次实践；本期刻意加大一手来源以降低"<span class="tag tag-warn">待核</span>"比例，后续沿用"固定盯源 + 广泛检索后人工筛"的混合方式。</li></ol>
+      <hr>
+      </section>
+      <section id="s6"><h2><span class="num">06</span>六、想和你讨论的问题</h2>
+      <ol class="questions"><li><strong>#003 的结论要不要改写我们的 CFAR 实践路线</strong>：合成齐次噪声下"OS(k=0.75N) 用 0.5 dB 换抗遮蔽"，在实测 CIR 上变成 LOS 3.6 dB / NLOS 0.3 dB，且四检测器用合成标定系数全部哑火。我的判断是<strong>下一段该做"标定"而不是"检测器"</strong>：用实测背景经验标定 α/T/β 到目标虚警，再谈排序。你同意把 #004 优先级给"实测数据经验标定 + 有标签验证"，还是仍想先做频率拼接链路预算？</li><li><strong>FCC 26-245 把"瞬时带宽 &lt;500 MHz"与 50 MHz 最小带宽摆上台面，你怎么看频率拼接的合规红利</strong>：我的判断是规则松绑先于 4ab 标准落地，因此"等效带宽增益"必须与"瞬时 PSD/占空度"成对评估；若只先仿一个，我选<strong>步进频率拼接的 CIR 主瓣/PSLR</strong>，因为它能直接映射到 30 cm/bin 物理天花板。你的项目里更关心拼接的<strong>分辨力</strong>，还是<strong>瞬时发射合规</strong>？</li><li><strong>GB/T 47520-2026 已实施且引用 4z 而非 4ab</strong>：对国内项目，这是否意味着"4ab 能力"近两年只能作为厂商私有增强、进不了招标技术规格？如果你们参与过国标/行标或招标规格编写，这个判断与一线口径一致吗？这条我不敢替你下结论，想听实际经验。</li><li><strong>#004 的数据现实约束</strong>：UWB-TWHP 是 551.53 GB / 27 分卷、带骨架真值，最理想但下载存储不现实；imec 机器人建图数据集较小、有 precision/recall 但标签粒度不同；继续用 hyojun01 则仍无逐 tap 标签。你倾向"取 TWHP 少量分卷做小样本验证"，还是"用较小数据集换完整可复现"？</li><li><strong>上期问题 5（配比与节奏）仍未答</strong>：本期同日二次触发（09:58 与 13:41），我用 <code>2026-12-23-b.md</code> 避免覆盖。要不要把自动任务触发<strong>固定回周一 09:00、每周仅一次</strong>？另外本期一手来源占比明显提高，你认为产业 / 论文 / 开源的配比还需要调整吗？</li></ol>
+      <hr>
+      <p><em>本期一手来源：FCC / Federal Register、UWB Alliance、FiRa 认证数据库、国家标准全文公开系统、Ceva 官方新闻稿、arXiv / DOI 原文；媒体聚合、第三方白皮书与厂商自测数字均已标注来源与「<span class="tag tag-warn">待核</span>」。论文数字给出处（DOI / arXiv / 卷期），未做独立复现。实践 #003 使用公开实测 CIR（CC BY 4.0），所有 Pd 数字来自「实测背景 + 合成注入」的 hybrid 方案，不得冒充实测检测结果。</em></p>
+      </section>
+      <div class="footer">
+        <span>UWB Lab · 行业动态 / 论文 / 开源 / 可运行实践</span>
+        <span>生成于 2026-12-25 09:12 · 绝对路径 uwb-lab/weekly/</span>
+      </div>
+    </article>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UWB 专题期：MMS 片段合并 × Mamba/SSM 雷达 HAR · UWB Lab</title>
+<style>
+:root{
+  --bg:#f4f7f9; --panel:#ffffff; --ink:#16232b; --muted:#5c6f7a;
+  --line:#dde6eb; --brand:#0c6a75; --brand-soft:#e4f2f3;
+  --accent:#c2620d; --warn:#fff3e0; --warn-ink:#8a4b08;
+  --ok:#0d7a55; --code-bg:#eef3f5; --shadow:0 1px 3px rgba(16,40,50,.07),0 8px 28px rgba(16,40,50,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#111a20; --panel:#18242c; --ink:#e6eef2; --muted:#95a9b4;
+    --line:#2a3a44; --brand:#5ec6cf; --brand-soft:#173038;
+    --accent:#e8a35c; --warn:#3a2a14; --warn-ink:#f0c48a;
+    --ok:#66cfa6; --code-bg:#22313a; --shadow:0 1px 3px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.25); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(12,106,117,.28)}
+a:hover{border-bottom-color:var(--brand)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 72px}
+.topbar{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(8px)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brandmark{display:inline-flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.brandmark i{width:11px;height:11px;border-radius:50%;background:var(--brand);
+  box-shadow:0 0 0 5px var(--brand-soft);display:inline-block}
+.topbar .spacer{flex:1}
+.pill{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.hero{padding:46px 0 26px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);font-weight:700;margin:0 0 12px}
+h1{font-size:34px;line-height:1.3;margin:0 0 14px;letter-spacing:-.01em}
+h1 .sub{display:block;font-size:17px;font-weight:500;color:var(--muted);margin-top:9px;letter-spacing:0}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.meta span{font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:6px 11px;color:var(--muted);box-shadow:var(--shadow)}
+.meta b{color:var(--ink);font-weight:600}
+.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:0}.toc{position:static!important;margin-bottom:28px}}
+.toc{position:sticky;top:70px;font-size:13.5px}
+.toc h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.toc a{display:block;padding:7px 0 7px 12px;border-left:2px solid var(--line);color:var(--muted);border-bottom:0}
+.toc a:hover,.toc a.on{color:var(--brand);border-left-color:var(--brand);background:linear-gradient(90deg,var(--brand-soft),transparent)}
+.content{min-width:0}
+section{scroll-margin-top:76px}
+h2{font-size:22px;line-height:1.4;margin:44px 0 18px;padding-bottom:11px;border-bottom:1px solid var(--line);
+  display:flex;align-items:baseline;gap:12px}
+h2 .num{font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);
+  border-radius:6px;padding:3px 9px;letter-spacing:.06em;white-space:nowrap}
+h3{font-size:17.5px;margin:28px 0 10px;color:var(--ink)}
+h3::before{content:"";display:inline-block;width:5px;height:15px;background:var(--accent);
+  border-radius:2px;margin-right:9px;vertical-align:-2px}
+h4{font-size:15px;margin:20px 0 8px}
+p{margin:11px 0}
+ul,ol{margin:11px 0;padding-left:24px}
+li{margin:6px 0}
+li::marker{color:var(--brand)}
+hr{border:0;border-top:1px dashed var(--line);margin:36px 0}
+code{font:13px/1.6 "SFMono-Regular",Consolas,"Liberation Mono",monospace;background:var(--code-bg);
+  padding:2px 6px;border-radius:5px;color:var(--accent);word-break:break-word}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:15px 17px;overflow:auto}
+pre code{background:none;padding:0;color:var(--ink)}
+blockquote{margin:18px 0;padding:12px 18px;border-left:3px solid var(--brand);background:var(--brand-soft);
+  border-radius:0 9px 9px 0;color:var(--ink)}
+blockquote p{margin:4px 0}
+.tablewrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--brand-soft);color:var(--ink);font-weight:700;font-size:13px;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:rgba(127,160,175,.055)}
+tbody tr:hover{background:var(--brand-soft)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:5px;
+  vertical-align:1px;white-space:nowrap}
+.tag-warn{background:var(--warn);color:var(--warn-ink);border:1px solid rgba(194,98,13,.28)}
+.tag-ok{background:var(--brand-soft);color:var(--brand);border:1px solid rgba(12,106,117,.25)}
+.questions{counter-reset:q;list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.questions li{counter-increment:q;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:9px;padding:14px 18px 14px 52px;position:relative;box-shadow:var(--shadow);margin:0}
+.questions li::before{content:counter(q);position:absolute;left:15px;top:13px;width:24px;height:24px;
+  border-radius:50%;background:var(--warn);color:var(--warn-ink);font-size:12px;font-weight:700;
+  display:grid;place-items:center}
+.note{background:var(--panel);border:1px dashed var(--line);border-radius:9px;padding:13px 17px;
+  font-size:13.5px;color:var(--muted);margin:18px 0}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+figure{margin:20px 0}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:7px;text-align:center}
+.footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+/* 首页组件 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px 18px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:28px;line-height:1.2;color:var(--brand);font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px 20px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--brand)}
+.card .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:700}
+.card h3{margin:0;font-size:16.5px;line-height:1.45}
+.card h3::before{display:none}
+.card p{margin:0;font-size:13.5px;color:var(--muted);flex:1}
+.card .foot{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card a{font-weight:600}
+.bars{margin:16px 0 6px;display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 62px;gap:12px;align-items:center;font-size:13px}
+.bar .track{background:var(--code-bg);border-radius:6px;height:15px;overflow:hidden}
+.bar .fill{height:100%;background:linear-gradient(90deg,var(--brand),#3fa9ad);border-radius:6px}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+@media(max-width:560px){.bar{grid-template-columns:110px minmax(0,1fr) 56px}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:18px 0}
+.gallery figure{margin:0}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--panel)}
+.gallery figcaption{font-size:11.5px;line-height:1.5}
+.timeline{border-left:2px solid var(--line);margin:18px 0 18px 8px;padding-left:22px}
+.timeline .item{position:relative;margin-bottom:18px}
+.timeline .item::before{content:"";position:absolute;left:-28px;top:8px;width:10px;height:10px;
+  border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+.timeline .d{font-size:12px;color:var(--brand);font-weight:700;letter-spacing:.04em}
+.timeline .t{font-size:14px;margin-top:3px}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span class="brandmark"><i></i> UWB Lab</span>
+  <span class="spacer"></span>
+  <span class="pill">每周一 09:00 自动更新</span>
+  <span class="pill"><a href="../index.html">← 总览</a></span>
+</div></div>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">UWB / 雷达信号处理 · 技术周报</p>
+    <h1>UWB 专题期：MMS 片段合并 × Mamba/SSM 雷达 HAR</h1>
+    <div class="meta"><span><b>日期</b> 2026-12-23</span><span><b>性质</b> 应用户选择的 <strong>1、3 两类问题</strong>做的专题加餐，不占每周固定周报编号</span><span><b>关联讨论</b> 基线周报「想和你讨论的问题」第 1、3 条</span><span><b>产物</b> 实践 <code>004_mms_combining.py</code>、<code>005_mamba_scan_radar_har.py</code></span></div>
+  </header>
+  <div class="layout">
+    <nav class="toc"><h4>本期目录</h4><a href="#s1">一、4ab MMS：相干 / 非相干 / 混合累积的定量边界</a><a href="#s2">二、Mamba/SSM 在雷达 HAR：先审计复现，再谈准确率</a><a href="#s3">三、下期计划</a><a href="#s4">四、想和你确认</a></nav>
+    <article class="content">
+      <ul><li>日期：2026-12-23</li><li>性质：应用户选择的 <strong>1、3 两类问题</strong>做的专题加餐，不占每周固定周报编号</li><li>关联讨论：基线周报「想和你讨论的问题」第 1、3 条</li><li>产物：实践 <code>004_mms_combining.py</code>、<code>005_mamba_scan_radar_har.py</code></li></ul>
+      <hr>
+      <section id="s1"><h2><span class="num">01</span>一、4ab MMS：相干 / 非相干 / 混合累积的定量边界</h2>
+      <h3>1.1 先说信息边界</h3>
+      <p>公开可查的 MMS 材料主要来自加特兰白皮书与厂商稿：测距交换拆成多个 1 ms 片段，包含 RSF（测距序列片段）与 RIF（测距完整性片段），接收端跨片段累积 CIR，提升链路预算与抗多径能力；NBA / UWB-Driven / OOB 三种模式主要差在控制与报告阶段由谁承载。<a href="https://www.calterah.com/white-paper/UWB%20white%20papers/426" target="_blank" rel="noopener">白皮书</a>、<a href="https://www.calterah.com/company-news-detail/398" target="_blank" rel="noopener">技术稿</a>。</p>
+      <p>这些材料<strong>没有公开</strong>相干、非相干、分组相干的 Pd–SNR 曲线，也没有给相位噪声/深衰落/NLOS 下的累积损失。本期实践 #004 用显式复基带模型补上这块空白。它是算法级 Monte Carlo，不是 802.15.4ab 符合性测试：不建模 STS、RSF/RIF 时序、同步、ToF 偏差与安全攻击。</p>
+      <h3>1.2 模型与判定口径</h3>
+      <ul><li>K = 16 个片段；每片段 <code>z_k = a_k·exp(jφ_k) + w_k</code>，<code>w_k ~ CN(0,1)</code>。</li><li>单片段 SNR 定义为 <code>|a_k|² / σ²</code>，σ²=1。</li><li>统计量：单片段 <code>|z|²</code>；全相干 <code>|Σz_k|²</code>；非相干 <code>Σ|z_k|²</code>；混合 <code>Σ_groups |Σ_group z_k|²</code>。</li><li>H0 下用 10,000 次 Monte Carlo 标定门限，统一 <strong>Pfa = 1e-3</strong>；SNR 扫 −10…10 dB。</li><li>四种场景：理想 AWGN、20° 相位噪声、25% 概率深衰落至 0.1 倍幅度、20% 概率叠加 0.8 倍幅度随机相位错误路径。</li></ul>
+      <h3>1.3 结果：Pd50 所需 SNR 与相对单片段增益</h3>
+      <div class="tablewrap"><table><thead><tr><th>场景</th><th class="r">单片段 Pd50</th><th class="r">全相干增益</th><th class="r">非相干增益</th><th class="r">混合 g=4</th><th class="r">混合 g=8</th></tr></thead><tbody><tr><td>理想 AWGN</td><td class="r">8.10 dB</td><td class="r"><strong>12.01 dB</strong></td><td class="r">8.43 dB</td><td class="r">10.39 dB</td><td class="r">11.43 dB</td></tr><tr><td>20° 相位噪声</td><td class="r">8.10 dB</td><td class="r"><strong>11.50 dB</strong></td><td class="r">8.38 dB</td><td class="r">10.01 dB</td><td class="r">10.91 dB</td></tr><tr><td>25% 深衰落</td><td class="r">9.14 dB</td><td class="r"><strong>10.80 dB</strong></td><td class="r">8.17 dB</td><td class="r">9.54 dB</td><td class="r">10.30 dB</td></tr><tr><td>20% NLOS 错误路径</td><td class="r">8.46 dB</td><td class="r"><strong>10.39 dB</strong></td><td class="r">8.32 dB</td><td class="r">9.30 dB</td><td class="r">9.94 dB</td></tr></tbody></table></div>
+      <p>关键读数：</p>
+      <ol><li><strong>理想条件下全相干几乎白拿 12 dB</strong>：12.01 dB 实测 vs <code>10log10(16)=12.04 dB</code> 理论。说明模型与实现自洽。</li><li><strong>非相干不是“无增益”</strong>：能量检测同样有分集增益（8.43 dB），但比全相干少约 3.6 dB。差别在相位信息与检波损失，不在“能不能累积”。</li><li><strong>20° 相位噪声只让全相干损失约 0.5 dB</strong>：随机相位主要造成相干幅度衰减，K=16 时尚未灾难化。真正需要警惕的是片段间相位<strong>系统性偏移</strong>（未校准时钟/频偏），而不是零均值随机抖动。</li><li><strong>深衰落与随机相位 NLOS 让全相干损失 1.2–1.6 dB</strong>，但全相干仍优于混合与非相干。注意：本模型的错误路径相位逐片段随机；若错误路径是<strong>固定相位的相干多径</strong>，可能形成一致偏差，结论会不同。</li><li><strong>混合组大小是连续旋钮</strong>：g=8 只让 0.6 dB 就换取更低相位对齐要求；g=4 让约 1.6–1.7 dB。工程上可从 g=8 起步，按实测相位稳定性调整。</li></ol>
+      <h3>1.4 工程建议</h3>
+      <ul><li>默认链路：<strong>全相干累积 + 相位质量监测</strong>；当片段间相位一致性差时退到 <strong>g=8 混合</strong>，再差到 g=4，最后才退纯非相干。</li><li>不要只看累积后 SNR 排名，必须统一 <strong>Pfa 与检测统计量</strong>：不同统计量的门限分布不同。</li><li>下一期应补两个更贴近真实的场景：<strong>固定相位相干 NLOS</strong>、<strong>片段间线性频偏</strong>（相干累积增益随 K 衰减）。还要把 RSF/RIF 的完整性与安全序列是否参与累积分开建模。</li><li>Monte Carlo 限制：Pfa=1e-3、10,000 次 H0 只有约 10 个超阈值样本，Pd50 约有 ±0.2–0.5 dB 不确定性；小于 0.5 dB 的策略差异不要过度解读。</li></ul>
+      <hr>
+      </section>
+      <section id="s2"><h2><span class="num">02</span>二、Mamba/SSM 在雷达 HAR：先审计复现，再谈准确率</h2>
+      <h3>2.1 可复现性审计（2026-12-23）</h3>
+      <div class="tablewrap"><table><thead><tr><th>项目</th><th>结论</th></tr></thead><tbody><tr><td>MDMamba 论文</td><td>DSP 2026，DOI <code>10.1016/j.dsp.2026.106523</code>；自建 IR-UWB 94.38%（1.23M 参数 / 12.56M FLOPs），DIAT-μRadHAR 97.76%</td></tr><tr><td>MDMamba 官方代码</td><td><strong>本轮未找到</strong>。不能把 RadMamba 的代码当成 MDMamba 复现代码</td></tr><tr><td>可用的官方 SSM 基线</td><td><strong>RadMamba</strong>：<code>github.com/lab-emi/AIRHAR</code>，官方 PyTorch 实现，含 DIAT 预处理与实验脚本；测试环境 PyTorch 2.5.1 / Ubuntu 24.04</td></tr><tr><td>DIAT-μRadHAR</td><td>X 波段 <strong>CW 10 GHz</strong>，6 类军事活动，3,780 样本（论文口径）；需从 IEEE DataPort / OpenDataLab 获取</td></tr><tr><td>划分风险</td><td>社区复现警告数据集<strong>无 subject 标签</strong>，无法做 subject-wise split；99%+ 准确率可能乐观。该点仍待原始数据核实</td></tr><tr><td>当前运行环境</td><td>无 torch / numpy / scipy / sklearn / cv2，不能诚实声称完成端到端复现</td></tr></tbody></table></div>
+      <p><strong>判断</strong>：目前最现实的路线不是硬啃 MDMamba，而是先用 RadMamba 官方代码建立 SSM 基线，再决定是否按论文重实现 MDMamba。DIAT 是 CW 域，即使复现成功，也不能直接证明 IR-UWB 域收益。</p>
+      <h3>2.2 零依赖机制探针（实践 #005）</h3>
+      <p>在不能跑 PyTorch 的环境里，我实现了一个标量状态 S6 选择性扫描：</p>
+      <p><code>h_t = exp(Δ_t A) h_{t-1} + Δ_t B_t x_t</code>，<code>Δ_t = softplus(0.7 x_t + 0.15)</code>，<code>y_t = C_t h_t</code>。</p>
+      <p>用 6 类合成微多普勒样序列（每类 60 样本、128 帧、4 通道）、5 次分层 70/30 划分、随机/固定权重、最近质心读出，比较三种表征：</p>
+      <div class="tablewrap"><table><thead><tr><th>表征</th><th class="r">准确率（5 次均值±标准差）</th></tr></thead><tbody><tr><td>输入依赖 Δ（selective）</td><td class="r">70.6% ± 4.1%</td></tr><tr><td>固定 Δ=0.7</td><td class="r">70.0% ± 4.9%</td></tr><tr><td>简单统计特征</td><td class="r"><strong>73.7% ± 5.1%</strong></td></tr></tbody></table></div>
+      <p>选择性探针（背景 + 单事件脉冲）：</p>
+      <ul><li>事件/背景峰值比：selective <strong>63.95</strong> vs fixed-dt <strong>51.11</strong></li><li>平均 Δ：背景 <strong>0.783</strong>，事件处 <strong>0.900</strong>（增大约 15%）</li></ul>
+      <p><strong>怎么读这组数字</strong>：</p>
+      <ul><li>选择性机制确实在工作：事件输入会增大 Δ，状态更新更快，事件响应更突出。</li><li>但随机权重下统计特征略优，说明 <strong>Mamba 的收益必须靠端到端训练才能体现</strong>，不能从“线性复杂度 + 选择性”直接推出准确率更高。</li><li>这组数字<strong>不能</strong>与 MDMamba / RadMamba 的训练准确率比较，也不能用于模型选型；它只验证核心算子与实验协议。</li></ul>
+      <h3>2.3 完整复现方案（下一阶段）</h3>
+      <ol><li>建独立 CPU 环境：Python 3.11 + torch 2.5.1 + AIRHAR 依赖，不污染当前零依赖工作区。</li><li>从 IEEE DataPort 下载 DIAT-μRadHAR，记录校验和、许可证、类别样本数。</li><li>跑 AIRHAR <code>data_prepare.sh</code>，记录 STFT 参数、归一化、图像尺寸、split 索引。</li><li>基线：统计特征 + RF → 小 CNN → RadMamba 官方 → MDMamba 重实现。</li><li>若无 subject 标签：报告 5 个随机 seed 的均值±标准差，并明确 subject-wise 泛化未知；不要天真比较 99%+。</li><li>同时报 accuracy、macro-F1、参数量、FLOPs、CPU 时延、内存。</li><li>最优模型再迁移到 IR-UWB CIR / 微多普勒域；CW DIAT 的结果不等于 UWB 结果。</li></ol>
+      <hr>
+      </section>
+      <section id="s3"><h2><span class="num">03</span>三、下期计划</h2>
+      <ol><li>MMS #004 增补固定相位相干 NLOS 与片段间线性频偏场景，给出“相位校准误差 → 累积增益”的容忍边界。</li><li>调研 IEEE 802.15.4ab 草案/正式文本中关于 CIR 累积的原文表述，替换当前厂商白皮书级依据。</li><li>为 RadMamba 完整复现准备环境与数据清单；若暂不安装 PyTorch，则转向有 subject 标签、可直接读取的 IR-UWB 数据集做基线。</li><li>继续跟踪 MDMamba 是否出现作者代码、补充材料或复现报告。</li></ol>
+      </section>
+      <section id="s4"><h2><span class="num">04</span>四、想和你确认</h2>
+      <ol class="questions"><li>MMS 接收端是否接受“<strong>全相干默认 + g=8 混合兜底</strong>”作为设计起点？</li><li>下一期是否优先补“固定相位相干 NLOS + 线性频偏”这两个更危险的场景？</li><li>是否愿意为完整 RadMamba/MDMamba 复现安装一个独立 CPU PyTorch 环境（依赖与模型环境会占数 GB）？</li><li>DIAT 若无 subject 标签，是接受 5-seed 随机划分口径，还是换有 subject 标签的 IR-UWB 数据集（如 UWB-TWHP，但体量达 551 GB）？</li></ol>
+      </section>
+      <div class="footer">
+        <span>UWB Lab · 行业动态 / 论文 / 开源 / 可运行实践</span>
+        <span>生成于 2026-12-25 09:12 · 绝对路径 uwb-lab/weekly/</span>
+      </div>
+    </article>
+  </div>
+</div>
+</body>
+</html>
