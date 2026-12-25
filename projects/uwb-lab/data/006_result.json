@@ -1,0 +1,1541 @@
+{
+  "practice": "006",
+  "date": "2026-12-25",
+  "title": "Frequency stitching link budget + linear CFO tolerance for coherent CIR combining",
+  "zero_dependency": true,
+  "python_stdlib_only": true,
+  "synthetic_data_declaration": "ALL data in this practice are synthetic (ideal rectangular/Hann spectra and Monte Carlo complex Gaussian fragments). No measured CIR, no hardware, no 802.15.4ab conformance test. Do NOT cite any number here as a measured result.",
+  "experiment_A": {
+    "description": "Ideal stepped-frequency (frequency stitching) link-budget accounting; SYNTHETIC spectra, not measured",
+    "params": {
+      "df_mhz": 1.0,
+      "nfft": 16384,
+      "b_inst_mhz": [
+        50.0,
+        500.0
+      ],
+      "K": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "windows": [
+        "rect",
+        "hann"
+      ],
+      "c_m_s": 299792458.0
+    },
+    "reference_ceiling": {
+      "note": "arXiv:2606.16657 gives ~30 cm/bin native CIR resolution for 500 MHz bandwidth; theory c/(2*500MHz)=30.0 cm",
+      "theory_500mhz_cm": 29.98
+    },
+    "rows": [
+      {
+        "b_inst_mhz": 50.0,
+        "K": 1,
+        "window": "rect",
+        "b_eff_mhz": 50.0,
+        "theory_resolution_cm": 299.792,
+        "numeric_mainlobe_3db_cm": 265.208,
+        "pslr_db": -13.25,
+        "duty_cycle": 1.0,
+        "duty_cycle_db": 0.0,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 1.0
+      },
+      {
+        "b_inst_mhz": 50.0,
+        "K": 2,
+        "window": "rect",
+        "b_eff_mhz": 100.0,
+        "theory_resolution_cm": 149.896,
+        "numeric_mainlobe_3db_cm": 132.583,
+        "pslr_db": -13.26,
+        "duty_cycle": 0.5,
+        "duty_cycle_db": -3.01,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 2.0
+      },
+      {
+        "b_inst_mhz": 50.0,
+        "K": 4,
+        "window": "rect",
+        "b_eff_mhz": 200.0,
+        "theory_resolution_cm": 74.948,
+        "numeric_mainlobe_3db_cm": 66.285,
+        "pslr_db": -13.26,
+        "duty_cycle": 0.25,
+        "duty_cycle_db": -6.02,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 4.0
+      },
+      {
+        "b_inst_mhz": 50.0,
+        "K": 8,
+        "window": "rect",
+        "b_eff_mhz": 400.0,
+        "theory_resolution_cm": 37.474,
+        "numeric_mainlobe_3db_cm": 33.139,
+        "pslr_db": -13.27,
+        "duty_cycle": 0.125,
+        "duty_cycle_db": -9.03,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 8.0
+      },
+      {
+        "b_inst_mhz": 50.0,
+        "K": 16,
+        "window": "rect",
+        "b_eff_mhz": 800.0,
+        "theory_resolution_cm": 18.737,
+        "numeric_mainlobe_3db_cm": 16.566,
+        "pslr_db": -13.27,
+        "duty_cycle": 0.0625,
+        "duty_cycle_db": -12.04,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 16.0
+      },
+      {
+        "b_inst_mhz": 50.0,
+        "K": 1,
+        "window": "hann",
+        "b_eff_mhz": 50.0,
+        "theory_resolution_cm": 299.792,
+        "numeric_mainlobe_3db_cm": 439.961,
+        "pslr_db": -20.16,
+        "duty_cycle": 1.0,
+        "duty_cycle_db": 0.0,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 1.0
+      },
+      {
+        "b_inst_mhz": 50.0,
+        "K": 2,
+        "window": "hann",
+        "b_eff_mhz": 100.0,
+        "theory_resolution_cm": 149.896,
+        "numeric_mainlobe_3db_cm": 217.759,
+        "pslr_db": -20.22,
+        "duty_cycle": 0.5,
+        "duty_cycle_db": -3.01,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 2.0
+      },
+      {
+        "b_inst_mhz": 50.0,
+        "K": 4,
+        "window": "hann",
+        "b_eff_mhz": 200.0,
+        "theory_resolution_cm": 74.948,
+        "numeric_mainlobe_3db_cm": 108.329,
+        "pslr_db": -20.53,
+        "duty_cycle": 0.25,
+        "duty_cycle_db": -6.02,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 4.0
+      },
+      {
+        "b_inst_mhz": 50.0,
+        "K": 8,
+        "window": "hann",
+        "b_eff_mhz": 400.0,
+        "theory_resolution_cm": 37.474,
+        "numeric_mainlobe_3db_cm": 54.022,
+        "pslr_db": -21.15,
+        "duty_cycle": 0.125,
+        "duty_cycle_db": -9.03,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 8.0
+      },
+      {
+        "b_inst_mhz": 50.0,
+        "K": 16,
+        "window": "hann",
+        "b_eff_mhz": 800.0,
+        "theory_resolution_cm": 18.737,
+        "numeric_mainlobe_3db_cm": 26.968,
+        "pslr_db": -22.2,
+        "duty_cycle": 0.0625,
+        "duty_cycle_db": -12.04,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 16.0
+      },
+      {
+        "b_inst_mhz": 500.0,
+        "K": 1,
+        "window": "rect",
+        "b_eff_mhz": 500.0,
+        "theory_resolution_cm": 29.979,
+        "numeric_mainlobe_3db_cm": 26.495,
+        "pslr_db": -13.26,
+        "duty_cycle": 1.0,
+        "duty_cycle_db": 0.0,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 1.0
+      },
+      {
+        "b_inst_mhz": 500.0,
+        "K": 2,
+        "window": "rect",
+        "b_eff_mhz": 1000.0,
+        "theory_resolution_cm": 14.99,
+        "numeric_mainlobe_3db_cm": 13.228,
+        "pslr_db": -13.29,
+        "duty_cycle": 0.5,
+        "duty_cycle_db": -3.01,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 2.0
+      },
+      {
+        "b_inst_mhz": 500.0,
+        "K": 4,
+        "window": "rect",
+        "b_eff_mhz": 2000.0,
+        "theory_resolution_cm": 7.495,
+        "numeric_mainlobe_3db_cm": 6.548,
+        "pslr_db": -13.31,
+        "duty_cycle": 0.25,
+        "duty_cycle_db": -6.02,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 4.0
+      },
+      {
+        "b_inst_mhz": 500.0,
+        "K": 8,
+        "window": "rect",
+        "b_eff_mhz": 4000.0,
+        "theory_resolution_cm": 3.747,
+        "numeric_mainlobe_3db_cm": 3.196,
+        "pslr_db": -13.31,
+        "duty_cycle": 0.125,
+        "duty_cycle_db": -9.03,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 8.0
+      },
+      {
+        "b_inst_mhz": 500.0,
+        "K": 16,
+        "window": "rect",
+        "b_eff_mhz": 8000.0,
+        "theory_resolution_cm": 1.874,
+        "numeric_mainlobe_3db_cm": 1.475,
+        "pslr_db": -13.31,
+        "duty_cycle": 0.0625,
+        "duty_cycle_db": -12.04,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 16.0
+      },
+      {
+        "b_inst_mhz": 500.0,
+        "K": 1,
+        "window": "hann",
+        "b_eff_mhz": 500.0,
+        "theory_resolution_cm": 29.979,
+        "numeric_mainlobe_3db_cm": 43.192,
+        "pslr_db": -22.15,
+        "duty_cycle": 1.0,
+        "duty_cycle_db": 0.0,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 1.0
+      },
+      {
+        "b_inst_mhz": 500.0,
+        "K": 2,
+        "window": "hann",
+        "b_eff_mhz": 1000.0,
+        "theory_resolution_cm": 14.99,
+        "numeric_mainlobe_3db_cm": 21.565,
+        "pslr_db": -24.99,
+        "duty_cycle": 0.5,
+        "duty_cycle_db": -3.01,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 2.0
+      },
+      {
+        "b_inst_mhz": 500.0,
+        "K": 4,
+        "window": "hann",
+        "b_eff_mhz": 2000.0,
+        "theory_resolution_cm": 7.495,
+        "numeric_mainlobe_3db_cm": 10.766,
+        "pslr_db": -28.48,
+        "duty_cycle": 0.25,
+        "duty_cycle_db": -6.02,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 4.0
+      },
+      {
+        "b_inst_mhz": 500.0,
+        "K": 8,
+        "window": "hann",
+        "b_eff_mhz": 4000.0,
+        "theory_resolution_cm": 3.747,
+        "numeric_mainlobe_3db_cm": 5.37,
+        "pslr_db": -31.75,
+        "duty_cycle": 0.125,
+        "duty_cycle_db": -9.03,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 8.0
+      },
+      {
+        "b_inst_mhz": 500.0,
+        "K": 16,
+        "window": "hann",
+        "b_eff_mhz": 8000.0,
+        "theory_resolution_cm": 1.874,
+        "numeric_mainlobe_3db_cm": 2.519,
+        "pslr_db": -31.75,
+        "duty_cycle": 0.0625,
+        "duty_cycle_db": -12.04,
+        "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+        "total_energy_rel_db_at_fixed_time": 0.0,
+        "resolution_gain_vs_K1": 16.0
+      }
+    ],
+    "curves": {
+      "50MHz_rect": [
+        {
+          "b_inst_mhz": 50.0,
+          "K": 1,
+          "window": "rect",
+          "b_eff_mhz": 50.0,
+          "theory_resolution_cm": 299.792,
+          "numeric_mainlobe_3db_cm": 265.208,
+          "pslr_db": -13.25,
+          "duty_cycle": 1.0,
+          "duty_cycle_db": 0.0,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 1.0
+        },
+        {
+          "b_inst_mhz": 50.0,
+          "K": 2,
+          "window": "rect",
+          "b_eff_mhz": 100.0,
+          "theory_resolution_cm": 149.896,
+          "numeric_mainlobe_3db_cm": 132.583,
+          "pslr_db": -13.26,
+          "duty_cycle": 0.5,
+          "duty_cycle_db": -3.01,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 2.0
+        },
+        {
+          "b_inst_mhz": 50.0,
+          "K": 4,
+          "window": "rect",
+          "b_eff_mhz": 200.0,
+          "theory_resolution_cm": 74.948,
+          "numeric_mainlobe_3db_cm": 66.285,
+          "pslr_db": -13.26,
+          "duty_cycle": 0.25,
+          "duty_cycle_db": -6.02,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 4.0
+        },
+        {
+          "b_inst_mhz": 50.0,
+          "K": 8,
+          "window": "rect",
+          "b_eff_mhz": 400.0,
+          "theory_resolution_cm": 37.474,
+          "numeric_mainlobe_3db_cm": 33.139,
+          "pslr_db": -13.27,
+          "duty_cycle": 0.125,
+          "duty_cycle_db": -9.03,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 8.0
+        },
+        {
+          "b_inst_mhz": 50.0,
+          "K": 16,
+          "window": "rect",
+          "b_eff_mhz": 800.0,
+          "theory_resolution_cm": 18.737,
+          "numeric_mainlobe_3db_cm": 16.566,
+          "pslr_db": -13.27,
+          "duty_cycle": 0.0625,
+          "duty_cycle_db": -12.04,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 16.0
+        }
+      ],
+      "50MHz_hann": [
+        {
+          "b_inst_mhz": 50.0,
+          "K": 1,
+          "window": "hann",
+          "b_eff_mhz": 50.0,
+          "theory_resolution_cm": 299.792,
+          "numeric_mainlobe_3db_cm": 439.961,
+          "pslr_db": -20.16,
+          "duty_cycle": 1.0,
+          "duty_cycle_db": 0.0,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 1.0
+        },
+        {
+          "b_inst_mhz": 50.0,
+          "K": 2,
+          "window": "hann",
+          "b_eff_mhz": 100.0,
+          "theory_resolution_cm": 149.896,
+          "numeric_mainlobe_3db_cm": 217.759,
+          "pslr_db": -20.22,
+          "duty_cycle": 0.5,
+          "duty_cycle_db": -3.01,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 2.0
+        },
+        {
+          "b_inst_mhz": 50.0,
+          "K": 4,
+          "window": "hann",
+          "b_eff_mhz": 200.0,
+          "theory_resolution_cm": 74.948,
+          "numeric_mainlobe_3db_cm": 108.329,
+          "pslr_db": -20.53,
+          "duty_cycle": 0.25,
+          "duty_cycle_db": -6.02,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 4.0
+        },
+        {
+          "b_inst_mhz": 50.0,
+          "K": 8,
+          "window": "hann",
+          "b_eff_mhz": 400.0,
+          "theory_resolution_cm": 37.474,
+          "numeric_mainlobe_3db_cm": 54.022,
+          "pslr_db": -21.15,
+          "duty_cycle": 0.125,
+          "duty_cycle_db": -9.03,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 8.0
+        },
+        {
+          "b_inst_mhz": 50.0,
+          "K": 16,
+          "window": "hann",
+          "b_eff_mhz": 800.0,
+          "theory_resolution_cm": 18.737,
+          "numeric_mainlobe_3db_cm": 26.968,
+          "pslr_db": -22.2,
+          "duty_cycle": 0.0625,
+          "duty_cycle_db": -12.04,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 16.0
+        }
+      ],
+      "500MHz_rect": [
+        {
+          "b_inst_mhz": 500.0,
+          "K": 1,
+          "window": "rect",
+          "b_eff_mhz": 500.0,
+          "theory_resolution_cm": 29.979,
+          "numeric_mainlobe_3db_cm": 26.495,
+          "pslr_db": -13.26,
+          "duty_cycle": 1.0,
+          "duty_cycle_db": 0.0,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 1.0
+        },
+        {
+          "b_inst_mhz": 500.0,
+          "K": 2,
+          "window": "rect",
+          "b_eff_mhz": 1000.0,
+          "theory_resolution_cm": 14.99,
+          "numeric_mainlobe_3db_cm": 13.228,
+          "pslr_db": -13.29,
+          "duty_cycle": 0.5,
+          "duty_cycle_db": -3.01,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 2.0
+        },
+        {
+          "b_inst_mhz": 500.0,
+          "K": 4,
+          "window": "rect",
+          "b_eff_mhz": 2000.0,
+          "theory_resolution_cm": 7.495,
+          "numeric_mainlobe_3db_cm": 6.548,
+          "pslr_db": -13.31,
+          "duty_cycle": 0.25,
+          "duty_cycle_db": -6.02,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 4.0
+        },
+        {
+          "b_inst_mhz": 500.0,
+          "K": 8,
+          "window": "rect",
+          "b_eff_mhz": 4000.0,
+          "theory_resolution_cm": 3.747,
+          "numeric_mainlobe_3db_cm": 3.196,
+          "pslr_db": -13.31,
+          "duty_cycle": 0.125,
+          "duty_cycle_db": -9.03,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 8.0
+        },
+        {
+          "b_inst_mhz": 500.0,
+          "K": 16,
+          "window": "rect",
+          "b_eff_mhz": 8000.0,
+          "theory_resolution_cm": 1.874,
+          "numeric_mainlobe_3db_cm": 1.475,
+          "pslr_db": -13.31,
+          "duty_cycle": 0.0625,
+          "duty_cycle_db": -12.04,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 16.0
+        }
+      ],
+      "500MHz_hann": [
+        {
+          "b_inst_mhz": 500.0,
+          "K": 1,
+          "window": "hann",
+          "b_eff_mhz": 500.0,
+          "theory_resolution_cm": 29.979,
+          "numeric_mainlobe_3db_cm": 43.192,
+          "pslr_db": -22.15,
+          "duty_cycle": 1.0,
+          "duty_cycle_db": 0.0,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 1.0
+        },
+        {
+          "b_inst_mhz": 500.0,
+          "K": 2,
+          "window": "hann",
+          "b_eff_mhz": 1000.0,
+          "theory_resolution_cm": 14.99,
+          "numeric_mainlobe_3db_cm": 21.565,
+          "pslr_db": -24.99,
+          "duty_cycle": 0.5,
+          "duty_cycle_db": -3.01,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 2.0
+        },
+        {
+          "b_inst_mhz": 500.0,
+          "K": 4,
+          "window": "hann",
+          "b_eff_mhz": 2000.0,
+          "theory_resolution_cm": 7.495,
+          "numeric_mainlobe_3db_cm": 10.766,
+          "pslr_db": -28.48,
+          "duty_cycle": 0.25,
+          "duty_cycle_db": -6.02,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 4.0
+        },
+        {
+          "b_inst_mhz": 500.0,
+          "K": 8,
+          "window": "hann",
+          "b_eff_mhz": 4000.0,
+          "theory_resolution_cm": 3.747,
+          "numeric_mainlobe_3db_cm": 5.37,
+          "pslr_db": -31.75,
+          "duty_cycle": 0.125,
+          "duty_cycle_db": -9.03,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 8.0
+        },
+        {
+          "b_inst_mhz": 500.0,
+          "K": 16,
+          "window": "hann",
+          "b_eff_mhz": 8000.0,
+          "theory_resolution_cm": 1.874,
+          "numeric_mainlobe_3db_cm": 2.519,
+          "pslr_db": -31.75,
+          "duty_cycle": 0.0625,
+          "duty_cycle_db": -12.04,
+          "instantaneous_psd_rel_db_at_fixed_power": 0.0,
+          "total_energy_rel_db_at_fixed_time": 0.0,
+          "resolution_gain_vs_K1": 16.0
+        }
+      ]
+    }
+  },
+  "experiment_BC": {
+    "description": "Linear fragment-to-fragment phase ramp (CFO) tolerance + fixed-phase coherent NLOS; SYNTHETIC Monte Carlo, not measured",
+    "params": {
+      "K": 16,
+      "Pfa": 0.001,
+      "n_h0": 20000,
+      "n_trials": 5000,
+      "snr_db": [
+        -10.0,
+        -7.5,
+        -5.0,
+        -2.5,
+        0.0,
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5,
+        15.0
+      ],
+      "seed": 20261225,
+      "strategies": [
+        "single",
+        "coherent",
+        "incoherent",
+        "hybrid4",
+        "hybrid8"
+      ]
+    },
+    "h0_thresholds": {
+      "single": 6.62431,
+      "coherent": 107.48833,
+      "incoherent": 31.41033,
+      "hybrid4": 51.17012,
+      "hybrid8": 73.76003
+    },
+    "analytic_loss_curve": [
+      {
+        "dphi_deg": 0,
+        "eta": 1.0,
+        "energy_loss_db": -0.0,
+        "eta_hybrid8": 1.0,
+        "eta_hybrid4": 1.0
+      },
+      {
+        "dphi_deg": 1,
+        "eta": 0.993544,
+        "energy_loss_db": 0.028,
+        "eta_hybrid8": 0.998402,
+        "eta_hybrid4": 0.999619
+      },
+      {
+        "dphi_deg": 2,
+        "eta": 0.974374,
+        "energy_loss_db": 0.113,
+        "eta_hybrid8": 0.993619,
+        "eta_hybrid4": 0.998478
+      },
+      {
+        "dphi_deg": 3,
+        "eta": 0.94308,
+        "energy_loss_db": 0.255,
+        "eta_hybrid8": 0.985689,
+        "eta_hybrid4": 0.996578
+      },
+      {
+        "dphi_deg": 4,
+        "eta": 0.900619,
+        "energy_loss_db": 0.455,
+        "eta_hybrid8": 0.974671,
+        "eta_hybrid4": 0.993922
+      },
+      {
+        "dphi_deg": 5,
+        "eta": 0.848274,
+        "energy_loss_db": 0.715,
+        "eta_hybrid8": 0.960648,
+        "eta_hybrid4": 0.990516
+      },
+      {
+        "dphi_deg": 6,
+        "eta": 0.787602,
+        "energy_loss_db": 1.037,
+        "eta_hybrid8": 0.943727,
+        "eta_hybrid4": 0.986365
+      },
+      {
+        "dphi_deg": 7,
+        "eta": 0.720374,
+        "energy_loss_db": 1.424,
+        "eta_hybrid8": 0.924034,
+        "eta_hybrid4": 0.981476
+      },
+      {
+        "dphi_deg": 8,
+        "eta": 0.648502,
+        "energy_loss_db": 1.881,
+        "eta_hybrid8": 0.901717,
+        "eta_hybrid4": 0.975859
+      },
+      {
+        "dphi_deg": 9,
+        "eta": 0.573966,
+        "energy_loss_db": 2.411,
+        "eta_hybrid8": 0.876942,
+        "eta_hybrid4": 0.969523
+      },
+      {
+        "dphi_deg": 10,
+        "eta": 0.498736,
+        "energy_loss_db": 3.021,
+        "eta_hybrid8": 0.849891,
+        "eta_hybrid4": 0.962479
+      },
+      {
+        "dphi_deg": 11,
+        "eta": 0.424703,
+        "energy_loss_db": 3.719,
+        "eta_hybrid8": 0.820761,
+        "eta_hybrid4": 0.95474
+      },
+      {
+        "dphi_deg": 12,
+        "eta": 0.353606,
+        "energy_loss_db": 4.515,
+        "eta_hybrid8": 0.789765,
+        "eta_hybrid4": 0.946319
+      },
+      {
+        "dphi_deg": 13,
+        "eta": 0.286979,
+        "energy_loss_db": 5.421,
+        "eta_hybrid8": 0.757124,
+        "eta_hybrid4": 0.937231
+      },
+      {
+        "dphi_deg": 14,
+        "eta": 0.226101,
+        "energy_loss_db": 6.457,
+        "eta_hybrid8": 0.723069,
+        "eta_hybrid4": 0.927491
+      },
+      {
+        "dphi_deg": 15,
+        "eta": 0.171959,
+        "energy_loss_db": 7.646,
+        "eta_hybrid8": 0.687838,
+        "eta_hybrid4": 0.917117
+      },
+      {
+        "dphi_deg": 16,
+        "eta": 0.125232,
+        "energy_loss_db": 9.023,
+        "eta_hybrid8": 0.651673,
+        "eta_hybrid4": 0.906126
+      },
+      {
+        "dphi_deg": 17,
+        "eta": 0.086278,
+        "energy_loss_db": 10.641,
+        "eta_hybrid8": 0.614819,
+        "eta_hybrid4": 0.894539
+      },
+      {
+        "dphi_deg": 18,
+        "eta": 0.055148,
+        "energy_loss_db": 12.585,
+        "eta_hybrid8": 0.577521,
+        "eta_hybrid4": 0.882374
+      },
+      {
+        "dphi_deg": 19,
+        "eta": 0.031605,
+        "energy_loss_db": 15.002,
+        "eta_hybrid8": 0.54002,
+        "eta_hybrid4": 0.869652
+      },
+      {
+        "dphi_deg": 20,
+        "eta": 0.015154,
+        "energy_loss_db": 18.195,
+        "eta_hybrid8": 0.502554,
+        "eta_hybrid4": 0.856396
+      },
+      {
+        "dphi_deg": 21,
+        "eta": 0.005085,
+        "energy_loss_db": 22.937,
+        "eta_hybrid8": 0.465353,
+        "eta_hybrid4": 0.842628
+      },
+      {
+        "dphi_deg": 22,
+        "eta": 0.000522,
+        "energy_loss_db": 32.823,
+        "eta_hybrid8": 0.42864,
+        "eta_hybrid4": 0.828371
+      },
+      {
+        "dphi_deg": 23,
+        "eta": 0.000478,
+        "energy_loss_db": 33.204,
+        "eta_hybrid8": 0.392627,
+        "eta_hybrid4": 0.81365
+      },
+      {
+        "dphi_deg": 24,
+        "eta": 0.003906,
+        "energy_loss_db": 24.082,
+        "eta_hybrid8": 0.357512,
+        "eta_hybrid4": 0.798489
+      },
+      {
+        "dphi_deg": 25,
+        "eta": 0.009754,
+        "energy_loss_db": 20.108,
+        "eta_hybrid8": 0.323481,
+        "eta_hybrid4": 0.782915
+      },
+      {
+        "dphi_deg": 26,
+        "eta": 0.017014,
+        "energy_loss_db": 17.692,
+        "eta_hybrid8": 0.290705,
+        "eta_hybrid4": 0.766952
+      },
+      {
+        "dphi_deg": 27,
+        "eta": 0.024764,
+        "energy_loss_db": 16.062,
+        "eta_hybrid8": 0.259336,
+        "eta_hybrid4": 0.750628
+      },
+      {
+        "dphi_deg": 28,
+        "eta": 0.032207,
+        "energy_loss_db": 14.92,
+        "eta_hybrid8": 0.22951,
+        "eta_hybrid4": 0.73397
+      },
+      {
+        "dphi_deg": 29,
+        "eta": 0.038692,
+        "energy_loss_db": 14.124,
+        "eta_hybrid8": 0.201345,
+        "eta_hybrid4": 0.717004
+      },
+      {
+        "dphi_deg": 30,
+        "eta": 0.043735,
+        "energy_loss_db": 13.592,
+        "eta_hybrid8": 0.17494,
+        "eta_hybrid4": 0.69976
+      },
+      {
+        "dphi_deg": 31,
+        "eta": 0.047021,
+        "energy_loss_db": 13.277,
+        "eta_hybrid8": 0.150373,
+        "eta_hybrid4": 0.682264
+      },
+      {
+        "dphi_deg": 32,
+        "eta": 0.048405,
+        "energy_loss_db": 13.151,
+        "eta_hybrid8": 0.127705,
+        "eta_hybrid4": 0.664545
+      },
+      {
+        "dphi_deg": 33,
+        "eta": 0.047897,
+        "energy_loss_db": 13.197,
+        "eta_hybrid8": 0.106975,
+        "eta_hybrid4": 0.646631
+      },
+      {
+        "dphi_deg": 34,
+        "eta": 0.045642,
+        "energy_loss_db": 13.406,
+        "eta_hybrid8": 0.088205,
+        "eta_hybrid4": 0.628552
+      },
+      {
+        "dphi_deg": 35,
+        "eta": 0.041897,
+        "energy_loss_db": 13.778,
+        "eta_hybrid8": 0.071396,
+        "eta_hybrid4": 0.610335
+      },
+      {
+        "dphi_deg": 36,
+        "eta": 0.037001,
+        "energy_loss_db": 14.318,
+        "eta_hybrid8": 0.056532,
+        "eta_hybrid4": 0.592008
+      },
+      {
+        "dphi_deg": 37,
+        "eta": 0.031342,
+        "energy_loss_db": 15.039,
+        "eta_hybrid8": 0.04358,
+        "eta_hybrid4": 0.573602
+      },
+      {
+        "dphi_deg": 38,
+        "eta": 0.025329,
+        "energy_loss_db": 15.964,
+        "eta_hybrid8": 0.03249,
+        "eta_hybrid4": 0.555142
+      },
+      {
+        "dphi_deg": 39,
+        "eta": 0.01936,
+        "energy_loss_db": 17.131,
+        "eta_hybrid8": 0.023198,
+        "eta_hybrid4": 0.536659
+      },
+      {
+        "dphi_deg": 40,
+        "eta": 0.013797,
+        "energy_loss_db": 18.602,
+        "eta_hybrid8": 0.015625,
+        "eta_hybrid4": 0.518179
+      },
+      {
+        "dphi_deg": 41,
+        "eta": 0.008944,
+        "energy_loss_db": 20.485,
+        "eta_hybrid8": 0.009679,
+        "eta_hybrid4": 0.499729
+      },
+      {
+        "dphi_deg": 42,
+        "eta": 0.005032,
+        "energy_loss_db": 22.983,
+        "eta_hybrid8": 0.005259,
+        "eta_hybrid4": 0.481338
+      },
+      {
+        "dphi_deg": 43,
+        "eta": 0.002209,
+        "energy_loss_db": 26.557,
+        "eta_hybrid8": 0.002253,
+        "eta_hybrid4": 0.463032
+      },
+      {
+        "dphi_deg": 44,
+        "eta": 0.000539,
+        "energy_loss_db": 32.683,
+        "eta_hybrid8": 0.000542,
+        "eta_hybrid4": 0.444836
+      },
+      {
+        "dphi_deg": 45,
+        "eta": 0.0,
+        "energy_loss_db": 120.0,
+        "eta_hybrid8": 0.0,
+        "eta_hybrid4": 0.426777
+      },
+      {
+        "dphi_deg": 46,
+        "eta": 0.000496,
+        "energy_loss_db": 33.049,
+        "eta_hybrid8": 0.000498,
+        "eta_hybrid4": 0.408879
+      },
+      {
+        "dphi_deg": 47,
+        "eta": 0.001867,
+        "energy_loss_db": 27.29,
+        "eta_hybrid8": 0.001903,
+        "eta_hybrid4": 0.391167
+      },
+      {
+        "dphi_deg": 48,
+        "eta": 0.003906,
+        "energy_loss_db": 24.082,
+        "eta_hybrid8": 0.004083,
+        "eta_hybrid4": 0.373665
+      },
+      {
+        "dphi_deg": 49,
+        "eta": 0.006379,
+        "energy_loss_db": 21.953,
+        "eta_hybrid8": 0.006903,
+        "eta_hybrid4": 0.356395
+      },
+      {
+        "dphi_deg": 50,
+        "eta": 0.009036,
+        "energy_loss_db": 20.44,
+        "eta_hybrid8": 0.010234,
+        "eta_hybrid4": 0.33938
+      },
+      {
+        "dphi_deg": 51,
+        "eta": 0.01164,
+        "energy_loss_db": 19.341,
+        "eta_hybrid8": 0.013947,
+        "eta_hybrid4": 0.322641
+      },
+      {
+        "dphi_deg": 52,
+        "eta": 0.013971,
+        "energy_loss_db": 18.548,
+        "eta_hybrid8": 0.017921,
+        "eta_hybrid4": 0.306199
+      },
+      {
+        "dphi_deg": 53,
+        "eta": 0.01585,
+        "energy_loss_db": 18.0,
+        "eta_hybrid8": 0.022039,
+        "eta_hybrid4": 0.290074
+      },
+      {
+        "dphi_deg": 54,
+        "eta": 0.017143,
+        "energy_loss_db": 17.659,
+        "eta_hybrid8": 0.026192,
+        "eta_hybrid4": 0.274283
+      },
+      {
+        "dphi_deg": 55,
+        "eta": 0.017769,
+        "energy_loss_db": 17.503,
+        "eta_hybrid8": 0.030279,
+        "eta_hybrid4": 0.258845
+      },
+      {
+        "dphi_deg": 56,
+        "eta": 0.017702,
+        "energy_loss_db": 17.52,
+        "eta_hybrid8": 0.034209,
+        "eta_hybrid4": 0.243777
+      },
+      {
+        "dphi_deg": 57,
+        "eta": 0.016969,
+        "energy_loss_db": 17.703,
+        "eta_hybrid8": 0.0379,
+        "eta_hybrid4": 0.229094
+      },
+      {
+        "dphi_deg": 58,
+        "eta": 0.015647,
+        "energy_loss_db": 18.056,
+        "eta_hybrid8": 0.04128,
+        "eta_hybrid4": 0.214812
+      },
+      {
+        "dphi_deg": 59,
+        "eta": 0.013849,
+        "energy_loss_db": 18.586,
+        "eta_hybrid8": 0.044288,
+        "eta_hybrid4": 0.200943
+      },
+      {
+        "dphi_deg": 60,
+        "eta": 0.011719,
+        "energy_loss_db": 19.311,
+        "eta_hybrid8": 0.046875,
+        "eta_hybrid4": 0.1875
+      },
+      {
+        "dphi_deg": 61,
+        "eta": 0.009416,
+        "energy_loss_db": 20.261,
+        "eta_hybrid8": 0.049001,
+        "eta_hybrid4": 0.174495
+      },
+      {
+        "dphi_deg": 62,
+        "eta": 0.007106,
+        "energy_loss_db": 21.484,
+        "eta_hybrid8": 0.050638,
+        "eta_hybrid4": 0.161938
+      },
+      {
+        "dphi_deg": 63,
+        "eta": 0.004943,
+        "energy_loss_db": 23.06,
+        "eta_hybrid8": 0.051768,
+        "eta_hybrid4": 0.149839
+      },
+      {
+        "dphi_deg": 64,
+        "eta": 0.003066,
+        "energy_loss_db": 25.134,
+        "eta_hybrid8": 0.052385,
+        "eta_hybrid4": 0.138205
+      },
+      {
+        "dphi_deg": 65,
+        "eta": 0.001583,
+        "energy_loss_db": 28.006,
+        "eta_hybrid8": 0.052492,
+        "eta_hybrid4": 0.127044
+      },
+      {
+        "dphi_deg": 66,
+        "eta": 0.000569,
+        "energy_loss_db": 32.447,
+        "eta_hybrid8": 0.052099,
+        "eta_hybrid4": 0.116362
+      },
+      {
+        "dphi_deg": 67,
+        "eta": 6.2e-05,
+        "energy_loss_db": 42.048,
+        "eta_hybrid8": 0.051229,
+        "eta_hybrid4": 0.106162
+      },
+      {
+        "dphi_deg": 68,
+        "eta": 6.1e-05,
+        "energy_loss_db": 42.162,
+        "eta_hybrid8": 0.049908,
+        "eta_hybrid4": 0.096449
+      },
+      {
+        "dphi_deg": 69,
+        "eta": 0.000526,
+        "energy_loss_db": 32.787,
+        "eta_hybrid8": 0.048172,
+        "eta_hybrid4": 0.087226
+      },
+      {
+        "dphi_deg": 70,
+        "eta": 0.001389,
+        "energy_loss_db": 28.573,
+        "eta_hybrid8": 0.046062,
+        "eta_hybrid4": 0.078493
+      },
+      {
+        "dphi_deg": 71,
+        "eta": 0.002553,
+        "energy_loss_db": 25.929,
+        "eta_hybrid8": 0.043623,
+        "eta_hybrid4": 0.070252
+      },
+      {
+        "dphi_deg": 72,
+        "eta": 0.003906,
+        "energy_loss_db": 24.082,
+        "eta_hybrid8": 0.040907,
+        "eta_hybrid4": 0.0625
+      },
+      {
+        "dphi_deg": 73,
+        "eta": 0.005328,
+        "energy_loss_db": 22.735,
+        "eta_hybrid8": 0.037964,
+        "eta_hybrid4": 0.055237
+      },
+      {
+        "dphi_deg": 74,
+        "eta": 0.006697,
+        "energy_loss_db": 21.741,
+        "eta_hybrid8": 0.034851,
+        "eta_hybrid4": 0.048459
+      },
+      {
+        "dphi_deg": 75,
+        "eta": 0.007905,
+        "energy_loss_db": 21.021,
+        "eta_hybrid8": 0.031622,
+        "eta_hybrid4": 0.042162
+      },
+      {
+        "dphi_deg": 76,
+        "eta": 0.008859,
+        "energy_loss_db": 20.526,
+        "eta_hybrid8": 0.028332,
+        "eta_hybrid4": 0.036342
+      },
+      {
+        "dphi_deg": 77,
+        "eta": 0.00949,
+        "energy_loss_db": 20.227,
+        "eta_hybrid8": 0.025037,
+        "eta_hybrid4": 0.030993
+      },
+      {
+        "dphi_deg": 78,
+        "eta": 0.009755,
+        "energy_loss_db": 20.108,
+        "eta_hybrid8": 0.021788,
+        "eta_hybrid4": 0.026107
+      },
+      {
+        "dphi_deg": 79,
+        "eta": 0.009643,
+        "energy_loss_db": 20.158,
+        "eta_hybrid8": 0.018636,
+        "eta_hybrid4": 0.021678
+      },
+      {
+        "dphi_deg": 80,
+        "eta": 0.009169,
+        "energy_loss_db": 20.377,
+        "eta_hybrid8": 0.015625,
+        "eta_hybrid4": 0.017695
+      },
+      {
+        "dphi_deg": 81,
+        "eta": 0.008377,
+        "energy_loss_db": 20.769,
+        "eta_hybrid8": 0.012799,
+        "eta_hybrid4": 0.01415
+      },
+      {
+        "dphi_deg": 82,
+        "eta": 0.007332,
+        "energy_loss_db": 21.348,
+        "eta_hybrid8": 0.010194,
+        "eta_hybrid4": 0.011032
+      },
+      {
+        "dphi_deg": 83,
+        "eta": 0.006115,
+        "energy_loss_db": 22.136,
+        "eta_hybrid8": 0.007843,
+        "eta_hybrid4": 0.008331
+      },
+      {
+        "dphi_deg": 84,
+        "eta": 0.004818,
+        "energy_loss_db": 23.171,
+        "eta_hybrid8": 0.005773,
+        "eta_hybrid4": 0.006034
+      },
+      {
+        "dphi_deg": 85,
+        "eta": 0.003536,
+        "energy_loss_db": 24.515,
+        "eta_hybrid8": 0.004005,
+        "eta_hybrid4": 0.004129
+      },
+      {
+        "dphi_deg": 86,
+        "eta": 0.002358,
+        "energy_loss_db": 26.274,
+        "eta_hybrid8": 0.002552,
+        "eta_hybrid4": 0.002603
+      },
+      {
+        "dphi_deg": 87,
+        "eta": 0.001364,
+        "energy_loss_db": 28.652,
+        "eta_hybrid8": 0.001425,
+        "eta_hybrid4": 0.001441
+      },
+      {
+        "dphi_deg": 88,
+        "eta": 0.000615,
+        "energy_loss_db": 32.111,
+        "eta_hybrid8": 0.000627,
+        "eta_hybrid4": 0.00063
+      },
+      {
+        "dphi_deg": 89,
+        "eta": 0.000154,
+        "energy_loss_db": 38.125,
+        "eta_hybrid8": 0.000155,
+        "eta_hybrid4": 0.000155
+      },
+      {
+        "dphi_deg": 90,
+        "eta": 0.0,
+        "energy_loss_db": 120.0,
+        "eta_hybrid8": 0.0,
+        "eta_hybrid4": 0.0
+      }
+    ],
+    "mc": {
+      "cfo_0deg": {
+        "dphi_deg": 0.0,
+        "pd50_snr_db": {
+          "single": 7.809,
+          "coherent": -4.2,
+          "incoherent": -0.066,
+          "hybrid4": -2.435,
+          "hybrid8": -3.259
+        },
+        "gain_vs_single_db": {
+          "single": null,
+          "coherent": 12.009,
+          "incoherent": 7.875,
+          "hybrid4": 10.243,
+          "hybrid8": 11.068
+        }
+      },
+      "cfo_5deg": {
+        "dphi_deg": 5.0,
+        "pd50_snr_db": {
+          "single": 7.905,
+          "coherent": -3.546,
+          "incoherent": -0.101,
+          "hybrid4": -2.341,
+          "hybrid8": -3.208
+        },
+        "gain_vs_single_db": {
+          "single": null,
+          "coherent": 11.451,
+          "incoherent": 8.006,
+          "hybrid4": 10.246,
+          "hybrid8": 11.113
+        }
+      },
+      "cfo_10deg": {
+        "dphi_deg": 10.0,
+        "pd50_snr_db": {
+          "single": 7.919,
+          "coherent": -1.227,
+          "incoherent": -0.068,
+          "hybrid4": -2.125,
+          "hybrid8": -2.483
+        },
+        "gain_vs_single_db": {
+          "single": null,
+          "coherent": 9.146,
+          "incoherent": 7.987,
+          "hybrid4": 10.044,
+          "hybrid8": 10.402
+        }
+      },
+      "cfo_15deg": {
+        "dphi_deg": 15.0,
+        "pd50_snr_db": {
+          "single": 7.832,
+          "coherent": 3.524,
+          "incoherent": -0.107,
+          "hybrid4": -2.037,
+          "hybrid8": -1.619
+        },
+        "gain_vs_single_db": {
+          "single": null,
+          "coherent": 4.308,
+          "incoherent": 7.94,
+          "hybrid4": 9.87,
+          "hybrid8": 9.451
+        }
+      },
+      "cfo_20deg": {
+        "dphi_deg": 20.0,
+        "pd50_snr_db": {
+          "single": 7.899,
+          "coherent": 13.999,
+          "incoherent": -0.045,
+          "hybrid4": -1.738,
+          "hybrid8": -0.212
+        },
+        "gain_vs_single_db": {
+          "single": null,
+          "coherent": -6.099,
+          "incoherent": 7.945,
+          "hybrid4": 9.638,
+          "hybrid8": 8.111
+        }
+      },
+      "cfo_22p5deg": {
+        "dphi_deg": 22.5,
+        "pd50_snr_db": {
+          "single": 7.88,
+          "coherent": null,
+          "incoherent": 0.023,
+          "hybrid4": -1.613,
+          "hybrid8": 0.683
+        },
+        "gain_vs_single_db": {
+          "single": null,
+          "coherent": null,
+          "incoherent": 7.857,
+          "hybrid4": 9.493,
+          "hybrid8": 7.197
+        }
+      },
+      "cfo_30deg": {
+        "dphi_deg": 30.0,
+        "pd50_snr_db": {
+          "single": 7.886,
+          "coherent": 9.45,
+          "incoherent": -0.075,
+          "hybrid4": -0.92,
+          "hybrid8": 4.283
+        },
+        "gain_vs_single_db": {
+          "single": null,
+          "coherent": -1.564,
+          "incoherent": 7.961,
+          "hybrid4": 8.806,
+          "hybrid8": 3.603
+        }
+      },
+      "cfo_45deg": {
+        "dphi_deg": 45.0,
+        "pd50_snr_db": {
+          "single": 7.923,
+          "coherent": null,
+          "incoherent": -0.001,
+          "hybrid4": 1.237,
+          "hybrid8": null
+        },
+        "gain_vs_single_db": {
+          "single": null,
+          "coherent": null,
+          "incoherent": 7.924,
+          "hybrid4": 6.686,
+          "hybrid8": null
+        }
+      },
+      "cfo_60deg": {
+        "dphi_deg": 60.0,
+        "pd50_snr_db": {
+          "single": 7.919,
+          "coherent": null,
+          "incoherent": -0.095,
+          "hybrid4": 4.865,
+          "hybrid8": 10.112
+        },
+        "gain_vs_single_db": {
+          "single": null,
+          "coherent": null,
+          "incoherent": 8.015,
+          "hybrid4": 3.055,
+          "hybrid8": -2.193
+        }
+      },
+      "cfo_90deg": {
+        "dphi_deg": 90.0,
+        "pd50_snr_db": {
+          "single": 7.86,
+          "coherent": null,
+          "incoherent": -0.073,
+          "hybrid4": null,
+          "hybrid8": null
+        },
+        "gain_vs_single_db": {
+          "single": null,
+          "coherent": null,
+          "incoherent": 7.932,
+          "hybrid4": null,
+          "hybrid8": null
+        }
+      },
+      "cfo_fixednlos_0deg": {
+        "dphi_deg": 0.0,
+        "pd50_snr_db": {
+          "single": 7.838,
+          "coherent": -4.867,
+          "incoherent": -1.23,
+          "hybrid4": -3.29,
+          "hybrid8": -4.041
+        },
+        "gain_vs_single_db": {
+          "single": null,
+          "coherent": 12.705,
+          "incoherent": 9.068,
+          "hybrid4": 11.128,
+          "hybrid8": 11.879
+        }
+      },
+      "randomphase20_0deg": {
+        "dphi_deg": 0.0,
+        "pd50_snr_db": {
+          "single": 7.865,
+          "coherent": -3.71,
+          "incoherent": -0.003,
+          "hybrid4": -1.976,
+          "hybrid8": -2.767
+        },
+        "gain_vs_single_db": {
+          "single": null,
+          "coherent": 11.575,
+          "incoherent": 7.868,
+          "hybrid4": 9.841,
+          "hybrid8": 10.632
+        }
+      }
+    },
+    "tolerance": {
+      "coherent_first_null_deg": 22.5,
+      "hybrid8_first_null_deg": 45.0,
+      "hybrid4_first_null_deg": 90.0,
+      "coherent_1db_loss_at_deg": 6,
+      "coherent_3db_loss_at_deg": 10
+    },
+    "csv_rows": 660
+  },
+  "key_findings": [
+    "A1: 500 MHz single-waveform theoretical resolution 29.98 cm; numeric -3dB mainlobe 26.50 cm (rect) = 0.886x of it, the expected sinc -3dB/第一零点 factor. Consistent with the ~30 cm/bin ceiling of arXiv:2606.16657, NOT a contradiction.",
+    "A2: 50 MHz x 16 fragments -> B_eff = 800 MHz, theoretical resolution 18.74 cm, i.e. 1.6x finer than a single 500 MHz waveform, at duty cycle 1/16 (-12.04 dB).",
+    "A3: Under FIXED total measurement time and fixed instantaneous transmit power, instantaneous PSD = P/B_inst is INVARIANT with K and total emitted energy is INVARIANT with K; the resolution gain is paid for by duty cycle (1/K) and by phase-calibration accuracy, NOT by extra instantaneous PSD. This is exactly the FCC 26-245 consultation pair.",
+    "A4: Hann weighting trades PSLR for mainlobe width: rect PSLR -13.26 dB vs hann -22.15 dB at K=1 (500 MHz), while hann -3dB width is wider (43.19 vs 26.50 cm). Rectangular-stitching PSLR stays ~-13.26 dB for ALL K: stitching narrows the mainlobe but does NOT fix sidelobes.",
+    "A5: Normalised resolution gain (1-1/K) and duty cycle (1/K) sum EXACTLY to 1 for every K, i.e. the resolution improvement is paid 1:1 out of duty cycle, and they cross at K=2. Under the fixed-total-time assumption this is an identity, not a coincidence -- which is why the FCC measurement-procedure question cannot be settled by simulation alone.",
+    "B1: At zero CFO, coherent Pd50 gain 12.01 dB (vs #004 ideal 12.01 dB, same protocol); incoherent 7.88 dB, hybrid8 11.07 dB, hybrid4 10.24 dB.",
+    "B2: Linear CFO of 22.5 deg/fragment (the coherent first null 360/K) collapses coherent gain to None dB while incoherent stays 7.86 dB and hybrid8 7.20 dB: the fully coherent default MUST have a fallback.",
+    "B3: Analytic coherent-energy loss exceeds 1 dB at 6 deg/fragment and 3 dB at 10 deg; the #004 '20 deg zero-mean random phase noise costs only ~0.5 dB' therefore describes a DIFFERENT impairment class -- random jitter is benign, systematic phase ramp is fatal.",
+    "B4: 20 deg zero-mean random phase (the #004 phase20 reference) gives coherent 11.57 dB, versus 12.71 dB for a 20-percent-duty, 0.8A FIXED-phase coherent NLOS wrong path (same amplitude as #004's nlos20, but constant instead of per-fragment random phase): coherent combining does not average a consistent wrong-path bias away."
+  ],
+  "sensitivity": {
+    "K_stitching": "Resolution gain is exactly linear in K for the ideal seamless model (theory c/(2*K*B_inst)); numeric -3 dB mainlobe follows within a few percent. Any gap/overlap between fragment bands would break this linearity and create grating lobes -- NOT modelled here.",
+    "B_inst": "50 MHz and 500 MHz give the SAME resolution whenever K*B_inst is equal, but differ by 10log10(10)=10 dB in instantaneous PSD accounting and by 10x in the number of fragments needed. This is the 500->50 MHz minimum-bandwidth consultation in one number.",
+    "spectral_window": "Hann improves PSLR by ~18 dB at the cost of a wider -3 dB mainlobe; PSLR and resolution are a coupled pair, not independent knobs.",
+    "H0_threshold": "Pfa=1e-3 with N_H0=20000 leaves about 20 exceedances; threshold uncertainty maps to roughly +/-0.2-0.5 dB on Pd50 gains, same limitation as #004. Differences below 0.5 dB should not be over-read.",
+    "dphi_grid": "DPHI_DEG uses 10 points 0..90 deg; the analytic loss curve uses 1 deg steps and shows the coherent first null at 22.5 deg exactly (360/K), i.e. the tolerance boundary is periodic, not monotone.",
+    "hybrid_group_size": "hybrid8 first null at 45 deg, hybrid4 at 90 deg: larger groups buy more coherent gain at zero CFO but a narrower CFO tolerance; g=8 is the widest group that still survives the 22.5 deg coherent null."
+  },
+  "pitfalls": [
+    "P1 Wrapped IFFT profile: the mainlobe sits at bin 0, so the plotted profile shows only the positive half-range; searching for sidelobes must exclude the wrap-around region, otherwise the mirrored mainlobe is mistaken for a sidelobe and PSLR is wrong.",
+    "P2 PSLR definition: we take the largest level outside the first -20 dB crossing of the mainlobe, a pragmatic proxy for 'first null'. For Hann windows (very low sidelobes) it can approach the numeric floor 1e-12 (-240 dB); the profile plot clips anything below -60 dB, but the reported number is not clipped.",
+    "P3 Pd50 undefined when the detector never reaches Pd=0.5 inside the SNR sweep (coherent at the 22.5 deg null): we return None instead of fabricating a number, and the CSV keeps the raw Pd curve so the failure is visible.",
+    "P4 Two different 'gain' quantities coexist: Monte Carlo Pd50 gain (same protocol as #004, in dB of required SNR) and analytic coherent-energy efficiency (signal energy of the coherent sum). They are NOT the same axis; the plot draws the analytic curve only as a grey reference with this note.",
+    "P5 Fixed total measurement time is the key accounting assumption for 'instantaneous PSD invariant with K'. If instead the fragment duration is fixed and K grows, total time and total energy grow linearly with K and the conclusion changes; FCC 26-245 also asks for a measurement procedure, which a simulation cannot supply.",
+    "P6 The ideal seamless stitching model assumes perfect phase continuity between fragments. Experiment B quantifies exactly how fast that assumption breaks, which is why A and B must be reported together rather than A alone.",
+    "P7 Zero-padded IFFT bin spacing (c/(2*NFFT*df)) is an interpolation grid, NOT a physical resolution; physical resolution is set by B_eff. Reporting the interpolation bin as resolution would be a category error."
+  ],
+  "differences_from_paper_and_practice_004": [
+    "arXiv:2606.16657: ~30 cm/bin native CIR resolution at 500 MHz, and <9 cm MAE for amplitude-based ACIR accumulation requiring a STATIONARY radar and target. Our 18.74 cm is a THEORETICAL resolution from an 800 MHz effective bandwidth, not a demonstrated accuracy; no comparison of accuracy is implied.",
+    "Resolution convention: c/(2B) is the peak-to-first-null half width of a sinc mainlobe; the -3 dB full width of a rectangular spectrum is 0.886*c/(2B). We report both theory and numeric -3 dB width so the 0.886 factor cannot be mistaken for a modelling error.",
+    "Range axis of the zero-padded IFFT: bin spacing c/(2*NFFT*df) is an interpolation grid (9.15 mm here), NOT a physical resolution; physical resolution is set by B_eff.",
+    "#004 used K=16, Pfa=1e-3, N_TRIALS=10000, SNR -10..10 dB and four impairment scenarios (ideal/20 deg random phase/25% deep fade/20% RANDOM-phase NLOS). #006 uses N_TRIALS=5000, extends SNR to 15 dB, and replaces random phase with a DETERMINISTIC phase ramp plus a FIXED-phase coherent NLOS. Absolute Pd50 values are close but not identical; only the trend is comparable.",
+    "#004's 'gain' is Pd50 SNR improvement over a single fragment. The analytic coherent-energy efficiency in #006 is |sum exp(j k dphi)|^2/K^2. Do not put them in the same table column without stating which is which.",
+    "FCC 26-245 NPRM asks whether instantaneous bandwidth below 500 MHz raises instantaneous PSD and requires a MEASUREMENT PROCEDURE. Our PSD statement is a power-accounting argument under an explicit assumption, not an answer to the measurement-procedure question and not a regulatory conclusion.",
+    "Vendor figures (imec 4x/32x, Ceva 30x, 4ab 8x, ~20 dB link budget) use different references and different measurands (ranging distance / link budget / device class). None of them is a frequency-stitching resolution gain; do not cross-validate them with A2."
+  ],
+  "outputs": [
+    "006_result.json",
+    "006_pd_curves.csv",
+    "006_stitch_profile.png",
+    "006_gain_vs_bandwidth.png",
+    "006_cfo_gain.png"
+  ]
+}

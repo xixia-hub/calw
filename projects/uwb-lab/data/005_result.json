@@ -1,0 +1,129 @@
+{
+  "practice_id": "005",
+  "topic": "Mamba/SSM radar HAR: reproducibility audit + selective-scan mechanism probe",
+  "honesty_boundary": "Not a reproduction of MDMamba accuracy. Random/fixed weights, synthetic micro-Doppler-like sequences, nearest-centroid readout. The result tests whether the recurrence preserves discriminative information, not whether a trained Mamba beats a trained CNN.",
+  "reproducibility_audit": {
+    "MDMamba": {
+      "doi": "10.1016/j.dsp.2026.106523",
+      "official_code_found": false,
+      "search_date": "2026-12-23",
+      "reported": "IR-UWB 94.38%, 1.23M params, 12.56M FLOPs; DIAT-uRadHAR 97.76%"
+    },
+    "RadMamba_official_code": {
+      "url": "https://github.com/lab-emi/AIRHAR",
+      "status": "Official PyTorch implementation; DIAT preprocessing and experiment scripts present",
+      "tested_env": "PyTorch 2.5.1 / Ubuntu 24.04 LTS",
+      "deps": [
+        "numpy",
+        "scipy",
+        "pandas",
+        "matplotlib",
+        "tqdm",
+        "adabound",
+        "einops",
+        "h5py",
+        "scikit-learn",
+        "cv2",
+        "torch"
+      ]
+    },
+    "DIAT_uRadHAR": {
+      "radar": "X-band CW 10 GHz (paper protocol), not IR-UWB",
+      "classes": 6,
+      "samples": 3780,
+      "subject_labels": "Unverified; community reproduction warns that subject-wise split may be impossible, making high accuracy optimistic",
+      "download": "IEEE DataPort / OpenDataLab; not downloaded in this environment",
+      "license": "Unknown / must be checked before redistribution"
+    },
+    "current_environment": "No torch, numpy, scipy, sklearn, cv2 installed",
+    "verdict": "Full reproduction is feasible later in a separate CPU PyTorch environment, but not in the zero-dependency runtime. Use RadMamba's official pipeline as the SSM baseline; obtain MDMamba author code or reimplement from paper before claiming a like-for-like comparison."
+  },
+  "mechanism_probe": {
+    "sequence_length": 128,
+    "channels": 4,
+    "classes": [
+      "walk",
+      "jog",
+      "crawl",
+      "punch",
+      "throw",
+      "jump"
+    ],
+    "samples_per_class": 60,
+    "protocol": "5 repeated stratified 70/30 splits; feature standardization fit on train only; nearest centroid; random/fixed SSM weights",
+    "results": {
+      "selective": {
+        "accuracy_mean": 0.7056,
+        "accuracy_std": 0.0407,
+        "per_class_recall_mean": {
+          "walk": 0.4222,
+          "jog": 0.4222,
+          "crawl": 0.8889,
+          "punch": 0.8,
+          "throw": 0.9222,
+          "jump": 0.7778
+        }
+      },
+      "fixed_dt": {
+        "accuracy_mean": 0.7,
+        "accuracy_std": 0.0492,
+        "per_class_recall_mean": {
+          "walk": 0.4333,
+          "jog": 0.4333,
+          "crawl": 0.8556,
+          "punch": 0.7889,
+          "throw": 0.9222,
+          "jump": 0.7667
+        }
+      },
+      "statistical": {
+        "accuracy_mean": 0.737,
+        "accuracy_std": 0.0513,
+        "per_class_recall_mean": {
+          "walk": 0.4889,
+          "jog": 0.4889,
+          "crawl": 0.8778,
+          "punch": 0.7444,
+          "throw": 0.9667,
+          "jump": 0.8556
+        }
+      }
+    },
+    "selectivity_probe": {
+      "event_to_background_peak_ratio_selective": 63.948,
+      "event_to_background_peak_ratio_fixed_dt": 51.111,
+      "mean_dt_background": 0.7827,
+      "mean_dt_event": 0.8999
+    },
+    "complexity": {
+      "Mamba_scan": "O(T*D*N), state memory O(D*N)",
+      "self_attention": "O(T^2*D), KV memory O(T*D)",
+      "T_values": [
+        64,
+        128,
+        256,
+        512
+      ],
+      "attention_to_scan_flop_ratio": [
+        64,
+        128,
+        256,
+        512
+      ]
+    }
+  },
+  "full_reproduction_plan": [
+    "Create separate CPU environment: Python 3.11 + torch 2.5.1 + AIRHAR dependencies.",
+    "Download DIAT-uRadHAR from IEEE DataPort; archive checksum, license and class counts.",
+    "Run AIRHAR data_prepare.sh; log STFT/normalization, image size and split indices.",
+    "Establish baselines: statistical+RF, small CNN, RadMamba official, MDMamba reimplementation.",
+    "If subject labels are unavailable, report 5 random seeds mean+std and explicitly state that subject-wise generalization is unknown; do not compare 99%+ numbers naively.",
+    "Report accuracy, macro-F1, params, FLOPs, CPU latency and memory together.",
+    "Then port the best model to the same IR-UWB CIR / micro-Doppler domain as MDMamba; CW DIAT accuracy does not prove UWB transfer."
+  ],
+  "notes": [
+    "The important reproducibility risk is not the Mamba formula; it is dataset split, preprocessing and metric protocol.",
+    "Input-dependent dt is the selection mechanism: large input -> large dt -> faster state update. A fixed-dt SSM is content-blind even if it has the same recurrence.",
+    "Do not compare random-weight probe accuracy with trained-paper accuracy."
+  ]
+}

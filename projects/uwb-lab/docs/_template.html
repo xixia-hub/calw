@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<!--
+  UWB Lab 周报 HTML 骨架 · 方向评估版（每周新周报请复制本文件为 weekly/YYYY-MM-DD.html）
+  · 单文件、内联样式、零外部依赖，可直接用浏览器打开或分享
+  · 主线是「技术方向 + 投入评级」，不是「按信息来源分六段」：
+      行业 / 论文 / 开源 / 实践四类材料作为【证据】归入对应方向（明细用 <details class="evidence"> 默认折叠）；
+      下期计划与需要拍板的问题独立成段。
+  · 每个方向固定四块：结论 verdict → 本期证据（折叠）→ 深度解读 → 投入评估（五维 + 动作 + 止损条件），
+    末尾一个该方向专属问题（.qbox）。
+  · 五维评分各 1–5：证据强度 / 技术成熟度 / 工程可落地性 / 时间窗口 / 收益确定性；
+    ≥20 重点投入(.r-a) / 16–19 有条件投入(.r-b) / 11–15 观察(.r-c) / ≤10 暂缓(.r-d)。看板按分数降序，与正文顺序一致。
+  · 数字/来源不确定处用 <span class="tag tag-warn">待核</span>；图片用 <img src="../practice/NNN_xxx.png">。
+  · 写完后运行 python tools/build_reports.py 刷新 index.html
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>周报标题 · UWB Lab</title>
+<style>
+:root{
+  --bg:#f4f7f9; --panel:#ffffff; --ink:#16232b; --muted:#5c6f7a;
+  --line:#dde6eb; --brand:#0c6a75; --brand-soft:#e4f2f3;
+  --accent:#c2620d; --warn:#fff3e0; --warn-ink:#8a4b08;
+  --ok:#0d7a55; --code-bg:#eef3f5; --shadow:0 1px 3px rgba(16,40,50,.07),0 8px 28px rgba(16,40,50,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#111a20; --panel:#18242c; --ink:#e6eef2; --muted:#95a9b4;
+    --line:#2a3a44; --brand:#5ec6cf; --brand-soft:#173038;
+    --accent:#e8a35c; --warn:#3a2a14; --warn-ink:#f0c48a;
+    --ok:#66cfa6; --code-bg:#22313a; --shadow:0 1px 3px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.25); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(12,106,117,.28)}
+a:hover{border-bottom-color:var(--brand)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 72px}
+.topbar{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(8px)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brandmark{display:inline-flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.brandmark i{width:11px;height:11px;border-radius:50%;background:var(--brand);
+  box-shadow:0 0 0 5px var(--brand-soft);display:inline-block}
+.topbar .spacer{flex:1}
+.pill{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.hero{padding:46px 0 26px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);font-weight:700;margin:0 0 12px}
+h1{font-size:34px;line-height:1.3;margin:0 0 14px;letter-spacing:-.01em}
+h1 .sub{display:block;font-size:17px;font-weight:500;color:var(--muted);margin-top:9px;letter-spacing:0}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.meta span{font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:6px 11px;color:var(--muted);box-shadow:var(--shadow)}
+.meta b{color:var(--ink);font-weight:600}
+.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:0}.toc{position:static!important;margin-bottom:28px}}
+.toc{position:sticky;top:70px;font-size:13.5px}
+.toc h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.toc a{display:block;padding:7px 0 7px 12px;border-left:2px solid var(--line);color:var(--muted);border-bottom:0}
+.toc a:hover,.toc a.on{color:var(--brand);border-left-color:var(--brand);background:linear-gradient(90deg,var(--brand-soft),transparent)}
+.content{min-width:0}
+section{scroll-margin-top:76px}
+h2{font-size:22px;line-height:1.4;margin:44px 0 18px;padding-bottom:11px;border-bottom:1px solid var(--line);
+  display:flex;align-items:baseline;gap:12px}
+h2 .num{font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);
+  border-radius:6px;padding:3px 9px;letter-spacing:.06em;white-space:nowrap}
+h3{font-size:17.5px;margin:28px 0 10px;color:var(--ink)}
+h3::before{content:"";display:inline-block;width:5px;height:15px;background:var(--accent);
+  border-radius:2px;margin-right:9px;vertical-align:-2px}
+h4{font-size:15px;margin:20px 0 8px}
+p{margin:11px 0}
+ul,ol{margin:11px 0;padding-left:24px}
+li{margin:6px 0}
+li::marker{color:var(--brand)}
+hr{border:0;border-top:1px dashed var(--line);margin:36px 0}
+code{font:13px/1.6 "SFMono-Regular",Consolas,"Liberation Mono",monospace;background:var(--code-bg);
+  padding:2px 6px;border-radius:5px;color:var(--accent);word-break:break-word}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:15px 17px;overflow:auto}
+pre code{background:none;padding:0;color:var(--ink)}
+blockquote{margin:18px 0;padding:12px 18px;border-left:3px solid var(--brand);background:var(--brand-soft);
+  border-radius:0 9px 9px 0;color:var(--ink)}
+blockquote p{margin:4px 0}
+.tablewrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--brand-soft);color:var(--ink);font-weight:700;font-size:13px;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:rgba(127,160,175,.055)}
+tbody tr:hover{background:var(--brand-soft)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:5px;
+  vertical-align:1px;white-space:nowrap}
+.tag-warn{background:var(--warn);color:var(--warn-ink);border:1px solid rgba(194,98,13,.28)}
+.tag-ok{background:var(--brand-soft);color:var(--brand);border:1px solid rgba(12,106,117,.25)}
+.questions{counter-reset:q;list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.questions li{counter-increment:q;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:9px;padding:14px 18px 14px 52px;position:relative;box-shadow:var(--shadow);margin:0}
+.questions li::before{content:counter(q);position:absolute;left:15px;top:13px;width:24px;height:24px;
+  border-radius:50%;background:var(--warn);color:var(--warn-ink);font-size:12px;font-weight:700;
+  display:grid;place-items:center}
+.note{background:var(--panel);border:1px dashed var(--line);border-radius:9px;padding:13px 17px;
+  font-size:13.5px;color:var(--muted);margin:18px 0}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+figure{margin:20px 0}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:7px;text-align:center}
+.footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+/* 首页组件 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px 18px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:28px;line-height:1.2;color:var(--brand);font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px 20px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--brand)}
+.card .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:700}
+.card h3{margin:0;font-size:16.5px;line-height:1.45}
+.card h3::before{display:none}
+.card p{margin:0;font-size:13.5px;color:var(--muted);flex:1}
+.card .foot{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card a{font-weight:600}
+.bars{margin:16px 0 6px;display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 62px;gap:12px;align-items:center;font-size:13px}
+.bar .track{background:var(--code-bg);border-radius:6px;height:15px;overflow:hidden}
+.bar .fill{height:100%;background:linear-gradient(90deg,var(--brand),#3fa9ad);border-radius:6px}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+@media(max-width:560px){.bar{grid-template-columns:110px minmax(0,1fr) 56px}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:18px 0}
+.gallery figure{margin:0}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--panel)}
+.gallery figcaption{font-size:11.5px;line-height:1.5}
+.timeline{border-left:2px solid var(--line);margin:18px 0 18px 8px;padding-left:22px}
+.timeline .item{position:relative;margin-bottom:18px}
+.timeline .item::before{content:"";position:absolute;left:-28px;top:8px;width:10px;height:10px;
+  border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+.timeline .d{font-size:12px;color:var(--brand);font-weight:700;letter-spacing:.04em}
+.timeline .t{font-size:14px;margin-top:3px}
+/* 方向制周报组件（2026-12-25 改版） */
+.tldr{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--brand);
+  border-radius:0 12px 12px 0;padding:18px 22px;margin:0 0 24px;box-shadow:var(--shadow)}
+.tldr .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-weight:700}
+.tldr .big{font-size:18px;line-height:1.62;margin:8px 0 6px;font-weight:600}
+.tldr p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0 0 18px}
+.board a{display:block;border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:var(--panel);
+  box-shadow:var(--shadow);color:var(--ink);border-bottom:2px solid var(--line)}
+.board a:hover{border-color:var(--brand);transform:translateY(-2px)}
+.board .rk{font-size:11px;color:var(--muted);letter-spacing:.08em}
+.board .nm{font-size:14px;font-weight:650;line-height:1.45;margin:5px 0 9px;display:block}
+.board .sc{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted)}
+.rate{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.r-a{background:#fde8e6;color:#a1271d;border:1px solid #f0b9b4}
+.r-b{background:#fff0dc;color:#8a4b08;border:1px solid #f0cd9a}
+.r-c{background:var(--brand-soft);color:var(--brand);border:1px solid rgba(12,106,117,.25)}
+.r-d{background:var(--code-bg);color:var(--muted);border:1px solid var(--line)}
+@media (prefers-color-scheme:dark){
+  .r-a{background:#4a1f1c;color:#ffb3aa;border-color:#7a3530}
+  .r-b{background:#3a2a14;color:#f0c48a;border-color:#6b4a20}
+}
+.direction{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:22px 26px;margin:0 0 28px;box-shadow:var(--shadow);scroll-margin-top:76px}
+.direction>.dh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+.direction>.dh .id{font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:6px;padding:3px 9px;letter-spacing:.06em}
+.direction>.dh h2{font-size:21px;line-height:1.4;margin:0;border:0;padding:0;display:block}
+.verdict{background:var(--brand-soft);border-radius:10px;padding:13px 17px;font-size:15px;line-height:1.65;margin:0 0 6px}
+.verdict b{color:var(--brand)}
+.blk{margin:20px 0}
+.blk>.bt{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  margin:0 0 9px;display:flex;align-items:center;gap:8px}
+.blk>.bt::before{content:"";width:14px;height:2px;background:var(--accent);display:inline-block}
+.score{display:grid;gap:7px;margin:12px 0}
+.score .row{display:grid;grid-template-columns:110px minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:13px}
+.score .track{background:var(--code-bg);border-radius:5px;height:9px;overflow:hidden}
+.score .fill{height:100%;background:linear-gradient(90deg,var(--brand),#3fa9ad);border-radius:5px}
+.score .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+@media(max-width:560px){.score .row{grid-template-columns:88px minmax(0,1fr) 26px}}
+.decision{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:760px){.decision{grid-template-columns:1fr}}
+.decision .cell{border:1px solid var(--line);border-radius:10px;padding:13px 16px;background:var(--bg)}
+.decision .cell h4{margin:0 0 7px;font-size:13px;color:var(--brand);letter-spacing:.04em}
+.decision .cell p,.decision .cell li{font-size:13.5px;margin:4px 0}
+details.evidence{border:1px dashed var(--line);border-radius:10px;padding:0 16px;margin:14px 0;background:var(--bg)}
+details.evidence>summary{cursor:pointer;padding:11px 0;font-size:13.5px;font-weight:600;color:var(--brand);list-style:none}
+details.evidence>summary::-webkit-details-marker{display:none}
+details.evidence>summary::before{content:"▸ ";display:inline-block}
+details.evidence[open]>summary::before{content:"▾ "}
+details.evidence .inner{padding:4px 0 16px;border-top:1px solid var(--line)}
+.qbox{border-left:3px solid var(--accent);background:var(--warn);border-radius:0 9px 9px 0;
+  padding:11px 16px;margin:18px 0 0;font-size:14px}
+.qbox .ql{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--warn-ink);text-transform:uppercase}
+.qbox p{margin:5px 0 0}
+.pick{background:var(--panel);border:2px solid var(--brand);border-radius:14px;padding:20px 24px;margin:0 0 28px}
+.pick ol{margin:10px 0 0;padding-left:22px}
+.pick li{margin:9px 0}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span class="brandmark"><i></i> UWB Lab</span>
+  <span class="spacer"></span>
+  <span class="pill">按技术方向评估投入</span>
+  <span class="pill"><a href="../index.html">← 总览</a></span>
+</div></div>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">UWB / 雷达信号处理 · 技术周报 · 方向评估版</p>
+    <h1>第 XXX 期标题<span class="sub">一句话概括本期最重要的判断（哪个方向值得投、哪个该缓）</span></h1>
+    <div class="meta">
+      <span><b>日期</b> YYYY-MM-DD</span>
+      <span><b>期次</b> 第 XXX 期</span>
+      <span><b>本期实践</b> #NNN</span>
+      <span><b>方向</b> N 个 / 评分 XX→XX</span>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="toc"><h4>本期目录</h4>
+      <a href="#s1">01 · 本期结论与投入看板</a>
+      <a href="#s2">02 · N 个方向的深度评估</a>
+      <a href="#s3">03 · 下期计划（按方向承接）</a>
+      <a href="#s4">04 · 需要你拍板的事</a>
+    </nav>
+    <article class="content">
+
+      <section id="s1"><h2><span class="num">01</span>本期结论与投入看板</h2>
+        <div class="tldr">
+          <div class="lbl">TL;DR · 本期判断</div>
+          <div class="big">一句话给出本期最有决策价值的结论，不要罗列资讯。</div>
+          <p>补一句：为什么这个排序成立，以及本期整体偏保守 / 偏激进的证据原因。</p>
+        </div>
+        <div class="board">
+          <a href="#d1"><span class="rk">D1 · XX / 25</span><span class="nm">方向名</span><span class="rate r-a">重点投入</span><br><span class="sc">硬节点 / 触发条件</span></a>
+          <a href="#d2"><span class="rk">D2 · XX / 25</span><span class="nm">方向名</span><span class="rate r-b">有条件投入</span><br><span class="sc">条件：…</span></a>
+        </div>
+        <div class="note"><b>评级口径（可复核、可推翻）：</b>五维各 1–5 分——证据强度 / 技术成熟度 / 工程可落地性 / 时间窗口 / 收益确定性；≥20 重点 / 16–19 有条件 / 11–15 观察 / ≤10 暂缓。这是<b>基于本期材料给出的评分</b>，每维理由写在对应方向里；「工程可落地性」按通用零依赖环境评估，需用户用实际约束校正。</div>
+      </section>
+
+      <section id="s2"><h2><span class="num">02</span>N 个方向的深度评估</h2>
+        <p style="font-size:14px;color:var(--muted);margin-top:-4px">按投入评分降序排列，与上方看板一致。复制下面的 <code>&lt;article class="direction"&gt;</code> 块 N 次，改 id / 编号 / 评级色标。</p>
+
+        <article class="direction" id="d1">
+          <div class="dh"><span class="id">D1 · XX/25</span><h2>方向名 <span class="rate r-a">重点投入</span></h2></div>
+          <div class="verdict"><b>结论：</b>值不值得投、投什么、不投什么，一句话说清；避免"有进展、值得关注"这类空话。</div>
+          <details class="evidence"><summary>展开本期证据（行业 / 论文 / 开源 / 实践，全部归入本方向）</summary><div class="inner">
+            <ul><li>证据条目 + 出处链接 + 是否一手；厂商或第三方数字标 <span class="tag tag-warn">待核</span>。</li></ul>
+            <div class="tablewrap"><table><thead><tr><th>指标</th><th class="r">数值</th></tr></thead><tbody><tr><td>示例</td><td class="r">—</td></tr></tbody></table></div>
+            <figure><img src="../practice/NNN_xxx.png" alt="结果图"><figcaption>图注：合成数据须标注；与论文口径差异写清楚。</figcaption></figure>
+            <p><b>踩坑：</b>复现失败、参数敏感性、口径差异，比"跑通了"更有价值。</p>
+          </div></details>
+          <div class="blk"><div class="bt">深度解读 · 技术机理与工程含义</div>
+            <p>解释「为什么」：物理/算法机理、瓶颈在哪、对算法 / 工程 / 产品节奏意味着什么；给出反面证据。</p>
+            <blockquote><p><b>判断：</b>明确、可被推翻的一句话结论。</p></blockquote>
+          </div>
+          <div class="blk"><div class="bt">投入评估 · XX / 25</div>
+            <div class="score">
+              <div class="row"><span>证据强度</span><div class="track"><div class="fill" style="width:80%"></div></div><span class="v">4</span></div>
+              <div class="row"><span>技术成熟度</span><div class="track"><div class="fill" style="width:60%"></div></div><span class="v">3</span></div>
+              <div class="row"><span>工程可落地性</span><div class="track"><div class="fill" style="width:60%"></div></div><span class="v">3</span></div>
+              <div class="row"><span>时间窗口</span><div class="track"><div class="fill" style="width:80%"></div></div><span class="v">4</span></div>
+              <div class="row"><span>收益确定性</span><div class="track"><div class="fill" style="width:60%"></div></div><span class="v">3</span></div>
+            </div>
+            <p style="font-size:13.5px;color:var(--muted)">逐维给出打分理由，尤其说明低分维是缺什么。</p>
+            <div class="decision">
+              <div class="cell"><h4>建议动作（可执行）</h4><p>① 具体做什么；② 明确不做什么。</p></div>
+              <div class="cell"><h4>触发升级 / 止损条件</h4><p>什么信号出现就升级或放弃；反面条件要诚实标注。</p></div>
+            </div>
+          </div>
+          <div class="qbox"><span class="ql">这个方向想问你</span><p>一个具体、有判断、可回答的问题，答案会改变下期动作。</p></div>
+        </article>
+      </section>
+
+      <section id="s3"><h2><span class="num">03</span>下期计划（按方向承接）</h2>
+        <ol><li><b>D1（重点）：</b>回应上期讨论问题与实践待办，写明具体产出。</li></ol>
+      </section>
+
+      <section id="s4"><h2><span class="num">04</span>需要你拍板的事</h2>
+        <div class="pick">
+          <p style="margin:0;color:var(--muted);font-size:13.5px">各方向末尾留具体问题；这里只留会改变下期动作的决策项（3 条左右）。</p>
+          <ol><li>决策项一：给出选项与我的倾向。</li><li>决策项二。</li><li>评级口径是否按实际约束重设。</li></ol>
+        </div>
+      </section>
+
+      <div class="footer">
+        <span>UWB Lab · 方向评估版 · 结论 / 证据 / 解读 / 投入评估 / 动作</span>
+        <span>uwb-lab/weekly/YYYY-MM-DD.html · 实践 #NNN</span>
+      </div>
+    </article>
+  </div>
+</div>
+</body>
+</html>
