@@ -1,19 +1,34 @@
-# Claw
+# Claw · 统一产出仓库
 
-Claw 工作区的统一 GitHub 产出仓库：https://github.com/xixia-hub/calw
+所有任务产出的唯一 GitHub 交付仓库：https://github.com/xixia-hub/calw
 
-## 固定规则（2026-12-25 起）
+## 永久规则
 
-所有任务产出统一上传 GitHub，按项目建仓、目录结构化；本地仅作临时构建区，不用本地路径作为最终交付。
+- 所有文档、代码、数据、图表、附件、周报与台账统一提交本仓库。
+- **单仓库、多项目分区**：不同工作项目放入 `projects/<项目标识>/`，不得混放或散落在根目录。
+- 每个项目内部统一使用 `docs/`、`data/`、`src/`、`archive/`。
+- 本地只作临时构建与测试，最终交付使用 GitHub 链接。
+- 定时任务与一次性任务遵守同一规则，不回退 WorkBuddy 云、腾讯文档或本地交付。
 
 ## 目录结构
 
-- `docs/`：报告、周报、总结、规则与台账
-- `data/`：数据、结果文件、附件、参考素材
-- `src/`：代码、脚本、配置
-- `archive/`：历史版本与过期材料
+```text
+.
+├── README.md
+├── PROJECTS.md                 项目总索引
+└── projects/
+    ├── claw/                   Claw 工作区
+    │   ├── README.md
+    │   ├── docs/
+    │   ├── data/
+    │   ├── src/
+    │   └── archive/
+    ├── uwb-lab/                UWB 雷达技术周报与算法实践
+    │   └── 同上
+    └── ai-education-research/  AI 时代教育与人才持续调研
+        └── 同上
+```
 
-## 当前文档
+项目内部约定：`docs/` 报告/周报/台账，`data/` 数据/附件，`src/` 代码/配置，`archive/` 历史版本。
 
-- [笔记本卡顿诊断报告](docs/笔记本卡顿诊断报告.md)
-- [协作规则与产出上传清单](docs/协作规则与云端刷新清单.md)
+新增项目时先创建 `projects/<项目标识>/` 及四个标准子目录，再更新 `PROJECTS.md`。
