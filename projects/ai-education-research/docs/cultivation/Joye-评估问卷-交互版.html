@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joye 评估问卷 · 交互版</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1f2733; --muted:#667085;
+    --line:#e4e7ec; --accent:#2b5fa8; --accent-soft:#eaf1fb;
+    --warn:#8a5a00; --warn-soft:#fff7e6; --ok:#1d7a5f; --ok-soft:#e9f7f1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.65}
+  .wrap{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+  header{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:16px}
+  h1{margin:0 0 6px;font-size:21px;letter-spacing:.2px}
+  .sub{color:var(--muted);font-size:13px;margin:0}
+  .privacy{margin-top:14px;padding:10px 14px;background:var(--ok-soft);border:1px solid #cdebe0;border-radius:9px;
+    color:var(--ok);font-size:13px}
+  .kidbar{display:none;margin-top:12px;padding:10px 14px;background:var(--accent-soft);border:1px solid #cfe0f7;
+    border-radius:9px;color:var(--accent);font-size:13px;align-items:center;justify-content:space-between;gap:10px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+  button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:8px;padding:7px 13px;transition:.15s}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:#1f4d8c;color:#fff}
+  button.ghost{background:transparent;color:var(--muted)}
+  .mode-tag{font-size:12px;color:var(--muted)}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+  .tab{padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:14px}
+  .tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .panel{display:none}
+  .panel.active{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 24px 20px;margin-bottom:14px}
+  .q{padding:16px 0;border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q h3{margin:0 0 4px;font-size:15px;font-weight:600}
+  .hint{color:var(--muted);font-size:12px;margin:0 0 10px}
+  input[type=text],input[type=number],select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;
+    padding:8px 11px;font:inherit;color:var(--ink);background:#fff;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  textarea{min-height:62px;resize:vertical}
+  .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+  .inline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+  .inline label{font-size:13px;color:var(--muted)}
+  .inline input{flex:1;min-width:90px}
+  .note{font-size:12px;color:var(--warn);background:var(--warn-soft);border:1px solid #ffe3ad;
+    border-radius:8px;padding:9px 12px;margin:12px 0}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{border:1px solid var(--line);padding:7px 8px;text-align:left}
+  th{background:#f9fafb;font-weight:600;color:var(--muted)}
+  td input,td select{padding:5px 7px;font-size:13px}
+  .scroll{overflow-x:auto}
+  .progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
+  .progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+  pre{white-space:pre-wrap;word-break:break-word;background:#f9fafb;border:1px solid var(--line);
+    border-radius:9px;padding:14px;font:13px/1.6 Consolas,"Microsoft YaHei",monospace;max-height:420px;overflow:auto}
+  details{border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin-top:14px;background:#fcfcfd}
+  summary{cursor:pointer;font-weight:600;color:var(--accent)}
+  .saved{font-size:12px;color:var(--muted);margin-left:auto}
+  .kid-intro{padding:14px 18px;background:var(--accent-soft);border:1px solid #cfe0f7;border-radius:10px;
+    color:var(--accent);font-size:14px;margin-bottom:4px}
+  body.kid-mode .adult-only{display:none !important}
+  body.kid-mode .kidbar{display:flex}
+  body.kid-mode .tabs .tab:not(.kid-tab){display:none}
+  @media(max-width:600px){.wrap{padding:14px 10px 48px}.card{padding:4px 14px 16px}header{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Joye 评估问卷 · 交互版</h1>
+  <p class="sub">2026-12-28 · 配套《Joye 培养方案 v1》与《评估问卷与填写闭环 v1》｜只采集，不加量、不加压</p>
+  <div class="privacy"><strong>隐私边界：</strong>这是一个纯静态表单，<strong>不会联网提交，答案不上传任何服务器、不写入 GitHub</strong>。内容仅自动保存在你这台设备的浏览器里；填完点「复制回传文本」，由你自行发给我才离开本机。公开仓库只存这份空白模板。</div>
+  <div class="kidbar adult-only">
+    <span><strong>孩子作答模式</strong> · 已隐藏家长卷、位次与分数相关内容，只显示孩子自己的 12 题</span>
+    <button id="exitKid">退出孩子模式</button>
+  </div>
+  <div class="toolbar">
+    <button id="kidMode" class="primary adult-only">切换到孩子作答模式</button>
+    <button id="goExport" class="adult-only">复制回传文本</button>
+    <span class="mode-tag">填多少算多少，可跳过，不设必填</span>
+    <span class="saved" id="saveState">尚未填写</span>
+  </div>
+  <div class="progress" title="填写进度"><i id="bar"></i></div>
+</header>
+
+<div class="tabs" id="tabs">
+  <button class="tab active" data-panel="p">家长卷 P1–P10</button>
+  <button class="tab kid-tab" data-panel="c">孩子卷 C1–C12</button>
+  <button class="tab adult-only" data-panel="i">访谈 I1–I6</button>
+  <button class="tab adult-only" data-panel="d">数据回填 D1–D3</button>
+  <button class="tab adult-only" data-panel="e">回传与判读</button>
+</div>
+
+<!-- 家长卷 -->
+<section class="panel active" id="panel-p">
+  <div class="card adult-only">
+    <div class="q"><h3>P1｜位次与学籍（当前唯一硬缺口）</h3>
+      <p class="hint">学校不公布位次就写「不公布」，不新增排名表。</p>
+      <div class="row">
+        <div><label>班级 / 年级人数</label><div class="inline"><input type="number" id="p1_class" placeholder="班级人数"><span>/</span><input type="number" id="p1_grade" placeholder="年级人数"></div></div>
+        <div><label>最近一次班级位次</label><input type="text" id="p1_rank_class" placeholder="如 12 / 不公布"></div>
+        <div><label>最近一次年级位次</label><input type="text" id="p1_rank_grade" placeholder="如 85 / 不公布"></div>
+        <div><label>同校连续就读起始年级</label><input type="text" id="p1_enroll" placeholder="如 2026 初一（校额到校需连续三年学籍）"></div>
+      </div>
+    </div>
+    <div class="q"><h3>P2｜升学底线与天花板</h3>
+      <p class="hint">已确认「当前不同意职普分流」，此处把底线定量化；「当前」可复评，不在初一锁死具体高中。</p>
+      <div class="row">
+        <div><label>底线（必须达到）</label><input type="text" id="p2_floor" placeholder="如 计分科目不塌、综评保 B"></div>
+        <div><label>天花板（希望达到）</label><input type="text" id="p2_ceil"></div>
+        <div><label>是否把校额到校 / 1+3 作为显性路径纳入观察</label>
+          <select id="p2_path"><option value="">未填</option><option>是</option><option>否</option><option>先了解</option></select></div>
+      </div>
+    </div>
+    <div class="q"><h3>P3｜现有闭环的落地率与卡点</h3>
+      <p class="hint">只做诊断，不改变周一派单、每日打卡、周日晚复盘与偏差灯机制。</p>
+      <div class="row">
+        <div><label>过去 7 周实际落地率约（%）</label><input type="text" id="p3_rate"></div>
+        <div><label>孩子对现有计划的态度</label>
+          <select id="p3_attitude"><option value="">未填</option><option>配合</option><option>应付</option><option>抗拒</option><option>主动</option></select></div>
+        <div><label>最难坚持的一项</label><input type="text" id="p3_hard"></div>
+      </div>
+      <div style="margin-top:10px"><label>具体例子（可选）</label><textarea id="p3_example" placeholder="不写评价，只写观察到的行为"></textarea></div>
+    </div>
+    <div class="q"><h3>P4｜体育现状（已确认纳入，只采集不加练）</h3>
+      <p class="hint">2029 中考体育 50–70 分分步实施（待核），过程性考核从初一累计；此处只记录现状，不额外加练。</p>
+      <div class="row">
+        <div><label>当前体育成绩 / 等级</label><input type="text" id="p4_score"></div>
+        <div><label>体测薄弱项</label><input type="text" id="p4_weak"></div>
+        <div><label>每周现有运动量（含体育课，小时）</label><input type="text" id="p4_hours"></div>
+        <div><label>确认「只记录现状、不额外加练」</label>
+          <select id="p4_agree"><option value="">未填</option><option>是</option><option>否</option></select></div>
+      </div>
+    </div>
+    <div class="q"><h3>P5｜综合素质评价与活动记录</h3>
+      <div class="row">
+        <div><label>综评当前等级（若可知）</label><input type="text" id="p5_level"></div>
+        <div><label>已录入的活动 / 获奖 / 劳动 / 志愿记录</label><input type="text" id="p5_records"></div>
+      </div>
+      <div style="margin-top:10px"><label>校内可用的展示 / 表达机会（班会、社团、演讲、项目课）</label><input type="text" id="p5_chance"></div>
+    </div>
+    <div class="q"><h3>P6｜家庭投入能力</h3>
+      <div class="row">
+        <div><label>除现有 1.5 h/天外，每周可额外投入的家长时间（小时）</label><input type="text" id="p6_parent_time"></div>
+        <div><label>寒假每天可稳定给出的能力侧时间上限</label>
+          <select id="p6_ceiling"><option value="">未填</option><option>0</option><option>≤15 min</option><option>≤30 min</option><option>更多</option></select></div>
+      </div>
+    </div>
+    <div class="q"><h3>P7｜真实项目意愿</h3>
+      <p class="hint">每学期 1 件「跟考试无关、自己发起、有过程记录」的真实小项目。</p>
+      <select id="p7_project"><option value="">未填</option><option>是</option><option>否</option><option>看孩子意愿</option></select>
+    </div>
+    <div class="q"><h3>P8｜三条红线执行自检</h3>
+      <p class="hint">不批评、不比较、不因单次分数加码。破过不等于失败，只用于校准修复方式。</p>
+      <div class="row">
+        <div><label>过去 7 周是否破过红线</label>
+          <select id="p8_broken"><option value="">未填</option><option>没破</option><option>破过</option></select></div>
+        <div><label>破线后通常怎么修复</label><input type="text" id="p8_repair"></div>
+      </div>
+      <div style="margin-top:10px"><label>哪项、什么情境（可选）</label><textarea id="p8_detail"></textarea></div>
+    </div>
+    <div class="q"><h3>P9｜方案权重</h3>
+      <div class="row">
+        <div><label>「重升学 : 重能力」比例</label><input type="text" id="p9_split" placeholder="如 60% : 40%"></div>
+        <div><label>现阶段更担心的是</label>
+          <select id="p9_worry"><option value="">未填</option><option>分数掉队</option><option>孩子动力/关系</option><option>未来能力</option><option>路径信息不足</option></select></div>
+      </div>
+    </div>
+    <div class="q"><h3>P10｜开放项</h3>
+      <div><label>你最希望我在这条线上帮到的一件事</label><textarea id="p10_help"></textarea></div>
+      <div style="margin-top:10px"><label>有什么家庭情况是我目前不知道、但会影响判断的（可选）</label><textarea id="p10_extra"></textarea></div>
+    </div>
+    <div class="inline" style="justify-content:flex-end"><button class="ghost" data-clear="p">清空家长卷</button></div>
+  </div>
+</section>
+
+<!-- 孩子卷 -->
+<section class="panel" id="panel-c">
+  <div class="kid-intro kid-only" style="display:none">这不是考试，也不给评价，只是想知道你自己怎么想。不想答的可以写「跳过」，任何一题都能空着。不写名字，只写日期。</div>
+  <div class="card">
+    <div class="q adult-only"><h3>开场白（给孩子看这一段即可）</h3>
+      <p class="hint">「这不是考试，也不给爸妈看评价，只是想知道你自己怎么想。不想答的可以写『跳过』。」建议点上方「切换到孩子作答模式」，把家长卷和分数内容全部藏起来再让孩子填。</p></div>
+    <div class="q"><h3>C1｜这次期中，你觉得哪科最拿手？为什么？</h3><textarea id="c1" placeholder="可写「跳过」"></textarea></div>
+    <div class="q"><h3>C2｜哪科最头疼？是「听不懂」还是「听懂了做不对」？</h3><textarea id="c2" placeholder="可写「跳过」"></textarea></div>
+    <div class="q"><h3>C3｜数学丢的 40 分里，多少是「不会」，多少是「会但做错」？</h3><textarea id="c3" placeholder="估一下就行，可写「跳过」"></textarea></div>
+    <div class="q"><h3>C4｜英语写作觉得难在哪？</h3><textarea id="c4" placeholder="想不出词 / 句子搭不起来 / 怕写错 / 其他，可写「跳过」"></textarea></div>
+    <div class="q"><h3>C5｜语文名著那道题，是没读完、忘了情节，还是不知道怎么答？</h3><textarea id="c5" placeholder="可写「跳过」"></textarea></div>
+    <div class="q"><h3>C6｜一天里，你觉得时间够用吗？最想砍掉哪一项？</h3><textarea id="c6" placeholder="可写「跳过」"></textarea></div>
+    <div class="q"><h3>C7｜你希望爸妈在学习上少管哪件事？多帮哪件事？</h3><textarea id="c7" placeholder="可写「跳过」"></textarea></div>
+    <div class="q"><h3>C8｜平时用手机/电脑查资料或问 AI 吗？多久一次？最后一次问了什么？</h3><textarea id="c8" placeholder="可写「跳过」"></textarea></div>
+    <div class="q"><h3>C9｜你有没有一件「自己想做的、跟考试无关」的事？是什么？</h3><textarea id="c9" placeholder="可写「跳过」"></textarea></div>
+    <div class="q"><h3>C10｜如果给你一个月、每天 30 分钟，你想学一个什么东西？</h3><textarea id="c10" placeholder="可写「跳过」"></textarea></div>
+    <div class="q"><h3>C11｜你觉得自己是「记得快」还是「想得深」？举一个例子。</h3><textarea id="c11" placeholder="可写「跳过」"></textarea></div>
+    <div class="q"><h3>C12｜考完试你一般会做什么？会自己分析错在哪吗？</h3><textarea id="c12" placeholder="可写「跳过」"></textarea></div>
+    <div class="inline" style="justify-content:flex-end"><button class="ghost" data-clear="c">清空孩子卷</button></div>
+  </div>
+</section>
+
+<!-- 访谈 -->
+<section class="panel adult-only" id="panel-i">
+  <div class="card">
+    <div class="note"><strong>访谈规则（20 分钟）：</strong>不纠错、不追问排名、不引申到「所以要努力」；只复述确认「我理解得对吗」。孩子不想答就跳过。</div>
+    <div class="q"><h3>I1｜打开成绩单，你最想先看哪一科？为什么？</h3><textarea id="i1" placeholder="记录原话"></textarea></div>
+    <div class="q"><h3>I2｜你觉得这次哪一科「本来能考更好」？差在哪一步？</h3><textarea id="i2" placeholder="记录原话"></textarea></div>
+    <div class="q"><h3>I3｜你平时怎么安排放学后的 1.5 小时？哪一段最难受？</h3><textarea id="i3" placeholder="记录原话"></textarea></div>
+    <div class="q"><h3>I4｜现在的计划（打卡、周测、学习包）对你有用吗？哪一项最没用？</h3><textarea id="i4" placeholder="记录原话"></textarea></div>
+    <div class="q"><h3>I5｜你有没有偷偷希望「别考了」或者「别管了」的时候？什么时候？</h3><textarea id="i5" placeholder="记录原话"></textarea></div>
+    <div class="q"><h3>I6｜如果让你自己定一个「这个寒假要搞定的事」，你会定什么？</h3><textarea id="i6" placeholder="记录原话"></textarea></div>
+    <div class="inline" style="justify-content:flex-end"><button class="ghost" data-clear="i">清空访谈记录</button></div>
+  </div>
+</section>
+
+<!-- 数据回填 -->
+<section class="panel adult-only" id="panel-d">
+  <div class="card">
+    <div class="note"><strong>仅家庭内部使用。</strong>右两列为估算，不必精确到分；目的是把「不会」与「会但做错/表达不清」分开，验证习惯性失分占比是否下降。2029 北京中考 6 科计分，历史/地理/生物为等级考查、不计总分。</div>
+    <div class="q"><h3>D1｜成绩结构回填（计分 6 科）</h3>
+      <div class="scroll"><table>
+        <tr><th>科目</th><th>满分</th><th>本次得分</th><th>「不会」约</th><th>「会但做错/表达不清」约</th><th>主要失分类型</th></tr>
+        <tbody id="d1body"></tbody>
+      </table></div>
+      <div style="margin-top:10px"><label>等级考查（历史 / 地理 / 生物）等级</label><input type="text" id="d1_grades" placeholder="如 历 A / 地 B / 生 A"></div>
+    </div>
+    <div class="q"><h3>D2｜体育过程性考核现状（初一即累计）</h3>
+      <div class="row">
+        <div><label>初一过程性考核已记录项</label><input type="text" id="d2_done"></div>
+        <div><label>薄弱项</label><input type="text" id="d2_weak"></div>
+        <div><label>现有运动习惯</label><input type="text" id="d2_habit"></div>
+      </div>
+    </div>
+    <div class="q"><h3>D3｜综评与过程档案现状</h3>
+      <div class="row">
+        <div><label>综合素质评价等级（若可知）</label><input type="text" id="d3_level"></div>
+        <div><label>已积累可核验的过程材料</label><input type="text" id="d3_material"></div>
+      </div>
+      <div style="margin-top:10px"><label>语文/英语输出类作业样本是否可留档（作文、复述录音）</label><input type="text" id="d3_sample"></div>
+    </div>
+    <div class="inline" style="justify-content:flex-end"><button class="ghost" data-clear="d">清空数据回填</button></div>
+  </div>
+</section>
+
+<!-- 回传与判读 -->
+<section class="panel adult-only" id="panel-e">
+  <div class="card">
+    <div class="q"><h3>填写日期</h3><input type="text" id="fill_date" placeholder="2026-12-__"></div>
+    <div class="q"><h3>一键复制回传文本</h3>
+      <p class="hint">格式与《评估问卷与填写闭环 v1》第 5 节一致。点复制后直接粘贴到对话里发给我即可；未填项保留「__」，可分批回传。</p>
+      <div class="inline">
+        <button class="primary" id="copyBtn">复制回传文本</button>
+        <button id="dlBtn">下载文本备份</button>
+        <button class="ghost" data-clear="all">清空全部</button>
+      </div>
+      <div style="margin-top:12px"><pre id="out"></pre></div>
+    </div>
+    <div class="q"><h3>回收后怎么判读（填了有什么用）</h3>
+      <details><summary>展开判读规则</summary>
+        <ul>
+          <li><strong>P1 位次 + P2 底线</strong>：进入校额到校可争取区间 → G1 显性跟踪校内位次与综评 B 等；不公布 → 用得分率与校内名次段，不新增排名表。</li>
+          <li><strong>C2/C3 + D1 习惯性失分占比</strong>：「会但做错」占多数 → 维持 L2 执行精度优先、寒假不加题；「不会」占比高 → 先补知识块。</li>
+          <li><strong>C4/C5 + 输出类失分</strong>：集中在「搭不起来 / 不知道怎么答」→ 锁定 L3 输出表达为 P0。</li>
+          <li><strong>C7/C8 + P3/P8</strong>：有抗拒或破过红线 → 暂停能力任务增量，先修关系；落地率 &lt;70% 连续两周按停止条件减量。</li>
+          <li><strong>C9/C10 + P7</strong>：有自选项目意愿 → 寒假项目由孩子定题；无意愿 → 只做「说清楚」与 AI 用法，不硬立项目。</li>
+          <li><strong>P4/D2 体育</strong>：纳入 G1 与记录，不额外加练，优先确认过程性考核已记录项无遗漏。</li>
+          <li><strong>P5/D3 综评与过程材料</strong>：建立输出样本留档，对应「可验证能力证据」长期主线。</li>
+          <li><strong>P9 权重</strong>：决定能力侧观测篇幅与学期复盘口径，不改变三条红线与不加量原则。</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+const KEY='joye_questionnaire_v1';
+const SUBJ=[
+  ['yw','语文','100'],['sx','数学','100'],['yy','英语（含听说）','100'],
+  ['wl','物理（初二开）','—'],['df','道德与法治（含综评10）','80（待核）'],['ty','体育（过程性+现场）','50–70（待核）']
+];
+function buildD1(){
+  const tb=document.getElementById('d1body');
+  SUBJ.forEach(([k,name,full])=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td>'+name+'</td><td>'+full+'</td>'+
+      '<td><input type="text" id="d1_'+k+'_score"></td>'+
+      '<td><input type="text" id="d1_'+k+'_u"></td>'+
+      '<td><input type="text" id="d1_'+k+'_s"></td>'+
+      '<td><input type="text" id="d1_'+k+'_t"></td>';
+    tb.appendChild(tr);
+  });
+}
+buildD1();
+
+const GROUPS={
+  p:['p1_class','p1_grade','p1_rank_class','p1_rank_grade','p1_enroll','p2_floor','p2_ceil','p2_path',
+     'p3_rate','p3_attitude','p3_hard','p3_example','p4_score','p4_weak','p4_hours','p4_agree',
+     'p5_level','p5_records','p5_chance','p6_parent_time','p6_ceiling','p7_project',
+     'p8_broken','p8_repair','p8_detail','p9_split','p9_worry','p10_help','p10_extra'],
+  c:Array.from({length:12},(_,i)=>'c'+(i+1)),
+  i:Array.from({length:6},(_,i)=>'i'+(i+1)),
+  d:['d1_grades','d2_done','d2_weak','d2_habit','d3_level','d3_material','d3_sample']
+};
+SUBJ.forEach(([k])=>['score','u','s','t'].forEach(s=>GROUPS.d.push('d1_'+k+'_'+s)));
+
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){state={};}
+function v(id){const el=document.getElementById(id);return el?el.value.trim():'';}
+function dump(){const o={};document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id)o[el.id]=el.value;});return o;}
+function save(){
+  state=dump();
+  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+  const now=new Date();
+  document.getElementById('saveState').textContent='已自动保存于本机 '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  updateProgress();renderOut();
+}
+function updateProgress(){
+  let all=0,done=0;
+  Object.values(GROUPS).forEach(ids=>ids.forEach(id=>{all++;if(v(id))done++;}));
+  document.getElementById('bar').style.width=(all?Math.round(done/all*100):0)+'%';
+}
+function fill(){Object.keys(state).forEach(id=>{const el=document.getElementById(id);if(el&&state[id]!=null)el.value=state[id];});}
+fill();updateProgress();renderOut();
+
+document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',save));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById('panel-'+b.dataset.panel).classList.add('active');
+  if(b.dataset.panel==='e')renderOut();
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+document.getElementById('goExport').addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.panel==='e'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id==='panel-e'));
+  renderOut();window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('kidMode').addEventListener('click',()=>{
+  document.body.classList.add('kid-mode');
+  document.querySelector('.kid-only').style.display='block';
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.panel==='c'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id==='panel-c'));
+  save();window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('exitKid').addEventListener('click',()=>{
+  document.body.classList.remove('kid-mode');
+  document.querySelector('.kid-only').style.display='none';
+});
+document.querySelectorAll('[data-clear]').forEach(b=>b.addEventListener('click',()=>{
+  const g=b.dataset.clear;
+  if(!confirm('确定清空'+(g==='all'?'全部内容':{'p':'家长卷','c':'孩子卷','i':'访谈记录','d':'数据回填'}[g])+'？本机保存的记录会一并删除。'))return;
+  const ids=g==='all'?Object.values(GROUPS).flat():GROUPS[g];
+  ids.forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  save();
+}));
+
+function S(id){return v(id)||'__';}
+function d1line(){
+  const parts=SUBJ.map(([k,name])=>{
+    const s=v('d1_'+k+'_score')||'—';
+    return name.replace(/（.*?）/g,'')+s;
+  });
+  return parts.join(' ')+'；习惯性失分约'+(v('d1_sx_s')||'__')+'；等级考查（历/地/生）'+S('d1_grades');
+}
+function buildText(){
+  const L=[];
+  L.push('【家长卷】');
+  L.push('P1: 班级'+S('p1_class')+'人，年级'+S('p1_grade')+'人；班级位次'+S('p1_rank_class')+'，年级位次'+S('p1_rank_grade')+'；连续学籍起始'+S('p1_enroll'));
+  L.push('P2: 底线'+S('p2_floor')+'；天花板'+S('p2_ceil')+'；校额到校/1+3 路径：'+S('p2_path'));
+  L.push('P3: 落地率'+S('p3_rate')+'%；最难坚持'+S('p3_hard')+'；孩子态度'+S('p3_attitude')+'；例子'+(v('p3_example')||'__'));
+  L.push('P4: 体育'+S('p4_score')+'；薄弱项'+S('p4_weak')+'；每周运动'+(v('p4_hours')||'__')+'h；只记录不加练：'+S('p4_agree'));
+  L.push('P5: 综评等级'+S('p5_level')+'；已有记录'+S('p5_records')+'；校内表达机会'+S('p5_chance'));
+  L.push('P6: 家长额外时间'+S('p6_parent_time')+'h/周；寒假能力侧上限'+S('p6_ceiling'));
+  L.push('P7: 真实项目意愿'+S('p7_project'));
+  L.push('P8: 红线是否破过'+S('p8_broken')+'；修复方式'+((v('p8_detail')?v('p8_detail')+' / ':'')+S('p8_repair')));
+  L.push('P9: 重升学'+S('p9_split')+'；最担心'+S('p9_worry'));
+  L.push('P10: 最希望帮到的一件事'+S('p10_help')+'；补充情况'+S('p10_extra'));
+  L.push('');
+  L.push('【孩子卷（孩子自述，家长原样代录）】');
+  L.push(GROUPS.c.map((id,i)=>'C'+(i+1)+': '+S(id)).join('  '));
+  L.push('');
+  L.push('【数据回填】');
+  L.push('D1: '+d1line());
+  L.push('D2: 过程性已记录'+S('d2_done')+'；薄弱项'+S('d2_weak')+'；运动习惯'+S('d2_habit'));
+  L.push('D3: 综评等级'+S('d3_level')+'；过程材料'+S('d3_material')+'；输出样本可留档'+S('d3_sample'));
+  L.push('');
+  L.push('【访谈原话 / 日期】');
+  const iv=GROUPS.i.filter(id=>v(id)).map((id,i)=>id+': '+v(id));
+  L.push(iv.length?iv.join('\n'):'I1–I6 记录（可选，分批发也行）：__');
+  L.push('填写日期：'+S('fill_date'));
+  return L.join('\n');
+}
+function renderOut(){document.getElementById('out').textContent=buildText();}
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  const t=buildText();
+  try{await navigator.clipboard.writeText(t);alert('已复制回传文本，直接粘贴到对话里发给我即可。');}
+  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('out'));
+    const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+    alert('已选中文本，请按 Ctrl+C 复制。');}
+});
+document.getElementById('dlBtn').addEventListener('click',()=>{
+  const blob=new Blob([buildText()],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='Joye评估问卷回传_'+(v('fill_date')||'未填日期')+'.txt';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+</script>
+</body>
+</html>
